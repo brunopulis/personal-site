@@ -4,7 +4,6 @@ excerpt: "Quando nossas desesperanças sufocam nossa fé? 
  uando nossa confiança é abalada por situações que parecem não terem soluções?"
 pubDate: 2018-12-27T02:12:18.439Z
 category: Teologia
-tags: ['cristianismo']
 atUri: "at://did:plc:jtwk3253wycggbzl3sr7b6gi/site.standard.document/3mpu4fpv7c224"
 ---
 

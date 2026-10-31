@@ -2,7 +2,6 @@
 title: Caminhos para uma web inclusiva
 pubDate: 2014-02-03
 category: Acessibilidade
-
 atUri: "at://did:plc:jtwk3253wycggbzl3sr7b6gi/site.standard.document/3mpu4g34mcz2l"
 ---
 

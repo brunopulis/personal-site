@@ -1,7 +1,7 @@
 ---
 title: Alternativas ao Google Analytics
 pubDate: 2024-05-09
-category: Desenvolvimento Web
+category: Design e Desenvolvimento
 tags:
   - web analytics
   - tools
