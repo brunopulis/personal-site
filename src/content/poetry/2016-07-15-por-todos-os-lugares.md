@@ -1,8 +1,6 @@
 ---
 title: Por todos os lugares
 pubDate: 2016-07-15
-tags:
-  - cristianismo
 ---
 
 A maldade tem suas faces conhecidas e desconhecidas.
