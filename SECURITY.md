@@ -1,21 +1,53 @@
-# Security Policy
+# Política de Segurança
 
-## Supported Versions
+Este repositório hospeda o site pessoal [brunopulis.com](https://brunopulis.com),
+gerado estaticamente com Eleventy e publicado na Vercel. Não há backend de
+aplicação: o conteúdo é versionado em Git e o site é servido como HTML estático.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+## Versões suportadas
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+O site não possui versões de software. Correções de segurança são aplicadas
+sempre na branch `main` e publicadas no próximo deploy.
 
-## Reporting a Vulnerability
+## Reportando uma vulnerabilidade
 
-Use this section to tell people how to report a vulnerability.
+O canal preferencial é o mesmo do [security.txt](/.well-known/security.txt):
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+- **E-mail:** [brunopulis@protonmail.com](mailto:brunopulis@protonmail.com)
+
+Use a palavra **"Security"** no assunto. Evite abrir issues públicas no GitHub
+para problemas de segurança — um relatório privado permite corrigir antes de
+divulgar.
+
+Inclua, se possível:
+
+- descrição do problema e impacto esperado;
+- passos para reproduzir (URL, navegador, versão);
+- qualquer detalhe que facilite a reprodução (payload, requisição, log).
+
+Você receberá um retorno em até 7 dias. Se o problema for confirmado, a correção
+é publicada no repositório e no site, e o problema é creditado no relatório
+(a menos que você prefira o anonimato).
+
+## Escopo
+
+Reportados aqui:
+
+- XSS, CSRF, SSRF, open redirect ou injeção em conteúdo servido pelo site;
+- problemas de configuração de headers de segurança (CSP, HSTS, CORS);
+- exposição de dados sensíveis (segredos, tokens, dados pessoais) no HTML
+  gerado, nos feeds ou no índice de busca;
+- falhas de build que permitam injetar conteúdo malicioso no site publicado.
+
+Fora do escopo:
+
+- issues do GitHub já públicas sem correção de segurança identificável;
+- problemas em dependências sem impacto prático demonstrável;
+- ataques de negação de serviço contra a infraestrutura da Vercel;
+- problemas em serviços de terceiros (Tina Cloud, TMDB, webmention.io).
+
+## Boa vizinhança
+
+- Use apenas contas e infraestrutura que você controla;
+- não faça scraping massivo nem carga automatizada no site;
+- prefira reportar em vez de explorar.
