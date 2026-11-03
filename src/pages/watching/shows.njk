@@ -11,7 +11,7 @@ permalink: /watching/shows/
   </p>
 </header>
 
-{% set showsGrouped = collections.shows | showsByYear %}
+{% set showsGrouped = collections.shows | groupByYear %}
 
 {% for year in showsGrouped.years %}
   {% set yearShows = showsGrouped.byYear[year] %}

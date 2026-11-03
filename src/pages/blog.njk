@@ -1,20 +1,20 @@
 ---
 layout: page
-permalink: '/blog/index.html'
 title: Blog
+pagination:
+  data: collections.posts
+  size: 10
+  alias: items
+permalink: '/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}'
 ---
 
-{% set featuredPosts = collections.posts | featuredPosts %}
-{% set yearGroups = collections.posts | nonFeaturedPosts | archiveByYear %}
-
 <div class="h-feed">
-  <header class="blog-header">
-    <a class="visually-hidden u-url" href="{{ meta.url }}/blog/" aria-label="Blog"></a>
+  <header>
     <p class="blog-lede">
       Artigos e conteúdos longos sobre acessibilidade, desenvolvimento web e a vida por trás da tela.
     </p>
     <p class="blog-count">
-      Arquivo completo: {{ collections.posts | length }} artigos publicados desde {{ (yearGroups | last).year }}.
+      Arquivo completo: {{ collections.posts | length }} artigos publicados desde {{ (collections.posts | last).date | readableDate('YYYY') }}.
     </p>
 
     <div class="callout flow blog-rss">
@@ -27,36 +27,30 @@ title: Blog
     </div>
   </header>
 
-  <nav class="cluster blog-subnav" style="--gutter: var(--space-s-m)" aria-label="Navegação do arquivo">
-    <span class="blog-subnav-current" aria-current="true">Todas as postagens</span>
-    <a href="/blog/categorias/">Categorias</a>
-    <a href="/tags/">Tags</a>
-  </nav>
-
-  {% if featuredPosts | length > 0 %}
-    <section class="blog-featured" aria-labelledby="blog-featured-title">
-    <h2 class="blog-featured-title" id="blog-featured-title">Em destaque</h2>
-    <ol class="blog-index" role="list">
-      {% for post in featuredPosts %}
-        {% set dateVal = post.date %}
-        {% set url = post.url or post.id %}
-        {% set title = (post.data and post.data.title) or post.title %}
-        {% set description = (post.data and post.data.description) or post.description or (post.templateContent | default('') | striptags | truncate(160)) %}
-        {% set tags = (post.data and post.data.tags) or post.tags or [] %}
-        <li>
-          <article class="blog-entry h-entry">
+  <div class="sidebar" data-direction='rtl'>
+    <div class="listing">
+      <div class="blog-year">
+        {% set items = items | default([]) %}
+        {% for item in items %}
+          {% set dateVal = item.date %}
+          {% set url = item.url or item.id %}
+          {% set title = (item.data and item.data.title) or item.title %}
+          {% set description = (item.data and item.data.description) or item.description or (item.templateContent | default('') | striptags | truncate(160)) %}
+          {% set tags = (item.data and item.data.tags) or item.tags or [] %}
+          <article class="blog-entry h-entry stack flow">
+            <h3 class="blog-entry-title p-name">
+              <a class="u-url" href="{{ item.url }}">{{ item.data.title }}</a>
+            </h3>
             {% if dateVal %}
               <time class="blog-date dt-published" datetime="{{ dateVal | htmlDateString }}">
-                {{ dateVal | readableDate }}
+                {{- dateVal | readableDate('DD de MMM') -}}
               </time>
             {% endif %}
 
-            <h3 class="blog-entry-title p-name">
-              <a class="u-url" href="{{ url }}">{{ title }}</a>
-            </h3>
-
             {% if description %}
-              <p class="blog-entry-summary p-summary">{{ description }}</p>
+              <p class="blog-entry-summary p-summary">
+                {{ item.data.description }}
+              </p>
             {% endif %}
 
             {% if tags %}
@@ -67,63 +61,74 @@ title: Blog
               </ul>
             {% endif %}
           </article>
-        </li>
-      {% endfor %}
-    </ol>
-  </section>
-  {% endif %}
-
-  <nav class="blog-jump" aria-labelledby="blog-jump-label">
-    <span class="meta blog-jump-label" id="blog-jump-label">Navegar por ano</span>
-    <ol class="cluster blog-jump-list" role="list" style="--gutter: var(--space-s-m)">
-      {% for yearGroup in yearGroups %}
-        <li>
-          <a href="#year-{{ yearGroup.year }}">{{ yearGroup.year }}</a>
-        </li>
-      {% endfor %}
-    </ol>
-  </nav>
-
-  {% for yearGroup in yearGroups %}
-    <div
-      class="blog-year"
-      id="year-{{ yearGroup.year }}"
-      aria-labelledby="year-{{ yearGroup.year }}-title">
-      <h2 class="blog-year-title" id="year-{{ yearGroup.year }}-title">{{ yearGroup.year }}</h2>
-      <ol class="blog-index" role="list">
-        {% for post in yearGroup.items %}
-          {% set dateVal = post.date %}
-          {% set url = post.url or post.id %}
-          {% set title = (post.data and post.data.title) or post.title %}
-          {% set description = (post.data and post.data.description) or post.description or (post.templateContent | default('') | striptags | truncate(160)) %}
-          {% set tags = (post.data and post.data.tags) or post.tags or [] %}
-          <li>
-            <article class="blog-entry h-entry">
-              {% if dateVal %}
-                <time class="blog-date dt-published" datetime="{{ dateVal | htmlDateString }}">
-                  {{- dateVal | readableDate('DD de MMM') -}}
-                </time>
-              {% endif %}
-
-              <h3 class="blog-entry-title p-name">
-                <a class="u-url" href="{{ url }}">{{ title }}</a>
-              </h3>
-
-              {% if description %}
-                <p class="blog-entry-summary p-summary">{{ description }}</p>
-              {% endif %}
-
-              {% if tags %}
-                <ul class="cluster blog-entry-tags" role="list" style="--gutter: var(--space-2xs)">
-                  {% for tag in tags %}
-                    <li><a class="p-category" href="/tags/{{ tag | slug }}/">#{{ tag }}</a></li>
-                  {% endfor %}
-                </ul>
-              {% endif %}
-            </article>
-          </li>
         {% endfor %}
-      </ol>
+      </div>
+
+      <nav class="repel region" style="--region-space: var(--space-l)" aria-label="Pagination">
+        {% if pagination.href.previous %}
+          <a class="button" href="{{ pagination.href.previous }}">Anterior</a>
+        {% else %}
+          <span class="button" aria-disabled="true">Anterior</span>
+        {% endif %}
+
+        <span class="meta">
+          Página {{ pagination.pageNumber + 1 }} de {{ pagination.pages | length }}
+        </span>
+
+        {% if pagination.href.next %}
+          <a class="button" href="{{ pagination.href.next }}">
+            Próximo
+          </a>
+        {% else %}
+          <span class="button" aria-disabled="true">
+            Próximo
+          </span>
+        {% endif %}
+      </nav>
     </div>
-  {% endfor %}
+    <div>
+      <div>
+        <aside role="complementary">
+          <article>
+            <h2>
+              <span class="visually-hidden">Blog:</span>
+              <span>Categorias</span>
+            </h2>
+
+            <ul class="categories">
+              {% for category in collections.postCategories %}
+                <li class="tag__item">
+                  <a class="p-category category__link" href="/blog/categoria/{{ category.slug }}/">
+                    {{ category.name }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </article>
+
+          <article>
+            <h2>Tags</h2>
+
+            <ul role="list" class="tags">
+              {% for tag in tagsData %}
+                <li class="tag__item">
+                  <a class="p-category tag__link" href="/tags/{{ tag.slug }}/">
+                    {{ tag.name }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </article>
+
+          <article class="flow newsletter">
+            <h2>Newsletter</h2>
+            <p>Receba atualizações direto no seu e-mail. Sem spam, apenas conteúdo significativo.</p>
+            <a href="https://brunopulis.substack.com" rel="noopener noreferrer" target="_blank" class="font-bold">
+              Se inscreva
+            </a>
+          </article>
+        </aside>
+      </div>
+    </div>
+  </div>
 </div>

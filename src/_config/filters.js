@@ -1,8 +1,5 @@
 import {bookCategories, booksByYear, currentlyReading} from './filters/books.js';
-import {formatDate} from './filters/dates.js';
-import {archiveByYear} from './filters/archive-by-year.js';
-import {featuredPosts, nonFeaturedPosts} from './filters/featured.js';
-import {groupByContentType} from './filters/groupByContentType.js';
+import {formatDate, toRfc822Date} from './filters/dates.js';
 import {head} from './filters/head.js';
 import {htmlDateString} from './filters/htmlDateString.js';
 import {htmlToAbsoluteUrls} from './filters/htmlToAbsoluteUrls.js';
@@ -16,24 +13,20 @@ import {
   groupByYear,
   mediaCategories
 } from './filters/media.js';
-import {moviesByYear} from './filters/movies.js';
 import {readableDate} from './filters/readableDate.js';
 import {readingTime} from './filters/readingTime.js';
 import {renderTransforms} from './filters/render-transforms.js';
-import {showsByYear} from './filters/shows.js';
 import {slugifyString} from './filters/slugify.js';
 import {sortByDate} from './filters/sort-by-date.js';
 import {splitlines} from './filters/splitlines.js';
 import {startsWith} from './filters/starts-with.js';
 import {striptags} from './filters/striptags.js';
-import {toRfc822Date} from './filters/toRfc822Date.js';
 import {concat, where} from './filters/where.js';
 import {xmlEscape} from './filters/xmlEscape.js';
 
 export {formatNumber} from './filters/formatNumber.js';
 
 export default {
-  archiveByYear,
   bookCategories,
   booksByYear,
   categoriesSlugs,
@@ -47,16 +40,11 @@ export default {
   localPoster,
   filterByYear,
   filterFavorites,
-  featuredPosts,
-  groupByContentType,
   groupByYear,
   mediaCategories,
-  moviesByYear,
-  nonFeaturedPosts,
   readableDate,
   readingTime,
   renderTransforms,
-  showsByYear,
   slugifyString,
   sortByDate,
   striptags,
