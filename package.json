@@ -84,7 +84,7 @@
     "postcss": "^8.5.32",
     "prettier": "^3.9.10",
     "rimraf": "^6.1.4",
-    "sass": "^1.107.1",
+    "sass": "^1.108.0",
     "sharp": "^0.35.5",
     "slugify": "^1.6.9",
     "start-server-and-test": "^3.0.13",
