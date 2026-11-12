@@ -2,9 +2,6 @@
 title: 'WordPress vs. Eleventy: Qual é a melhor opção para o seu blog?'
 pubDate: 2022-02-02
 category: Design e Desenvolvimento
-tags:
-  - WordPress
-  - 11ty
 atUri: "at://did:plc:jtwk3253wycggbzl3sr7b6gi/site.standard.document/3mpu4fl7eek24"
 ---
 

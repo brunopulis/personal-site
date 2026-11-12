@@ -3,6 +3,8 @@ title: 'Texto alternativo: o guia definitivo'
 excerpt: 'Esta publicação contém tudo o que você precisa saber sobre texto alternativo! Quando usá-los e como desenhá-los perfeitamente. Por mim…'
 pubDate: 2017-10-26T12:47:26.632Z
 category: Acessibilidade
+tags:
+  - WCAG
 atUri: "at://did:plc:jtwk3253wycggbzl3sr7b6gi/site.standard.document/3mpu4fuu6tp2q"
 ---
 

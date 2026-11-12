@@ -3,9 +3,7 @@ title: 5 atalhos do NVDA para testar acessibilidade
 excerpt: Atalhos rapidos para o NVDA
 pubDate: 2022-09-04
 category: Acessibilidade
-tags:
-  - leitores de tela
-  - tecnologia assistiva
+tags: ['Tecnologia Assistiva']
 atUri: "at://did:plc:jtwk3253wycggbzl3sr7b6gi/site.standard.document/3mpu4fkf6tg2w"
 ---
 

@@ -3,8 +3,7 @@ title: 'Documentando seu projeto sass com sassdoc'
 excerpt: 'Aprenda a documentar seus projetos sass de forma prática e concisa.'
 pubDate: 2018-06-28T02:21:08.130Z
 category: Design e Desenvolvimento
-tags:
-  - front-end
+tags: ['Front-end']
 atUri: "at://did:plc:jtwk3253wycggbzl3sr7b6gi/site.standard.document/3mpu4fqq2d72q"
 ---
 

@@ -2,7 +2,7 @@
 title: "Zelo sem burnout"
 subtitle: "Princípios para manter a chama do ministério acesa"
 author: "Christopher Ash"
-category: "Cristianismo"
+category: "Teologia"
 status: lido
 rating: 5
 poster: "https://m.media-amazon.com/images/I/71hdbnQJCFL._SL1500_.jpg"
@@ -22,6 +22,7 @@ pubDate: 2026-02-25
 ## Quem deve ler?
 
 ## Como o livro me mudou
+
 Como minha vida / comportamento / pensamentos / ideias mudaram com o resultado da leitura.
 
 ## Minhas 3 melhores citações
