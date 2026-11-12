@@ -1,0 +1,83 @@
+<aside role="complementary" aria-label="Sobre o autor e links">
+  <!-- About -->
+  <section class="module h-card flow">
+    <h2>
+      <span class="p-name">{{ meta.author.name }}</span>
+    </h2>
+    <p class="p-note">
+      <a href="/about/" class="author-avatar-link" aria-label="Sobre o autor">
+        <img
+          class="u-photo author-avatar"
+          src="/assets/images/pulis-8bits.png"
+          alt="{{ meta.author.name }}"
+          width="56"
+          height="56"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      {{ meta.author.bio.short }}
+    </p>
+    <p><a class="u-url" href="/about/">Mais sobre mim →</a></p>
+    <a class="u-email" href="mailto:{{ meta.author.email }}">{{ meta.author.email }}</a>
+    <a class="u-url" rel="me" href="{{ meta.author.url }}">{{ meta.author.url }}</a>
+  </section>
+
+  <!-- Support -->
+  {% if meta.author.donate.enabled %}
+  <section class="module flow">
+    <h2>Apoie</h2>
+    <p>Gosta do conteúdo? Ajude a mantê-lo no ar:</p>
+    <ul role="list">
+      <li>{% faIcon 'hand-holding-heart', 'solid', '1em' %} <a href="/donate/">Doar</a></li>
+      <li>{% faIcon 'mug-hot', 'solid', '1em' %} <a href="https://ko-fi.com/{{ meta.author.donate.kofi }}" rel="me">Ko-fi</a></li>
+      <li>{% faIcon 'github', 'brands', '1em' %} <a href="https://github.com/sponsors/{{ meta.author.donate.github }}" rel="me">GitHub Sponsors</a></li>
+    </ul>
+  </section>
+  {% endif %}
+
+  <!-- Site Stats -->
+  <section class="module flow">
+    <h2>Site Stats</h2>
+    <ul class="stats-list" role="list">
+      <li><strong>{{ collections.posts.length }}</strong> artigos</li>
+      <li><strong>{{ collections.notes.length }}</strong> notas</li>
+      <li><strong>{{ tagsData.length }}</strong> tags</li>
+      <li>Feito com <a href="https://11ty.dev">Eleventy</a></li>
+    </ul>
+  </section>
+
+  <!-- Newsletter -->
+  {% if meta.author.newsletter.enabled %}
+  <section class="module flow">
+    <h2>{{ meta.author.newsletter.title }}</h2>
+    <p>{{ meta.author.newsletter.description }}</p>
+    <a href="{{ meta.author.newsletter.action }}" rel="noopener noreferrer" target="_blank">Inscreva-se</a>
+  </section>
+  {% endif %}
+
+  <!-- Blogroll -->
+  <section class="module flow">
+    <h2>Blogroll</h2>
+    <ul role="list">
+      {% for site in blogroll | head(7) %}
+        <li><a href="{{ site.url }}">{{ site.title }}</a></li>
+      {% endfor %}
+    </ul>
+    <p><a href="/blogroll/">Ver todos →</a></p>
+  </section>
+
+  <!-- Elsewhere -->
+  <section class="module flow">
+    <h2>Em outros lugares</h2>
+    <ul role="list">
+      <li>{% faIcon 'github', 'brands', '1em' %} <a href="https://github.com/{{ meta.author.social.github }}" rel="me">GitHub</a></li>
+      <li>{% faIcon 'bluesky', 'brands', '1em' %} <a href="{{ meta.author.social.bluesky }}" rel="me atproto">Bluesky</a></li>
+      <li>{% faIcon 'mastodon', 'brands', '1em' %} <a href="{{ meta.author.social.mastodon }}" rel="me">Mastodon</a></li>
+      <li>{% faIcon 'linkedin', 'brands', '1em' %} <a href="{{ meta.author.social.linkedin }}" rel="me">LinkedIn</a></li>
+      <li>{% faIcon 'youtube', 'brands', '1em' %} <a href="{{ meta.author.social.youtube }}" rel="me">YouTube</a></li>
+      <li>{% faIcon 'envelope', 'solid', '1em' %} <a href="mailto:{{ meta.author.email }}">Email</a></li>
+    </ul>
+    <p><a href="/links/">Mais links →</a></p>
+  </section>
+</aside>
