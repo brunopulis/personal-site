@@ -7,7 +7,9 @@ layout: base
     <h1 class="p-name" data-pagefind-meta="title">
       {{ title }}
     </h1>
-    <p>{{ description }}</p>
+    {% if description %}
+      <p>{{ description }}</p>
+    {% endif %}
   </header>
 
   <div class="e-content">
@@ -21,6 +23,6 @@ layout: base
 
   <div class="visually-hidden p-author h-card">
     <a class="p-name u-url" rel="author" href="{{ meta.url }}">{{ meta.author.name }}</a>
-    <img class="u-photo" src="{{ meta.author.photo }}" alt="{{ meta.author.name }}" />
+    <img class="u-photo" src="/assets/images/pulis-8bits.png" alt="{{ meta.author.name }}" />
   </div>
 </article>

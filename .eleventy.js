@@ -137,6 +137,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('startsWith', filters.startsWith);
   eleventyConfig.addFilter('where', filters.where);
   eleventyConfig.addFilter('concat', filters.concat);
+  eleventyConfig.addFilter('archiveByYear', filters.archiveByYear);
   eleventyConfig.addFilter('booksByYear', filters.booksByYear);
   eleventyConfig.addFilter('bookCategories', filters.bookCategories);
   eleventyConfig.addFilter('currentlyReading', books => filters.currentlyReading(books));

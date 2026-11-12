@@ -1,3 +1,4 @@
+import {archiveByYear} from './filters/archive-by-year.js';
 import {bookCategories, booksByYear, currentlyReading} from './filters/books.js';
 import {formatDate, toRfc822Date} from './filters/dates.js';
 import {head} from './filters/head.js';
@@ -27,6 +28,7 @@ import {xmlEscape} from './filters/xmlEscape.js';
 export {formatNumber} from './filters/formatNumber.js';
 
 export default {
+  archiveByYear,
   bookCategories,
   booksByYear,
   categoriesSlugs,
