@@ -1,4 +1,4 @@
-/* 
+/*
 SIDEBAR
 More info: https://every-layout.dev/layouts/sidebar/
 A layout that allows you to have a flexible main content area
@@ -16,12 +16,25 @@ between the sidebar and main content.
 --sidebar-content-min-width(50%): The minimum size of the main content area
 
 EXCEPTIONS
-.sidebar[data-direction='rtl']: flips the sidebar to be on the right 
+.sidebar[data-direction='rtl']: flips the sidebar to be on the right
 */
+.with-sidebar {
+  display: flex;
+  flex-wrap: wrap;
+}
+
 .sidebar {
   display: flex;
   flex-wrap: wrap;
   gap: var(--gutter, var(--space-s-l));
+}
+
+.sidebar .tags ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xxxs);
+  padding: 0;
+  list-style: none;
 }
 
 .sidebar:not([data-direction]) > :first-child {
@@ -35,7 +48,7 @@ EXCEPTIONS
   min-width: var(--sidebar-content-min-width, 50%);
 }
 
-/* 
+/*
 A flipped version where the sidebar is on the right
 */
 .sidebar[data-direction='rtl'] > :last-child {
@@ -50,7 +63,6 @@ A flipped version where the sidebar is on the right
 }
 
 @media screen and (min-width: 960px) {
-
   .sidebar:not([data-direction])[data-variant='sticky'] > :first-child,
   .sidebar[data-direction][data-variant='sticky'] > :last-child {
     position: sticky;
@@ -58,4 +70,13 @@ A flipped version where the sidebar is on the right
     overflow: auto;
     height: 100vh;
   }
+}
+
+.sidebar .module {
+  border: 1px solid var(--color-light-silver-100);
+  background: var(--color-light-silver-100);
+  border-color: var(--color-light-silver-100);
+  padding: var(--space-default);
+  margin-bottom: 1rem;
+  border-radius: 0.875rem;
 }

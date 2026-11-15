@@ -27,7 +27,7 @@ html:focus-within {
 body {
   min-height: 100vh;
   text-rendering: optimizeSpeed;
-  line-height: 1.5;
+  line-height: var(--ratio);
 }
 
 /* Remove default margin */
@@ -52,6 +52,11 @@ ol[role='list'] {
 /* A elements that don't have a class get default styles */
 a:not([class]) {
   text-decoration-skip-ink: auto;
+}
+
+a:hover,
+a:visited:hover {
+  text-decoration-style: wavy;
 }
 
 /* Make images easier to work with */

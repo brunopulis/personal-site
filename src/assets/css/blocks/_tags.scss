@@ -2,15 +2,31 @@
 // Tags
 // =============================================================================
 
-.tag__list {
-  column-count: 3;
-  column-gap: var(--space-s-m);
-}
-
-.tag__item {
-  margin-block: 0.875rem;
-}
-
 .tag__link {
   text-transform: capitalize;
+  --_colour-background: var(--colour-page);
+  --_colour-accent: light-dark(var(--c-1-primary), var(--c0-primary));
+  --_colour-border: light-dark(var(--c0-primary), var(--c-2-primary));
+  --_colour-border-hover: light-dark(var(--c1-accent), var(--_colour-accent));
+  --_colour-accent-hover: light-dark(var(--c0-primary), var(--_colour-accent));
+  --_colour-text: light-dark(var(--c-1-neutral), var(--c4-neutral));
+  --_colour-focus: light-dark(var(--colour-focus-text), var(--colour-focus-highlight));
+  display: inline-flex;
+  align-items: center;
+  inline-size: auto;
+  padding: 0.25em 0.75em;
+  padding-block-end: 0.35em;
+  font-size: var(--font-size-xs);
+  color: var(--_colour-text);
+  text-decoration-color: var(--_colour-text);
+  background-color: var(--_colour-background);
+  background-image: var(--colour-surface-striped-dark);
+  background-repeat: repeat;
+  background-size: auto;
+  border: 0.1em solid var(--_colour-border);
+  border-radius: 100vmax;
+}
+
+.categories li::marker {
+  color: var(--color-blood-red-950);
 }

@@ -16,16 +16,6 @@
   color: var(--color-ink);
 }
 
-.blog-title::before,
-.blog-featured-title::before,
-.blog-year-title::before {
-  content: '';
-  flex: none;
-  align-self: center;
-  width: var(--space-s);
-  border-block-start: 2px solid var(--color-blood-red-950);
-}
-
 .blog-title {
   display: flex;
   align-items: baseline;
@@ -160,8 +150,6 @@
 }
 
 .blog-entry {
-  display: grid;
-  grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr);
   column-gap: var(--space-s);
   row-gap: var(--space-2xs);
   align-items: baseline;
