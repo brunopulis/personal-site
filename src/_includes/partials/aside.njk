@@ -1,0 +1,119 @@
+{# partials/aside.njk. Optional sidebar, config-toggleable via
+   `site.sidebar` in site.js. Contains an about card, stats, recent posts,
+   a blogroll, webrings, and links to your other accounts. Each module is
+   its own block. Delete whichever don't fit your site, or add your own
+   following the same pattern. #}
+{% if site.sidebar %}
+  <aside class="sidebar">
+    <div class="module module-about">
+      <h2>Sobre</h2>
+      {% set compact = false %}
+      {% include "partials/h-card.njk" %}
+      <p>
+        <a href="/about/">More about me →</a>
+      </p>
+    </div>
+    {% if collections.posts and collections.posts.length > 0 %}
+      <div class="module module-stats">
+        <h2>Estatísticas</h2>
+        <ul class="icon-list">
+          <li>
+            <span class="fa-regular fa-file-lines" aria-hidden="true"></span>
+            {{ collections.posts.length }} post{{ 's' if collections.posts.length != 1 }} publicados
+          </li>
+          <li>
+            <span class="fa-solid fa-pen-nib" aria-hidden="true"></span>
+            {{ collections.posts | totalWords }} palavras escritas
+          </li>
+          <li>
+            <span class="fa-solid fa-layer-group" aria-hidden="true"></span>
+            {{ collections.all.length }} página{{ 's' if collections.all.length != 1 }} no total
+          </li>
+          {% set allTags = [] %}
+          {% for post in collections.posts %}
+            {% if post.data.tags %}
+              {% for tag in post.data.tags %}
+                {% if tag not in allTags %}
+                  {% set _ = allTags.push(tag) %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          {% endfor %}
+          <li>
+            <span class="fa-solid fa-tags" aria-hidden="true"></span>
+            {{ allTags.length }} tag{{ 's' if allTags.length != 1 }}</li>
+        </ul>
+      </div>
+      <div class="module module-recent">
+        <h2>Posts recentes</h2>
+        <ul class="plain-list">
+          {% for post in collections.posts | head(5) %}
+            <li>
+              <a href="{{ post.url }}">{{ post.data.title }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    <div class="module module-elsewhere">
+      <h2>Newsletter</h2>
+      <p>Edições semanais sobre: acessibilidade digital, minimalismo, teologia e qualidade de software.</p>
+      <a href="https://brunopulis.substack.com" target="_blank" rel="noopener noreferrer">
+        <span class="fa-regular fa-envelope" aria-hidden="true"></span>
+        Se inscreva <div class="visually-hidden">na newsletter</div>
+      </a>
+    </div>
+    {% if site.author.relMe.length > 0 %}
+      <div class="module module-elsewhere">
+        <h2>Em outros lugares</h2>
+        <ul class="icon-list">
+          {% for link in site.author.relMe %}
+            <li>
+              {% if link.icon %}
+                <span class="{{ link.icon }}" aria-hidden="true"></span>
+              {% endif %}
+              <a href="{{ link.url }}" rel="me">
+                {{ link.name }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    {% if blogroll.length > 0 %}
+      <div class="module module-blogroll">
+        <h2>Blogroll</h2>
+        <ul class="plain-list">
+          {% for blog in blogroll | head(5) %}
+            <li>
+              <a href="{{ blog.url }}">{{ blog.title or blog.name }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+        <p class="module-note">
+          <a href="/blogroll/">Ver blogroll completo</a>
+        </p>
+      </div>
+    {% endif %}
+    {% if webrings.length > 0 %}
+      <div class="module module-webrings">
+        <h2>Webrings</h2>
+        <ul class="plain-list">
+          {% for ring in webrings %}
+            <li>
+              <a href="{{ ring.url }}">{{ ring.name }}</a>
+              {% if ring.note %}
+                <span class="module-note">: {{ ring.note }}</span>
+              {% endif %}
+              <a href="{{ ring.prev }}">Site anterior</a>
+              {% if ring.randomSite %}
+                <a href="{{ ring.randomSite }}">Site aleatório</a>
+              {% endif %}
+              <a href="{{ ring.next }}">Próximo site</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </aside>
+{% endif %}

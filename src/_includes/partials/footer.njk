@@ -1,70 +1,87 @@
-<footer class="region" style="--region-space: var(--space-s-m)">
-  <div class="wrapper flow">
-    {% include "partials/webrings.njk" %}
-
-    <div class="cluster" style="--gutter: var(--space-m); --cluster-horizontal-alignment: space-between">
+<div style="display:none;">
+  <i class="fa-solid fa-rss" aria-hidden="true"></i>
+  <i class="fa-brands fa-github" aria-hidden="true"></i>
+  <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+</div>
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer-grid container">
+    <section class="site-footer-col">
+      <h2 class="site-footer-heading">Sobre</h2>
+      {% set compact = true %}
+      {% include "partials/h-card.njk" %}
+      <hr>
+      <p class="meta">{{ site.description }}</p>
       <p class="meta">
-        2012 {{ meta.siteName }} •
-        Conteúdo: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+        Feito com
+        <a href="https://11ty.dev" lang="en">Eleventy</a>,
+        um projeto de
+        <a href="{{ site.credits.projectUrl }}">{{ site.credits.project }}</a>
       </p>
-
-      <ul class="cluster" role="list" aria-label="Redes sociais" style="--gutter: var(--space-s)">
-        {% if meta.author.social.github %}
+    </section>
+    <nav class="site-footer-col">
+      <h2 class="site-footer-heading">Páginas</h2>
+      <ul class="site-footer-list">
+        {% for item in nav | sortByOrder %}
           <li>
-            <a href="https://github.com/{{ meta.author.social.github }}" target="_blank" rel="me noopener noreferrer">
-              {% faIcon 'github', 'brands', 20 %}
-              <span class="visually-hidden">GitHub</span>
+            <a href="{{ item.url }}">
+              {% if item.icon %}
+                <svg class="icon-svg" aria-hidden="true"><use href="#fas-{{ item.icon }}" xlink:href="#fas-{{ item.icon }}"></use></svg>
+              {% endif %}
+              {{ item.title }}
             </a>
           </li>
-        {% endif %}
-        {% if meta.author.social.mastodon %}
-          <li>
-            <a href="{{ meta.author.social.mastodon }}" target="_blank" rel="me noopener noreferrer">
-              {% faIcon 'mastodon', 'brands', 20 %}
-              <span class="visually-hidden">Mastodon</span>
-            </a>
-          </li>
-        {% endif %}
-        {% if meta.author.social.bluesky %}
-          <li>
-            <a href="{{ meta.author.social.bluesky }}" target="_blank" rel="me noopener noreferrer">
-              {% faIcon 'bluesky', 'brands', 20 %}
-              <span class="visually-hidden">Bluesky</span>
-            </a>
-          </li>
-        {% endif %}
-        {% if meta.author.social.youtube %}
-          <li>
-            <a href="{{ meta.author.social.youtube }}" target="_blank" rel="me noopener noreferrer" title="YouTube">
-              {% faIcon 'youtube', 'brands', 20 %}
-              <span class="visually-hidden">YouTube</span>
-            </a>
-          </li>
-        {% endif %}
-        {% if meta.author.social.linkedin %}
-          <li>
-            <a href="{{ meta.author.social.linkedin }}" target="_blank" rel="me noopener noreferrer" title="LinkedIn">
-              {% faIcon 'linkedin', 'brands', 20 %}
-              <span class="visually-hidden">LinkedIn</span>
-            </a>
-          </li>
-        {% endif %}
+        {% endfor %}
         <li>
-          <a href="/feeds/"{% if url and url | startsWith('/feeds/') %} class="font-bold"{% endif %} title="Feeds">
-            {% faIcon 'rss', 'solid', 20 %}
-            <span class="visually-hidden">Feeds</span>
+          <a href="/feeds">
+            <span class="fa-solid fa-rss" aria-hidden="true"></span>
+            RSS
           </a>
         </li>
       </ul>
-    </div>
+    </nav>
+    <section class="site-footer-col">
+      <h2 class="site-footer-heading">Suporte e Legal</h2>
+      <ul class="site-footer-list">
+        <li>
+          <a href="{{ site.repoUrl }}" target="_blank" rel="me noopener noreferrer">
+            <span class="fa-brands fa-github" aria-hidden="true"></span>
+            Código fonte
+          </a>
+        </li>
+        <li>
+          <a href="/disclaimer">
+            <span class="fa-solid fa-triangle-exclamation" aria-hidden="true"></span>
+            Aviso legal
+          </a>
+        </li>
+        <li>
+          <a href="/accessibility">
+            <span class="fa-solid fa-universal-access" aria-hidden="true"></span>
+            Declaração de Acessibilidade
+          </a>
+        </li>
+        <li>
+          <a href="/privacy">
+            <span class="fa-solid fa-fingerprint" aria-hidden="true"></span>
+            Privacidade
+          </a>
+        </li>
+        <li>
+          <a href="{{ site.license.url }}" target="_blank" rel="me noopener noreferrer">
+            <span class="fa-regular fa-copyright" aria-hidden="true"></span>
+            {{ site.license.name }}</a>
+        </li>
+      </ul>
+    </section>
   </div>
-
-  <div class="wrapper flow">
-    <ul class="cluster" role="list" style="--gutter: var(--space-m)">
-      <li><a href="/accessibility/">Declaração de Acessibilidade</a></li>
-      <li><a href="/privacy/">Privacidade</a></li>
-      <li><a href="/disclaimer/">Aviso legal</a></li>
-      <li><a href="/explore/">Explorar</a></li>
-    </ul>
+  <div class="site-footer-copyright container">
+    <p class="meta">
+      &copy; 2012
+      <a href="{{ site.url }}">{{ site.title }}</a>
+      · Made by
+      <a href="{{ site.credits.madeByUrl }}">{{ site.credits.madeBy }}</a>
+      ·
+      <a href="{{ site.license.url }}">{{ site.license.name }}</a>
+    </p>
   </div>
 </footer>

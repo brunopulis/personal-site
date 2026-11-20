@@ -1,0 +1,85 @@
+{% set nowPage = collections.all | where('url', '/now/') | first %}
+{% set reading = collections.books | currentlyReading | reverse | first %}
+{% set recentShow = (collections.shows | where('data.status', 'assistindo') | sortByDate | first) or (collections.shows | sortByDate | first) %}
+{% set recentMovie = (collections.movies | where('data.status', 'assistindo') | sortByDate | first) or (collections.movies | sortByDate | first) %}
+
+<section class="margin-note margin-note--profile h-card flow">
+  <h2 class="margin-note-title">
+    <span class="p-name">{{ meta.author.name }}</span>
+  </h2>
+  <p class="p-note margin-note-bio">
+    <a href="/about/" class="author-avatar-link">
+      <img
+        class="u-photo author-avatar"
+        src="/assets/images/pulis-8bits-160.png"
+        alt="{{ meta.author.name }}"
+        width="56"
+        height="56"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+    {{ meta.author.bio.short }}
+  </p>
+  <p class="margin-note-link"><a class="u-url" href="/about/">Mais sobre mim</a></p>
+</section>
+
+<section class="margin-note flow">
+  <h2 class="margin-note-title">Agora</h2>
+  {% if nowPage and nowPage.data.focus %}
+    <p>{{ nowPage.data.focus }}</p>
+  {% endif %}
+  {% if nowPage and nowPage.data.location %}
+    <p class="meta">{{ nowPage.data.location }}</p>
+  {% endif %}
+  <p><a href="/now/">O retrato completo</a></p>
+</section>
+
+{% if reading %}
+  <section class="margin-note flow">
+    <h2 class="margin-note-title">Lendo</h2>
+    <p>
+      <a href="{{ reading.url }}">{{ reading.data.title }}</a>
+      {% if reading.data.author %}
+        <span class="meta">{{ reading.data.author }}</span>
+      {% endif %}
+    </p>
+  </section>
+{% endif %}
+
+<section class="margin-note flow">
+  <h2 class="margin-note-title">Vendo</h2>
+  <ul class="margin-note-list" role="list">
+    {% if recentShow %}
+      <li><a href="{{ recentShow.url }}">{{ recentShow.data.title }}</a> <span class="meta">série</span></li>
+    {% endif %}
+    {% if recentMovie %}
+      <li><a href="{{ recentMovie.url }}">{{ recentMovie.data.title }}</a> <span class="meta">filme</span></li>
+    {% endif %}
+  </ul>
+</section>
+
+<section class="margin-note flow">
+  <h2 class="margin-note-title">Ouvindo</h2>
+  <p>Violão flamenco, chorinho e música clássica.</p>
+</section>
+
+{% if meta.author.newsletter.enabled %}
+  <section class="margin-note flow">
+    <h2 class="margin-note-title">{{ meta.author.newsletter.title }}</h2>
+    <p>{{ meta.author.newsletter.description }}</p>
+    <p>
+      <a href="{{ meta.author.newsletter.action }}" rel="noopener noreferrer" target="_blank">Inscreva-se</a>
+    </p>
+  </section>
+{% endif %}
+
+<section class="margin-note flow">
+  <h2 class="margin-note-title">Blogroll</h2>
+  <ul role="list">
+    {% for site in blogroll | head(7) %}
+      <li><a href="{{ site.url }}">{{ site.title }}</a></li>
+    {% endfor %}
+  </ul>
+  <p><a href="/blogroll/">Ver todos →</a></p>
+</section>

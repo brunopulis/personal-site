@@ -1,89 +1,50 @@
-<section id="webmentions" class="region" style="--region-space: var(--space-xl)">
-  <div class="flow" style="--flow-space: var(--space-xs)">
-    <h2>
-      Respostas via <em>webmention's</em>
-    </h2>
-    <div id="webmentions-list">
-      <p>Carregando <em lang="en">webmentions</em>...</p>
-    </div>
-  </div>
-</section>
-
+{# partials/webmentions.njk
+ #
+ # Displays webmentions for a post. Fetched at build time via
+ # src/_data/webmentions.js.
+ #}
+{% set webmentions = webmentions[page.url] %}
 {% if webmentions and webmentions.length > 0 %}
-  <div class="flow" style="--flow-space: var(--space-s)">
-    {% for mention in webmentions %}
-      <article class="callout flow">
-        <div class="cluster" style="--gutter: var(--space-xs); --cluster-vertical-alignment: flex-start;">
-          {% if mention.author.photo %}
-            <img
-              class="avatar"
-              src="{{ mention.author.photo }}"
-              alt="{{ mention.author.name }}"
-              loading="lazy"
-            />
-          {% else %}
-            <div class="avatar center" style="background-color: var(--color-surface-raised);">
-              <span class="meta">
-                {{ mention.author.name | first }}
-              </span>
+  <section class="webmentions">
+    <h2>Webmentions</h2>
+    <ul class="webmentions-list">
+      {% for mention in webmentions %}
+        <li class="webmention">
+          <div class="webmention-author">
+            {% if mention.author.photo %}
+              <img src="{{ mention.author.photo }}" alt="{{ mention.author.name }}" width="40" height="40" loading="lazy">
+            {% endif %}
+            <a class="p-name u-url" href="{{ mention.author.url }}">{{ mention.author.name }}</a>
+            <span class="webmention-type">
+              {% if mention['wm-property'] == 'like-of' %}
+                liked this
+              {% elif mention['wm-property'] == 'repost-of' %}
+                reposted this
+              {% elif mention['wm-property'] == 'bookmark-of' %}
+                bookmarked this
+              {% elif mention['wm-property'] == 'mention-of' %}
+                mentioned this
+              {% else %}
+                replied
+              {% endif %}
+            </span>
+            <time class="dt-published" datetime="{{ mention.published }}">
+              {{ mention.published | readableDate }}
+            </time>
+          </div>
+          {% if mention.content and mention.content.text %}
+            <div class="webmention-content">
+              <p class="p-content">{{ mention.content.text }}</p>
+              <a class="u-url" href="{{ mention.url }}">View original</a>
             </div>
           {% endif %}
-          <div style="flex: 1 1 16rem; min-width: 0;">
-            <div class="cluster" style="--gutter: var(--space-2xs)">
-              <a
-                href="{{ mention.author.url }}"
-                target="_blank"
-                rel="noopener"
-              >
-                {{ mention.author.name }}
-              </a>
-              <span>
-                {% if mention['wm-property'] == 'like-of' %}
-                  gostei disso
-                {% elif mention['wm-property'] == 'repost-of' %}
-                  repostei isso
-                {% elif mention['wm-property'] == 'bookmark-of' %}
-                  favoritei isso
-                {% elif mention['wm-property'] == 'mention-of' %}
-                  mencionei isso
-                {% else %}
-                  respondi
-                {% endif %}
-              </span>
-              <time class="meta" datetime="{{ mention.published }}">
-                {{ mention.published | readableDate }}
-              </time>
-            </div>
-            {% if mention.content and mention.content.text %}
-              <p>
-                {{ mention.content.text | truncate(280) }}
-              </p>
-            {% endif %}
-            <a
-              href="{{ mention.url }}"
-              target="_blank"
-              rel="noopener"
-            >
-              Ver o original
-            </a>
-          </div>
-        </div>
-      </article>
-    {% endfor %}
-  </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
 {% else %}
-  <div class="region flow" style="--region-space: var(--space-l)">
-    <p>Ainda não há menções via webmention. Seja o primeiro a responder!</p>
-    <p>
-      <a
-        href="https://indieweb.org/Webmention"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Aprenda sobre <em>webmentions</em>
-      </a>
-    </p>
-  </div>
+  <section class="webmentions">
+    <h2>Webmentions</h2>
+    <p class="webmentions-empty">No webmentions yet. <a href="https://indieweb.org/Webmention" target="_blank" rel="noopener">Learn about webmentions</a></p>
+  </section>
 {% endif %}
-
-<script src="/assets/js/webmentions.js" defer></script>
