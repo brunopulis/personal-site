@@ -43,6 +43,30 @@ export const buildTagGroups = rows => {
   });
 };
 
+export const groupTagsByLetter = tags => {
+  if (!Array.isArray(tags)) return [];
+
+  const groups = new Map();
+
+  for (const tag of tags) {
+    const initial = String(tag?.name ?? '')
+      .trim()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .charAt(0)
+      .toLocaleUpperCase('pt-BR');
+    if (!initial) continue;
+
+    if (!groups.has(initial)) groups.set(initial, []);
+    groups.get(initial).push(tag);
+  }
+
+  return Array.from(groups, ([letter, items]) => ({
+    letter,
+    tags: [...items].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'))
+  })).sort((a, b) => a.letter.localeCompare(b.letter, 'pt-BR'));
+};
+
 export const chunk = (array, size) => {
   const chunks = [];
   for (let i = 0; i < array.length; i += size) {

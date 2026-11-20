@@ -1,7 +1,7 @@
 import {svgShortcode} from './shortcodes/svg.js';
-import {faIconShortcode} from './shortcodes/fa-icon.js';
+import {currentYear} from '../../scripts/lib/util.js';
 
 export default {
   svgShortcode,
-  faIconShortcode
+  year: currentYear
 };

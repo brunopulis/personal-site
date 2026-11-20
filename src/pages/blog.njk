@@ -1,64 +1,50 @@
 ---
-layout: page
 permalink: '/blog/index.html'
 title: Arquivo
 description: Artigos e conteúdos longos sobre acessibilidade, desenvolvimento web e a vida por trás da tela.
 ---
 
-{% set yearGroups = collections.posts | archiveByYear %}
-{% set total = collections.posts | length %}
-{% set issue = [0] %}
-
-<div class="home-grid">
-  <div class="h-feed">
-    {% for yearGroup in yearGroups %}
-      <div
-        class="blog-year"
-        id="year-{{ yearGroup.year }}"
-        aria-labelledby="year-{{ yearGroup.year }}-title">
-        <h2 class="blog-year-title" id="year-{{ yearGroup.year }}-title">{{ yearGroup.year }}</h2>
-        <ol class="blog-index" role="list">
-          {% for post in yearGroup.items %}
-            {% set idx = issue.pop() %}
-            {% set _ = issue.push(idx + 1) %}
-            {% set dateVal = post.date %}
-            {% set url = post.url or post.id %}
-            {% set title = (post.data and post.data.title) or post.title %}
-            {% set description = (post.data and post.data.description) or post.description or (post.templateContent | default('') | striptags | truncate(160)) %}
-            {% set tags = (post.data and post.data.tags) or post.tags or [] %}
-            <li>
-              <article class="blog-entry h-entry">
-                {% if dateVal %}
-                  <time class="blog-date dt-published" datetime="{{ dateVal | htmlDateString }}">
-                    {{- dateVal | readableDate('DD de MMM') -}}
-                  </time>
-                {% endif %}
-
-                <h3 class="blog-entry-title p-name">
-                  <span class="issue-number">#{{ total - idx }}</span>
-                  <a class="u-url" href="{{ url }}">{{ title }}</a>
-                </h3>
-
-                {% if description %}
-                  <p class="blog-entry-summary p-summary">{{ description }}</p>
-                {% endif %}
-
-                {% if tags %}
-                  <ul class="cluster blog-entry-tags" role="list" style="--gutter: var(--space-2xs)">
-                    {% for tag in tags %}
-                      <li><a class="p-category" href="/tags/{{ tag | slug }}/">#{{ tag }}</a></li>
-                    {% endfor %}
-                  </ul>
-                {% endif %}
-              </article>
-            </li>
-          {% endfor %}
-        </ol>
-      </div>
-    {% endfor %}
+<article class="h-entry page">
+  <div class="e-content">
+    <p>Todos os {{ collections.posts.length }} posts, primeiro os mais recentes.</p>
+    <div class="h-feed">
+      {% set groupedPosts = collections.posts | groupPostsByMonth %}
+      {% for month in groupedPosts %}
+        <section class="archive-month">
+          <h2 class="archive-month-heading">{{ month.monthYear }}</h2>
+          <ul class="post-list">
+            {% for post in month.posts %}
+              <li class="h-entry">
+                <div class="post-content">
+                  <h2>
+                    <a class="u-url p-name post-title-archive" href="{{ post.url }}" data-pagefind-meta="title">{{ post.data.title }}</a>
+                  </h2>
+                  <div class="post-meta post-meta-archive">
+                    <time class="dt-published post-date" datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+                    <span class="separator">·</span>
+                    <span class="post-type">Artigo por: {{ site.author.name }}</span>
+                    <span class="separator">·</span>
+                    <span class="post-stats">{{ post.templateContent | readingTime }}</span>
+                    <span class="separator">·</span>
+                    <span class="post-stats">{{ post.templateContent | wordCount }} palavras</span>
+                  </div>
+                  {% if post.data.tags %}
+                    <p class="post-tags-small">
+                      {% set taglist = post.data.tags | filterTagList %}
+                      {% for tag in taglist %}
+                        <a class="p-category tag tag-small" href="/tags/#{{ tag | slugify }}">{{ tag }}</a>
+                      {% endfor %}
+                    </p>
+                  {% endif %}
+                  {% if post.data.description %}
+                    <p class="post-description">{{ post.data.description }}</p>
+                  {% endif %}
+                </div>
+              </li>
+            {%- endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+    </div>
   </div>
-
-  <aside class="home-margin">
-    {% include "partials/margin-notes.njk" %}
-  </aside>
-</div>
+</article>

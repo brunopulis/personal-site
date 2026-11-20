@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import {fileURLToPath} from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..', '..');
@@ -9,7 +9,7 @@ function getAllFiles(dir) {
   const files = [];
   function walk(dir) {
     if (!fs.existsSync(dir)) return;
-    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    const entries = fs.readdirSync(dir, {withFileTypes: true});
     for (const entry of entries) {
       const fullPath = path.join(dir, entry.name);
       if (entry.isDirectory()) {
@@ -24,7 +24,10 @@ function getAllFiles(dir) {
 }
 
 function countWords(content) {
-  const text = content.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const text = content
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
   return text.split(' ').filter(w => w.length > 0).length;
 }
 
@@ -41,7 +44,7 @@ function extractFrontmatter(content) {
     const keyMatch = line.match(/^(\w+):\s*(.*)$/);
     if (keyMatch) {
       if (currentKey) {
-        frontmatter[currentKey] = currentArray.length > 0 ? currentArray : (frontmatter[currentKey] || null);
+        frontmatter[currentKey] = currentArray.length > 0 ? currentArray : frontmatter[currentKey] || null;
       }
       currentKey = keyMatch[1];
       const value = keyMatch[2].trim();
@@ -50,19 +53,27 @@ function extractFrontmatter(content) {
         currentArray = [];
       } else if (value.startsWith('[')) {
         const arrayContent = value.slice(1, -1);
-        currentArray = arrayContent.split(',').map(s => s.trim().replace(/['"]/g, '')).filter(Boolean);
+        currentArray = arrayContent
+          .split(',')
+          .map(s => s.trim().replace(/['"]/g, ''))
+          .filter(Boolean);
         frontmatter[currentKey] = currentArray;
         currentKey = null;
       } else {
         frontmatter[currentKey] = value.replace(/^['"]|['"]$/g, '');
       }
     } else if (line.match(/^\s+-\s+(.+)$/) && currentKey) {
-      currentArray.push(line.match(/^\s+-\s+(.+)$/)[1].trim().replace(/['"]/g, ''));
+      currentArray.push(
+        line
+          .match(/^\s+-\s+(.+)$/)[1]
+          .trim()
+          .replace(/['"]/g, '')
+      );
     }
   }
 
   if (currentKey) {
-    frontmatter[currentKey] = currentArray.length > 0 ? currentArray : (frontmatter[currentKey] || null);
+    frontmatter[currentKey] = currentArray.length > 0 ? currentArray : frontmatter[currentKey] || null;
   }
 
   return frontmatter;
@@ -84,30 +95,32 @@ function processContent(baseDir, subDir) {
   const dir = path.join(baseDir, subDir);
   const files = getAllFiles(dir);
 
-  const items = files.map(file => {
-    const content = fs.readFileSync(file, 'utf-8');
-    const frontmatter = extractFrontmatter(content);
-    const date = extractDate(frontmatter);
+  const items = files
+    .map(file => {
+      const content = fs.readFileSync(file, 'utf-8');
+      const frontmatter = extractFrontmatter(content);
+      const date = extractDate(frontmatter);
 
-    let textContent = content;
-    const fmMatch = content.match(/^---\n[\s\S]*?\n---/);
-    if (fmMatch) {
-      textContent = content.slice(fmMatch[0].length).trim();
-    }
+      let textContent = content;
+      const fmMatch = content.match(/^---\n[\s\S]*?\n---/);
+      if (fmMatch) {
+        textContent = content.slice(fmMatch[0].length).trim();
+      }
 
-    const markdownContent = textContent
-      .replace(/!\[.*?\]\(.*?\)/g, '')
-      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-      .replace(/#{1,6}\s/g, '')
-      .replace(/[*_`~]/g, '')
-      .replace(/^\s*[-*+]\s+/gm, '')
-      .replace(/^\s*\d+\.\s+/gm, '');
+      const markdownContent = textContent
+        .replace(/!\[.*?\]\(.*?\)/g, '')
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+        .replace(/#{1,6}\s/g, '')
+        .replace(/[*_`~]/g, '')
+        .replace(/^\s*[-*+]\s+/gm, '')
+        .replace(/^\s*\d+\.\s+/gm, '');
 
-    const words = countWords(markdownContent);
-    const tags = Array.isArray(frontmatter.tags) ? frontmatter.tags : [];
+      const words = countWords(markdownContent);
+      const tags = Array.isArray(frontmatter.tags) ? frontmatter.tags : [];
 
-    return { date, words, tags };
-  }).filter(item => item.date !== null);
+      return {date, words, tags};
+    })
+    .filter(item => item.date !== null);
 
   return items;
 }
@@ -159,7 +172,6 @@ export default function () {
 
   return {
     totalPosts,
-    totalNewsletters,
     totalContent,
     totalWords,
     averageWordsPerPost,

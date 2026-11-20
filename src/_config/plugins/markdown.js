@@ -10,6 +10,24 @@ import markdownitMark from 'markdown-it-mark';
 import markdownitAbbr from 'markdown-it-abbr';
 import {slugifyString} from '../filters/slugify.js';
 
+const SAFE_ATTRIBUTE_NAMES = new Set(['class', 'loading', 'eleventy:widths']);
+
+export const escapeAttribute = value => {
+  if (value === undefined || value === null) return '';
+
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+};
+
+export const isSafeAttributeName = name => {
+  if (typeof name !== 'string') return false;
+  return SAFE_ATTRIBUTE_NAMES.has(name) || /^data-[A-Za-z][\w-]*$/.test(name);
+};
+
 export const markdownLib = markdownIt({
   html: true,
   breaks: true,
@@ -31,7 +49,6 @@ export const markdownLib = markdownIt({
   .use(markdownItClass, {})
   .use(markdownItLinkAttributes, [
     {
-      // match external links
       matcher(href) {
         return href.match(/^https?:\/\//);
       },
@@ -47,19 +64,27 @@ export const markdownLib = markdownIt({
   .use(md => {
     md.renderer.rules.image = (tokens, idx) => {
       const token = tokens[idx];
-      const src = token.attrGet('src');
-      const alt = token.content || '';
-      const caption = token.attrGet('title');
+      const attributes = [
+        ['src', token.attrGet('src') || ''],
+        ['alt', token.content || '']
+      ];
 
-      // Collect attributes
-      const attributes = token.attrs || [];
-      const hasEleventyWidths = attributes.some(([key]) => key === 'eleventy:widths');
+      const extraAttributes = (token.attrs || []).filter(
+        ([key]) => key !== 'src' && key !== 'alt' && isSafeAttributeName(key)
+      );
+      const hasEleventyWidths = extraAttributes.some(([key]) => key === 'eleventy:widths');
       if (!hasEleventyWidths) {
-        attributes.push(['eleventy:widths', '650,960,1400']);
+        extraAttributes.push(['eleventy:widths', '650,960,1400']);
       }
 
-      const attributesString = attributes.map(([key, value]) => `${key}="${value}"`).join(' ');
-      const imgTag = `<img src="${src}" alt="${alt}" ${attributesString}>`;
-      return caption ? `<figure>${imgTag}<figcaption>${caption}</figcaption></figure>` : imgTag;
+      const attributesString = [...attributes, ...extraAttributes]
+        .map(([key, value]) => `${key}="${escapeAttribute(value)}"`)
+        .join(' ');
+      const imgTag = `<img ${attributesString}>`;
+      const caption = token.attrGet('title');
+
+      return caption
+        ? `<figure>${imgTag}<figcaption>${escapeAttribute(caption)}</figcaption></figure>`
+        : imgTag;
     };
   });

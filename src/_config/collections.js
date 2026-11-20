@@ -1,11 +1,11 @@
 import fs from 'node:fs';
-import blogroll from '../_data/blogroll.json' with {type: 'json'};
+import blogroll from '../_data/blogroll.js';
 import {slugifyString} from './filters/slugify.js';
 import {buildTagGroups, chunk} from './taxonomy/tags-core.js';
 
-const getPosts = collection => collection.getFilteredByGlob('./src/content/posts/**/*.md').reverse();
-
-export const getAllPosts = getPosts;
+export const getAllPosts = collection => {
+  return collection.getFilteredByGlob('./src/content/posts/**/*.md').reverse();
+};
 
 export const getAllLikes = collection => {
   return collection.getFilteredByGlob('./src/content/likes/**/*.md').reverse();
@@ -50,11 +50,19 @@ export const getAllPoetry = collection => {
   return collection.getFilteredByGlob('./src/content/poetry/**/*.md').reverse();
 };
 
+export const tagList = collection => {
+  const tagsSet = new Set();
+  collection.getAll().forEach(item => {
+    if (!item.data.tags) return;
+    item.data.tags.filter(tag => !['posts', 'docs', 'all'].includes(tag)).forEach(tag => tagsSet.add(tag));
+  });
+  return Array.from(tagsSet).sort();
+};
+
 const FEED_SOURCES = [
   {glob: './src/content/posts/**/*.md', type: 'post'},
   {glob: './src/content/notes/**/*.md', type: 'note'},
   {glob: './src/content/likes/**/*.md', type: 'like'},
-  {glob: './src/content/newsletters/**/*.md', type: 'newsletter'},
   {glob: './src/content/books/**/*.md', type: 'book'},
   {glob: './src/content/watching/movies/**/*.md', type: 'movie'},
   {glob: './src/content/watching/shows/**/*.md', type: 'show'},
@@ -97,7 +105,6 @@ const TAG_CONTENT_GLOBS = [
   './src/content/notes/**/*.md',
   './src/content/books/**/*.md',
   './src/content/likes/**/*.md',
-  './src/content/newsletters/**/*.md',
   './src/content/poetry/**/*.md',
   './src/content/watching/movies/**/*.md',
   './src/content/watching/shows/**/*.md'
@@ -155,7 +162,7 @@ export const getTagsPages = collection => {
 export const getPostCategories = collection => {
   const byCategory = new Map();
 
-  getPosts(collection).forEach(post => {
+  getAllPosts(collection).forEach(post => {
     const label = post.data?.category;
     if (!label) return;
     if (!byCategory.has(label)) byCategory.set(label, []);
