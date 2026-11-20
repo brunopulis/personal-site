@@ -7,9 +7,8 @@
  * @returns {Object} -
  */
 
-import fs from 'node:fs';
-import path from 'node:path';
 import dotenv from 'dotenv';
+
 dotenv.config();
 
 // add yaml support
@@ -17,7 +16,6 @@ import {load as yamlLoad} from 'js-yaml';
 
 import {
   getAllPosts,
-  getAllNewsletters,
   getAllBooks,
   getAllFeed,
   blogrollCategories,
@@ -27,6 +25,7 @@ import {
   getAllNotes,
   getAllPoetry,
   getWatchingYears,
+  tagList,
   getTagsPages,
   getPostCategories
 } from './src/_config/collections.js';
@@ -36,24 +35,12 @@ import filters, {formatNumber} from './src/_config/filters.js';
 import plugins from './src/_config/plugins.js';
 import shortcodes from './src/_config/shortcodes.js';
 
-import blogroll from './src/_data/blogroll.json' with {type: 'json'};
-import {svgToJpeg} from './src/_config/events/svg-to-jpeg.js';
-import {validateCategories} from './src/_config/taxonomy/validate.js';
+import {wordCount, totalWords, sortByOrder, filterTagList, isoDate} from './src/_config/filters/starter.js';
 import {syncPosters} from './scripts/sync-posters.js';
 
 export default async function (eleventyConfig) {
   eleventyConfig.on('eleventy.before', async () => {
-    // sass --watch (dev:css) handles CSS compilation in dev mode;
-    // build scripts handle it in production.
-    if (process.env.ELEVENTY_RUN_MODE !== 'serve') {
-      await events.buildAllCss();
-    }
-
     await syncPosters();
-
-    validateCategories().forEach(({file, category}) => {
-      console.warn(`[taxonomia] "${category}" fora do vocabulário em ${file}`);
-    });
   });
 
   // Drafts in `src/drafts/` must never publish: ignore them outside serve/watch
@@ -82,8 +69,7 @@ export default async function (eleventyConfig) {
   // Collections
   eleventyConfig.addCollection('posts', getAllPosts);
   eleventyConfig.addCollection('postCategories', getPostCategories);
-  eleventyConfig.addCollection('tagsPages', getTagsPages);
-  eleventyConfig.addCollection('newsletters', getAllNewsletters);
+  eleventyConfig.addCollection('tagList', tagList);
   eleventyConfig.addCollection('books', getAllBooks);
   eleventyConfig.addCollection('likes', getAllLikes);
   eleventyConfig.addCollection('movies', getAllMovies);
@@ -97,6 +83,7 @@ export default async function (eleventyConfig) {
   // Plugins
   eleventyConfig.addPlugin(plugins.htmlConfig);
   eleventyConfig.addPlugin(plugins.drafts);
+  eleventyConfig.addPlugin(plugins.fontAwesome);
 
   eleventyConfig.addPlugin(plugins.EleventyRenderPlugin);
   eleventyConfig.addPlugin(plugins.rss);
@@ -135,9 +122,11 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('striptags', filters.striptags);
   eleventyConfig.addFilter('slugify', filters.slugifyString);
   eleventyConfig.addFilter('startsWith', filters.startsWith);
+  eleventyConfig.addFilter('excerpt', filters.excerpt);
   eleventyConfig.addFilter('where', filters.where);
   eleventyConfig.addFilter('concat', filters.concat);
-  eleventyConfig.addFilter('archiveByYear', filters.archiveByYear);
+  eleventyConfig.addFilter('groupPostsByMonth', filters.groupPostsByMonth);
+  eleventyConfig.addFilter('groupTagsByLetter', filters.groupTagsByLetter);
   eleventyConfig.addFilter('booksByYear', filters.booksByYear);
   eleventyConfig.addFilter('bookCategories', filters.bookCategories);
   eleventyConfig.addFilter('currentlyReading', books => filters.currentlyReading(books));
@@ -149,7 +138,6 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('formatNumber', formatNumber);
   eleventyConfig.addFilter('sortByDate', filters.sortByDate);
   eleventyConfig.addFilter('limit', filters.limit);
-  eleventyConfig.addFilter('renderTransforms', filters.renderTransforms);
   eleventyConfig.addFilter('lastModified', filters.lastModified);
   eleventyConfig.addFilter('toRfc822Date', filters.toRfc822Date);
   eleventyConfig.addFilter('readableDate', filters.readableDate);
@@ -157,11 +145,17 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('readingTime', filters.readingTime);
   eleventyConfig.addFilter('xmlEscape', filters.xmlEscape);
   eleventyConfig.addFilter('head', filters.head);
-  eleventyConfig.addFilter('htmlToAbsoluteUrls', filters.htmlToAbsoluteUrls);
+  eleventyConfig.addFilter('assetHash', filters.assetHash);
+  eleventyConfig.addFilter('wordCount', wordCount);
+  eleventyConfig.addFilter('totalWords', totalWords);
+  eleventyConfig.addFilter('sortByOrder', sortByOrder);
+  eleventyConfig.addFilter('filterTagList', filterTagList);
+  eleventyConfig.addFilter('isoDate', isoDate);
+  eleventyConfig.addFilter('markdown', content => plugins.markdownLib.render(content));
 
   // Shortcodes
   eleventyConfig.addShortcode('svg', shortcodes.svgShortcode);
-  eleventyConfig.addShortcode('faIcon', shortcodes.faIconShortcode);
+  eleventyConfig.addShortcode('year', shortcodes.year);
 
   // Events: after build
   if (process.env.ELEVENTY_RUN_MODE === 'serve') {
@@ -171,6 +165,7 @@ export default async function (eleventyConfig) {
   // addPassthroughCopy — selective, not the entire src/assets/
   eleventyConfig.addPassthroughCopy('src/assets/og-images');
   eleventyConfig.addPassthroughCopy({'src/assets/js': 'assets/js'});
+  eleventyConfig.addPassthroughCopy({'src/assets/css': 'assets/css'});
   eleventyConfig.addPassthroughCopy({'src/assets/images': 'assets/images'});
   eleventyConfig.addPassthroughCopy({'src/assets/og-images': 'assets/og-images'});
   eleventyConfig.addPassthroughCopy({'src/assets/apple-touch-icon.png': 'assets/apple-touch-icon.png'});

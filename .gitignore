@@ -133,3 +133,5 @@ temp/
 .vercel
 
 .sequoia-state.json
+# ux-validate: auditorias de sites publicados
+ux-validate-audits/

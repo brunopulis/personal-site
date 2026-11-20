@@ -9,23 +9,17 @@
     "type": "git",
     "url": "https://github.com/brunopulis/personal-site.git"
   },
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.21.0",
   "scripts": {
     "clean": "rimraf _site",
     "clean:og": "rimraf src/assets/og-images",
     "dev": "run-p dev:*",
-    "dev:css": "node scripts/build-css.js --watch",
     "dev:11ty": "cross-env ELEVENTY_ENV=development eleventy --serve",
     "start": "npm run dev:11ty",
-    "dev:search": "node scripts/tina-admin-ignore.js && npx pagefind --site _site --serve",
-    "cms": "tinacms dev -c \"npm run dev\"",
-    "colors": "node ./src/_config/setup/create-colors.js",
     "build": "npm run clean && npm run build:11ty && npm run build:admin && npm run build:search",
     "build:11ty": "cross-env ELEVENTY_ENV=production eleventy",
-    "build:admin": "if [ -n \"$TINA_CLIENT_ID\" ] && [ -n \"$TINA_TOKEN\" ]; then tinacms build; else tinacms build --local --skip-cloud-checks --skip-indexing; fi && node scripts/tina-admin-ignore.js",
     "build:search": "npx pagefind --site _site",
     "build:setup": "node scripts/build-setup.js",
-    "build:css": "node scripts/build-css.js",
     "add-movie": "node scripts/add-movie.js",
     "add-book": "node scripts/add-book.js",
     "test": "vitest run",
@@ -33,10 +27,9 @@
     "test:watch": "vitest",
     "verify": "node scripts/test-changed.js --all --e2e",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "cypress run",
+    "test:e2e:headless": "cypress run",
     "test:e2e:chrome": "cypress --browser chrome-for-testing",
     "test:e2e:open": "cypress open",
-    "test:e2e:ci": "start-server-and-test 'eleventy --serve --port=8080' http://localhost:8080 'cypress run'",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -47,13 +40,15 @@
   "dependencies": {
     "@11ty/eleventy-plugin-rss": "^3.1.0",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
+    "@11ty/font-awesome": "^2.0.0",
     "@fortawesome/fontawesome-free": "^7.3.1",
+    "chota": "^0.9.2",
     "lite-youtube-embed": "^0.3.4"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-fetch": "^6.0.1",
     "@11ty/eleventy-img": "^7.1.1",
-    "@tinacms/cli": "^4.0.4",
     "@toycode/markdown-it-class": "^1.2.4",
     "@vitest/coverage-v8": "^5.1.0",
     "autoprefixer": "^10.6.2",
@@ -84,12 +79,9 @@
     "postcss": "^8.5.32",
     "prettier": "^3.9.10",
     "rimraf": "^6.1.4",
-    "sass": "^1.108.0",
     "sharp": "^0.35.5",
     "slugify": "^1.6.9",
-    "start-server-and-test": "^3.0.13",
     "svgo": "^4.1.0",
-    "tinacms": "^3.15.1",
     "vitest": "^5.1.0"
   }
 }
