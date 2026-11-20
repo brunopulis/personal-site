@@ -7,16 +7,16 @@ Ditch these styles altogether if not required for the website.
 /* Make sure table content scrolls horizontally when space no longer permits visiblity of full table */
 table {
   border-collapse: collapse;
-  margin: 1.5rem 0;
-  overflow-x: scroll;
+  margin-block: var(--space-m);
+  overflow-x: auto;
   width: 100%;
 }
 
 /* Add border to all table cells and aligned content left */
 td,
 th {
-  border: var(--stroke);
-  padding: 0.5rem;
+  border: var(--stroke-width) var(--stroke-style) var(--stroke-color);
+  padding: var(--space-2xs);
   text-align: left;
 }
 

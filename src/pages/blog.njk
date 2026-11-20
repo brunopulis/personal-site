@@ -1,88 +1,64 @@
 ---
 layout: page
 permalink: '/blog/index.html'
-title: Blog
+title: Arquivo
+description: Artigos e conteúdos longos sobre acessibilidade, desenvolvimento web e a vida por trás da tela.
 ---
 
 {% set yearGroups = collections.posts | archiveByYear %}
+{% set total = collections.posts | length %}
+{% set issue = [0] %}
 
-<div class="h-feed">
-  <header class="blog-header">
-    <a class="visually-hidden u-url" href="{{ meta.url }}/blog/" aria-label="Blog"></a>
-    <p class="blog-lede">
-      Artigos e conteúdos longos sobre acessibilidade, desenvolvimento web e a vida por trás da tela.
-    </p>
-    <p class="blog-count">
-      Arquivo completo: {{ collections.posts | length }} artigos publicados desde {{ (collections.posts | last).date | readableDate('YYYY') }}.
-    </p>
+<div class="home-grid">
+  <div class="h-feed">
+    {% for yearGroup in yearGroups %}
+      <div
+        class="blog-year"
+        id="year-{{ yearGroup.year }}"
+        aria-labelledby="year-{{ yearGroup.year }}-title">
+        <h2 class="blog-year-title" id="year-{{ yearGroup.year }}-title">{{ yearGroup.year }}</h2>
+        <ol class="blog-index" role="list">
+          {% for post in yearGroup.items %}
+            {% set idx = issue.pop() %}
+            {% set _ = issue.push(idx + 1) %}
+            {% set dateVal = post.date %}
+            {% set url = post.url or post.id %}
+            {% set title = (post.data and post.data.title) or post.title %}
+            {% set description = (post.data and post.data.description) or post.description or (post.templateContent | default('') | striptags | truncate(160)) %}
+            {% set tags = (post.data and post.data.tags) or post.tags or [] %}
+            <li>
+              <article class="blog-entry h-entry">
+                {% if dateVal %}
+                  <time class="blog-date dt-published" datetime="{{ dateVal | htmlDateString }}">
+                    {{- dateVal | readableDate('DD de MMM') -}}
+                  </time>
+                {% endif %}
 
-    <div class="callout flow blog-rss">
-      <p class="cluster" style="--gutter: var(--space-2xs)">
-        {% faIcon 'rss', 'solid', 24 %}
-        <a href="/feeds/blog/rss.xml">
-          Assine o meu feed do blog.
-        </a>
-      </p>
-    </div>
-  </header>
+                <h3 class="blog-entry-title p-name">
+                  <span class="issue-number">#{{ total - idx }}</span>
+                  <a class="u-url" href="{{ url }}">{{ title }}</a>
+                </h3>
 
-  <nav class="cluster blog-subnav" style="--gutter: var(--space-s-m)" aria-label="Navegação do arquivo">
-    <span class="blog-subnav-current" aria-current="true">Todas as postagens</span>
-    <a href="/blog/categorias/">Categorias</a>
-    <a href="/tags/">Tags</a>
-  </nav>
+                {% if description %}
+                  <p class="blog-entry-summary p-summary">{{ description }}</p>
+                {% endif %}
 
-  <nav class="blog-jump" aria-labelledby="blog-jump-label">
-    <span class="meta blog-jump-label" id="blog-jump-label">Navegar por ano</span>
-    <ol class="cluster blog-jump-list" role="list" style="--gutter: var(--space-s-m)">
-      {% for yearGroup in yearGroups %}
-        <li>
-          <a href="#year-{{ yearGroup.year }}">{{ yearGroup.year }}</a>
-        </li>
-      {% endfor %}
-    </ol>
-  </nav>
+                {% if tags %}
+                  <ul class="cluster blog-entry-tags" role="list" style="--gutter: var(--space-2xs)">
+                    {% for tag in tags %}
+                      <li><a class="p-category" href="/tags/{{ tag | slug }}/">#{{ tag }}</a></li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </article>
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    {% endfor %}
+  </div>
 
-  {% for yearGroup in yearGroups %}
-    <div
-      class="blog-year"
-      id="year-{{ yearGroup.year }}"
-      aria-labelledby="year-{{ yearGroup.year }}-title">
-      <h2 class="blog-year-title" id="year-{{ yearGroup.year }}-title">{{ yearGroup.year }}</h2>
-      <ol class="blog-index" role="list">
-        {% for post in yearGroup.items %}
-          {% set dateVal = post.date %}
-          {% set url = post.url or post.id %}
-          {% set title = (post.data and post.data.title) or post.title %}
-          {% set description = (post.data and post.data.description) or post.description or (post.templateContent | default('') | striptags | truncate(160)) %}
-          {% set tags = (post.data and post.data.tags) or post.tags or [] %}
-          <li>
-            <article class="blog-entry h-entry">
-              {% if dateVal %}
-                <time class="blog-date dt-published" datetime="{{ dateVal | htmlDateString }}">
-                  {{- dateVal | readableDate('DD de MMM') -}}
-                </time>
-              {% endif %}
-
-              <h3 class="blog-entry-title p-name">
-                <a class="u-url" href="{{ url }}">{{ title }}</a>
-              </h3>
-
-              {% if description %}
-                <p class="blog-entry-summary p-summary">{{ description }}</p>
-              {% endif %}
-
-              {% if tags %}
-                <ul class="cluster blog-entry-tags" role="list" style="--gutter: var(--space-2xs)">
-                  {% for tag in tags %}
-                    <li><a class="p-category" href="/tags/{{ tag | slug }}/">#{{ tag }}</a></li>
-                  {% endfor %}
-                </ul>
-              {% endif %}
-            </article>
-          </li>
-        {% endfor %}
-      </ol>
-    </div>
-  {% endfor %}
+  <aside class="home-margin">
+    {% include "partials/margin-notes.njk" %}
+  </aside>
 </div>

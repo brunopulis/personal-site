@@ -1,5 +1,6 @@
 // =============================================================================
 // Global styles
+//
 // Low-specificity, global styles that apply to the whole
 // Project: https://cube.fyi/css.html
 // =============================================================================
@@ -18,37 +19,55 @@ body {
 }
 
 .site-header {
-  border-block-end: 1px solid var(--color-light-silver-300);
+  border-block-end: 1px solid var(--color-rule);
 }
 
 .site-header__brand {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
   font-weight: var(--font-weight-bold);
   line-height: 1.2;
 }
 
-.site-header__role {
-  letter-spacing: 0;
-  font-weight: var(--font-weight-regular);
+.site-header__avatar {
+  display: block;
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  image-rendering: pixelated;
+  object-fit: cover;
 }
 
-// Base typesetting
+.site-header__identity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.site-header__role {
+  font-size: var(--font-size-meta);
+  letter-spacing: 0;
+  font-weight: var(--font-weight-regular);
+  color: var(--color-ink-soft);
+}
+
+@media (max-width: 63.99rem) {
+  .site-header__role {
+    display: none;
+  }
+}
+
+// Base typesetting — headings stay ink; the wine is reserved for the
+// structural mark (section dash and index underline), never the words.
 :is(h1, h2, h3) {
-  color: var(--color-blood-red-950);
+  color: var(--color-ink);
   font-family: var(--font-display);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-compact);
   letter-spacing: var(--tracking-compact);
   max-width: var(--measure-compact);
   text-wrap: balance;
-}
-
-// On dark paper the vinho headings fall to ~1.2:1; use the light ink instead
-@media (prefers-color-scheme: dark) {
-  :is(h1, h2, h3) {
-    color: var(--color-ink);
-  }
 }
 
 h1,

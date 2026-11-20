@@ -17,15 +17,13 @@ entry title.
 
 /* The section mark — the red pencil flags the room, not the words. */
 .blogroll-title {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-xs-s);
+  @include section-mark;
 }
 
 .blogroll-lede {
   margin-block-start: var(--space-xs-s);
   font-size: var(--font-size-lede);
-  line-height: 1.7;
+  line-height: var(--line-height-loose);
   color: var(--color-text);
 }
 
@@ -44,9 +42,7 @@ entry title.
 }
 
 .blogroll-category {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-xs-s);
+  @include section-mark;
 }
 
 .blogroll-category-count {
@@ -91,9 +87,7 @@ entry title.
 /* The index mark — proof underline on hover/focus. */
 .blogroll-entry-title a:hover,
 .blogroll-entry-title a:focus-visible {
-  text-decoration-color: var(--color-proof);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.22em;
+  @include mark-underline;
 }
 
 /* The RSS link in the margin — quiet as data. */

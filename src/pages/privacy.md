@@ -4,8 +4,6 @@ title: Privacidade
 description: 'Como este site coleta e utiliza seus dados'
 ---
 
-{{ description }}
-
 Sua privacidade é importante. Este site foi construído para ser leve e respeitar quem o visita, por isso tenta coletar o mínimo possível de dados.
 
 ## Analytics

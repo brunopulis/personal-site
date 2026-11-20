@@ -6,67 +6,69 @@ eleventyComputed:
   description: 'Blogs e sites que sigo e recomendo na comunidade de desenvolvimento web, acessibilidade e IndieWeb.'
 ---
 
-<div class="flow" style="--flow-space: var(--space-l)">
-  <header class="blogroll-header">
-    <h1 class="blogroll-title">
-      {{ title }}
-    </h1>
-    <p class="blogroll-lede">
-      Aqui estão alguns blogs e sites que sigo e recomendo. Esta é uma lista selecionada de criadores de
-      conteúdo de qualidade nas comunidades de desenvolvimento web, acessibilidade e IndieWeb.
-    </p>
-    <p class="blogroll-count">{{ blogroll | length }} blogs e sites recomendados</p>
-  </header>
+<div class="region">
+  <div class="flow" style="--flow-space: var(--space-l)">
+    <header class="blogroll-header">
+      <h1 class="blogroll-title">
+        {{ title }}
+      </h1>
+      <p class="blogroll-lede">
+        Aqui estão alguns blogs e sites que sigo e recomendo. Esta é uma lista selecionada de criadores de
+        conteúdo de qualidade nas comunidades de desenvolvimento web, acessibilidade e IndieWeb.
+      </p>
+      <p class="blogroll-count">{{ blogroll | length }} blogs e sites recomendados</p>
+    </header>
 
-  {% for category in collections.blogrollCategories %}
-    {% set categoryItems = [] %}
-    {% for item in blogroll %}
-      {% if item.category == category %}
-        {% set categoryItems = categoryItems.concat([item]) %}
-      {% endif %}
+    {% for category in collections.blogrollCategories %}
+      {% set categoryItems = [] %}
+      {% for item in blogroll %}
+        {% if item.category == category %}
+          {% set categoryItems = categoryItems.concat([item]) %}
+        {% endif %}
+      {% endfor %}
+      <section class="blogroll-section">
+        <h2 class="blogroll-category">
+          {{ category }}
+          <span class="blogroll-category-count">
+            {{ categoryItems | length }}<span class="visually-hidden"> sites nesta categoria</span>
+          </span>
+        </h2>
+
+        <ul class="blogroll-index" role="list">
+          {% for item in categoryItems %}
+            <li>
+              <article class="blogroll-entry">
+                <h3 class="blogroll-entry-title">
+                  <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a>
+                </h3>
+
+                {% if item.rss %}
+                  <a
+                    class="blogroll-entry-rss"
+                    href="{{ item.rss }}"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Feed RSS de {{ item.title }}"
+                  >
+                    {% faIcon 'rss', 'solid', 16 %}
+                  </a>
+                {% endif %}
+
+                {% if item.description %}
+                  <p class="blogroll-entry-desc">{{ item.description }}</p>
+                {% endif %}
+              </article>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
     {% endfor %}
-    <section class="blogroll-section">
-      <h2 class="blogroll-category">
-        {{ category }}
-        <span class="blogroll-category-count">
-          {{ categoryItems | length }}<span class="visually-hidden"> sites nesta categoria</span>
-        </span>
-      </h2>
 
-      <ul class="blogroll-index" role="list">
-        {% for item in categoryItems %}
-          <li>
-            <article class="blogroll-entry">
-              <h3 class="blogroll-entry-title">
-                <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a>
-              </h3>
-
-              {% if item.rss %}
-                <a
-                  class="blogroll-entry-rss"
-                  href="{{ item.rss }}"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="Feed RSS de {{ item.title }}"
-                >
-                  {% faIcon 'rss', 'solid', 16 %}
-                </a>
-              {% endif %}
-
-              {% if item.description %}
-                <p class="blogroll-entry-desc">{{ item.description }}</p>
-              {% endif %}
-            </article>
-          </li>
-        {% endfor %}
-      </ul>
-    </section>
-  {% endfor %}
-
-  <div class="callout">
-    <p>
-      <strong>Quer ser adicionado?</strong> Se você tem um blog que se encaixa nessas categorias, fique à
-      vontade para <a href="/contact/">entrar em contato</a> e me contar!
-    </p>
+    <div class="callout">
+      <p>
+        <strong>Quer ser adicionado?</strong> Se você tem um blog que se encaixa nessas categorias, fique à
+        vontade para <a href="/contact/">entrar em contato</a> e me contar!
+      </p>
+    </div>
   </div>
 </div>

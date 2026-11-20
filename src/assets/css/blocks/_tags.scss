@@ -1,32 +1,104 @@
 // =============================================================================
 // Tags
+// A tag is a word on the proof sheet: ink-soft text, no pill, no box.
+// The only mark is the proof underline on hover/focus.
 // =============================================================================
+
+.tag__list,
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-s);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tag__item {
+  margin: 0;
+}
+
+.tag__link,
+.tag-list a {
+  color: var(--color-ink-soft);
+  font-size: var(--font-size-meta);
+  letter-spacing: 0;
+  text-decoration: none;
+}
 
 .tag__link {
   text-transform: capitalize;
-  --_colour-background: var(--colour-page);
-  --_colour-accent: light-dark(var(--c-1-primary), var(--c0-primary));
-  --_colour-border: light-dark(var(--c0-primary), var(--c-2-primary));
-  --_colour-border-hover: light-dark(var(--c1-accent), var(--_colour-accent));
-  --_colour-accent-hover: light-dark(var(--c0-primary), var(--_colour-accent));
-  --_colour-text: light-dark(var(--c-1-neutral), var(--c4-neutral));
-  --_colour-focus: light-dark(var(--colour-focus-text), var(--colour-focus-highlight));
-  display: inline-flex;
-  align-items: center;
-  inline-size: auto;
-  padding: 0.25em 0.75em;
-  padding-block-end: 0.35em;
-  font-size: var(--font-size-xs);
-  color: var(--_colour-text);
-  text-decoration-color: var(--_colour-text);
-  background-color: var(--_colour-background);
-  background-image: var(--colour-surface-striped-dark);
-  background-repeat: repeat;
-  background-size: auto;
-  border: 0.1em solid var(--_colour-border);
-  border-radius: 100vmax;
+}
+
+.tag__link:hover,
+.tag__link:focus-visible,
+.tag-list a:hover,
+.tag-list a:focus-visible {
+  @include mark-underline;
+  color: var(--color-ink);
+}
+
+.tag__link--alpha {
+  text-transform: none;
+}
+
+.tag-alpha {
+  margin-block: var(--space-m);
+}
+
+.tag-alpha-nav {
+  margin-block: var(--space-m);
+}
+
+.tag-alpha-nav__label,
+.tag-count {
+  font-size: var(--font-size-meta);
+  color: var(--color-ink-soft);
+}
+
+.tag-alpha-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-s);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tag-alpha-nav__link {
+  font-size: var(--font-size-meta);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+.tag-alpha-nav__link:hover,
+.tag-alpha-nav__link:focus-visible {
+  @include mark-underline;
+}
+
+.tag-alpha__group {
+  scroll-margin-top: var(--space-l);
+  padding-block: var(--space-s);
+  border-top: var(--stroke-width) solid var(--color-rule);
+}
+
+.tag-alpha__letter {
+  font-size: var(--font-size-l);
+  line-height: var(--line-height-flat);
 }
 
 .categories li::marker {
-  color: var(--color-blood-red-950);
+  color: var(--mark-color);
+}
+
+// A badge is a flat highlight, not a pill: ink on paper, square corners.
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1em 0.5em;
+  font-size: var(--font-size-meta);
+  letter-spacing: 0;
+  color: var(--color-ink);
+  background-color: var(--color-proof-soft);
+  border-radius: var(--radius);
 }

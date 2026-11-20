@@ -18,26 +18,20 @@ eleventyComputed:
   </a>
   <p>Conteúdos marcados com a tag <strong>{{ tagPage.name }}</strong>.</p>
 
-  {% set groups = tagPage.items | groupByContentType %}
-  {% for group in groups %}
-    <h2 class="meta">{{ group.type }}</h2>
-    <div class="flow" style="--flow-space: var(--space-l)">
-      {% for item in group.items %}
-        <article class="pb-6 border-b h-entry flow" style="--flow-space: var(--space-2xs)">
-          <h3 class="p-name">
-            <a class="u-url" href="{{ item.url }}">{{ item.data.title }}</a>
-          </h3>
-          <time
-            class="meta dt-published"
-            datetime="{{ item.date | htmlDateString }}">
-            {{ item.date | readableDate }}
-          </time>
-          <p class="p-summary">
-            {{ item.data.description or (item.templateContent | striptags | truncate(160)) }}
-          </p>
-        </article>
-      {% endfor %}
-    </div>
+  {% for item in tagPage.items %}
+    <article class="pb-6 border-b h-entry flow" style="--flow-space: var(--space-2xs)">
+      <h3 class="p-name">
+        <a class="u-url" href="{{ item.url }}">{{ item.data.title }}</a>
+      </h3>
+      <time
+        class="meta dt-published"
+        datetime="{{ item.date | htmlDateString }}">
+        {{ item.date | readableDate }}
+      </time>
+      <p class="p-summary">
+        {{ item.data.description or (item.templateContent | striptags | truncate(160)) }}
+      </p>
+    </article>
   {% endfor %}
 
   {% if tagPage.subPagination.pages.length > 1 %}

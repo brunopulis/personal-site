@@ -75,6 +75,11 @@
   --color-brand: var(--color-ink);
   --color-accent: var(--color-ink-soft);
   --color-highlight: var(--color-proof-soft);
+  --color-muted: var(--color-ink-soft);
+  --color-link: var(--color-ink);
+  --color-link-hover: var(--color-ink-soft);
+  --color-star: #8a5a00;
+  --color-star-empty: var(--color-rule);
 
   // Typography semantic tokens
   --font-base:
@@ -87,6 +92,7 @@
   --font-mono:
     ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
   --font-weight-regular: 400;
+  --font-weight-medium: 500;
   --font-weight-bold: 700;
   --font-size-base: var(--step-0);
   --font-size-lede: var(--step-1);
@@ -97,15 +103,19 @@
   --font-size-m: var(--step-1);
   --font-size-s: var(--step-0);
   --font-size-xs: var(--step--1);
+  --font-size-greeting: clamp(2.5rem, 1.1rem + 5.4vw, 4.4rem);
 
   --line-height-flat: 1;
+  --line-height-display: 1.06;
   --line-height-compact: 1.2;
+  --line-height-snug: 1.35;
   --line-height-base: 1.5;
   --line-height-loose: 1.7;
 
   --measure-compact: 35ch;
   --measure-longform: 65ch;
   --tracking: -0.04ch;
+  --tracking-display: -0.015em;
   --tracking-compact: -0.05ch;
   --text-decoration-color: currentColor;
   --text-decoration-line: underline;
@@ -123,6 +133,12 @@
   --stroke-color: var(--color-border, currentColor);
   --radius: 0;
   --shadow: 0px 3px 7px rgba(0, 0, 0, 0.08), 0px 0px 1px rgba(0, 0, 0, 0.025);
+
+  // The single structural mark — the red pencil on the proof sheet.
+  --mark-color: var(--color-proof);
+  --mark-style: wavy;
+  --mark-thickness: 2px;
+  --mark-offset: 0.22em;
 }
 
 // DARK MODE
@@ -149,10 +165,6 @@
     --text-decoration-color: currentColor;
     --focus-ring-color: currentColor;
     --stroke-color: currentColor;
-    --color-muted: var(--color-ink-soft);
-    --color-link: var(--color-ink);
-    --color-link-hover: var(--color-ink-soft);
     --color-star: #fbbf24;
-    --color-star-empty: var(--color-rule);
   }
 }

@@ -5,8 +5,6 @@ title: Aviso legal
 description: 'O que este site é, o que ele não é e como usar o conteúdo daqui'
 ---
 
-{{ description }}
-
 Este é um site pessoal. Uso ele para registrar **anotações, posts, leituras**, sem depender do algoritmo de nenhuma rede social.
 
 Tudo o que está aqui é uma opinião particular, escrita em primeira pessoa.

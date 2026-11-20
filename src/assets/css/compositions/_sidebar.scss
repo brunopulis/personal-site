@@ -29,14 +29,6 @@ EXCEPTIONS
   gap: var(--gutter, var(--space-s-l));
 }
 
-.sidebar .tags ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xxxs);
-  padding: 0;
-  list-style: none;
-}
-
 .sidebar:not([data-direction]) > :first-child {
   flex-basis: var(--sidebar-target-width, 20rem);
   flex-grow: 1;
@@ -70,13 +62,4 @@ A flipped version where the sidebar is on the right
     overflow: auto;
     height: 100vh;
   }
-}
-
-.sidebar .module {
-  border: 1px solid var(--color-light-silver-100);
-  background: var(--color-light-silver-100);
-  border-color: var(--color-light-silver-100);
-  padding: var(--space-default);
-  margin-bottom: 1rem;
-  border-radius: 0.875rem;
 }

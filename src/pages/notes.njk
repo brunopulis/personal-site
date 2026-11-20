@@ -14,15 +14,6 @@ description: Ideias curtas e fáceis de conectar, cada nota tem seu próprio lin
     <p class="notes-count">
       {{ collections.notes | length }} notas publicadas
     </p>
-
-    <div class="callout flow blog-rss">
-      <p class="cluster" style="--gutter: var(--space-2xs)">
-        {% faIcon 'rss', 'solid', 24 %}
-        <a href="/feeds/notes/rss.xml">
-          Assine meu RSS de notas.
-        </a>
-      </p>
-    </div>
   </header>
 
   {% for note in notes %}

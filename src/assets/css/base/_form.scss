@@ -1,4 +1,4 @@
-/* 
+/*
 Form styles
 
 Ditch these styles altogether if not required for the website.
@@ -24,7 +24,7 @@ form button {
   margin-block-start: var(--space-xs);
 }
 
-:is(input:not([type="checkbox"], [type="radio"], [type="color"]), select, textarea) {
+:is(input:not([type='checkbox'], [type='radio'], [type='color']), select, textarea) {
   background: var(--color-canvas);
   border-width: var(--stroke-width);
   border-style: var(--stroke-style);
@@ -32,11 +32,12 @@ form button {
   border-radius: var(--radius);
   box-shadow: none;
   color: var(--color-text);
-  letter-spacing: -.5px;
+  letter-spacing: -0.5px;
   padding: var(--space-3xs) var(--space-2xs);
 }
 
-:is(input[type="submit"], input[type="checkbox"], input[type="radio"]), select {
+:is(input[type='submit'], input[type='checkbox'], input[type='radio']),
+select {
   appearance: none;
   -moz-appearance: none;
   -webkit-appearance: none;
@@ -45,16 +46,20 @@ form button {
 
 /* Chevron for select */
 select:not([multiple]) {
-  background-image: linear-gradient(45deg, transparent 49%, var(--color-text) 51%), linear-gradient(135deg, var(--color-text) 51%, transparent 49%);
+  background-image:
+    linear-gradient(45deg, transparent 49%, var(--color-text) 51%),
+    linear-gradient(135deg, var(--color-text) 51%, transparent 49%);
   background-position: calc(100% - 16px), calc(100% - 11px);
-  background-size: 5px 5px, 5px 5px;
+  background-size:
+    5px 5px,
+    5px 5px;
   background-repeat: no-repeat;
   padding-inline-end: 2rem;
 }
 
 /* checkbox and radio button style */
-input[type="checkbox"],
-input[type="radio"] {
+input[type='checkbox'],
+input[type='radio'] {
   border-width: var(--stroke-width);
   border-style: var(--stroke-style);
   border-color: var(--stroke-color);
@@ -63,20 +68,19 @@ input[type="radio"] {
   position: relative;
   width: min-content;
   margin-inline-start: 0;
-  margin-inline-end: .25rem;
-  margin-block-end: .3rem;
+  margin-inline-end: 0.25rem;
 }
 
-input[type="checkbox"] {
+input[type='checkbox'] {
   border-radius: var(--radius);
 }
 
-input[type="radio"] {
+input[type='radio'] {
   border-radius: 100%;
 }
 
-input[type="checkbox"]:checked,
-input[type="radio"]:checked {
+input[type='checkbox']:checked,
+input[type='radio']:checked {
   /* Configure stroke color */
   --stroke-color: var(--color-brand);
   --focus-ring-color: var(--color-brand);
@@ -87,32 +91,32 @@ input[type="radio"]:checked {
   background-color: var(--color-brand);
 }
 
-input[type="checkbox"]:checked::after {
+input[type='checkbox']:checked::after {
   /* Creates a rectangle with colored right and bottom borders which is rotated to look like a check mark */
-  content: " ";
-  width: .17em;
-  height: .32em;
+  content: ' ';
+  width: 0.17em;
+  height: 0.32em;
   border-radius: 0;
   position: absolute;
-  top: .06em;
-  left: .16em;
+  top: 0.06em;
+  left: 0.16em;
   background-color: transparent;
-  border-right: solid var(--color-canvas) .07em;
-  border-bottom: solid var(--color-canvas) .07em;
+  border-right: solid var(--color-canvas) 0.07em;
+  border-bottom: solid var(--color-canvas) 0.07em;
   font-size: 2em;
   transform: rotate(45deg);
 }
 
-input[type="radio"]:checked::after {
+input[type='radio']:checked::after {
   /* creates a colored circle for the checked radio button  */
-  content: " ";
-  width: .25em;
-  height: .25em;
+  content: ' ';
+  width: 0.25em;
+  height: 0.25em;
   border-radius: 100%;
   position: absolute;
-  top: .13em;
+  top: 0.13em;
   background-color: var(--color-canvas);
-  left: .13em;
+  left: 0.13em;
   font-size: 2em;
 }
 

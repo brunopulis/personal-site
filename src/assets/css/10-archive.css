@@ -1,0 +1,311 @@
+/* assets/css/10-archive.css
+ *
+ * Archive page styles.
+ */
+
+.archive-month {
+  margin-bottom: 1.5rem;
+}
+
+.archive-month-heading {
+  font-size: 1.5rem;
+  text-transform: capitalize;
+  margin: 2rem 0 0.75rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-lightGrey);
+}
+
+.archive-month:first-child .archive-month-heading {
+  margin-top: 0;
+}
+
+.archive-month .post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.archive-month .post-list li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-lightGrey);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.archive-month .post-list li:last-child {
+  border-bottom: none;
+}
+
+.post-content {
+  flex: 1;
+}
+
+.post-title-archive {
+  font-size: 1.2rem;
+  margin: 0 0 0.25rem;
+}
+
+.post-title-archive a {
+  text-decoration: none;
+  color: var(--font-color);
+}
+
+.post-title-archive a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.post-meta-archive {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--color-darkGrey);
+}
+
+.post-description {
+  margin: 0.25rem 0 0;
+  color: var(--color-darkGrey);
+  line-height: 1.5;
+}
+
+/* Override h-feed dashed border for archive page */
+.archive-month .h-entry {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+/* The list of books */
+.books {
+  font-size: 0.875rem;
+  line-height: 1.2;
+
+  display: grid;
+  grid-gap: 1rem;
+  grid-template-columns: repeat(4, 1fr);
+  content-visibility: auto;
+  contain-intrinsic-height: 1000px;
+  view-transition-scope: all;
+}
+
+/* Individual books */
+.book {
+  gap: 1em;
+}
+
+.book .title {
+  font-weight: calc(var(--font-weight) + 50);
+}
+
+.book .info > p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.book img {
+  display: block;
+  object-fit: contain;
+  transition: scale 0.2s ease-out;
+}
+
+.book .cover-placeholder {
+  aspect-ratio: 2 / 3;
+  outline: 1px dashed currentColor;
+  outline-offset: -5px;
+}
+
+.books a:has(.cover):focus-visible {
+  outline: none;
+}
+
+.books a:is(.cover):focus-visible {
+  outline: 2px solid light-dark(black, white);
+  outline-offset: 2px;
+  border-radius: 0;
+  translate: 0 1px;
+  scale: 0.95;
+}
+
+@container (min-width: 24em) {
+  .books {
+    grid-template-columns: repeat(auto-fill, minmax(11.5em, 1fr));
+  }
+
+  .book {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .book img,
+  .book .cover-placeholder {
+    height: 270px;
+  }
+
+  .book .notes {
+    width: 200% !important;
+  }
+}
+
+.book .info > * {
+  margin: 0;
+}
+
+.book .info {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.book .notes {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  line-height: 1.5;
+  padding: 1.5rem;
+
+  position: absolute;
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-inline;
+  filter: drop-shadow(0 0.5rem 0.5rem rgb(0 0 0 / 0.4));
+  inset: unset;
+  margin: unset;
+  width: 100%;
+  max-width: 400px;
+}
+
+@supports not (position-area: block-end) {
+  .book .notes {
+    max-width: 11.5em;
+    margin-top: 8rem;
+    padding: 0.5rem;
+  }
+}
+
+[popovertarget] {
+  appearance: none;
+  border: 1px solid transparent;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+  padding: 0;
+  transition: translate 0.2s ease-out;
+
+  &:hover {
+    text-decoration: underline wavy;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 5px;
+  }
+}
+
+.filtering {
+  all: unset;
+  width: 100%;
+}
+
+.filtering .overflow {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 2ch;
+  padding: 3px 3px;
+  position: relative;
+}
+
+.filtering input {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow-x: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+}
+
+.filtering label {
+  display: inline-block;
+  font-size: 0.875rem;
+  white-space: pre;
+  cursor: pointer;
+}
+
+.filtering :checked + label {
+  text-decoration: underline wavy;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 5px;
+}
+
+/* Tags index: alphabetical sections with jump links */
+.tag__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tag__item {
+  margin: 0;
+}
+
+.tag__link {
+  color: var(--link-color);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.tag__link:hover,
+.tag__link:focus-visible {
+  color: var(--link-hover-color);
+  text-decoration: underline wavy var(--color-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.tag-count,
+.tag-alpha-nav__label {
+  color: var(--color-darkGrey);
+  font-size: 0.85rem;
+}
+
+.tag-alpha-nav__label {
+  margin: 0 0 0.5rem;
+}
+
+.tag-alpha-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tag-alpha-nav__link {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.tag-alpha-nav__link:hover,
+.tag-alpha-nav__link:focus-visible {
+  text-decoration: underline wavy var(--color-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.tag-alpha__group {
+  scroll-margin-top: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--color-lightGrey);
+}
+
+.tag-alpha__letter {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}

@@ -17,9 +17,7 @@
 }
 
 .blog-title {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-xs-s);
+  @include section-mark;
 }
 
 .blog-lede {
@@ -97,11 +95,9 @@
 
 /* The section mark — proof pencil on the structure, not the words. */
 .blog-featured-title {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-xs-s);
+  @include section-mark;
   margin-block-end: var(--space-2xs);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 
 /* A highlighted reading-room: the featured post is raised in the sheet. */
@@ -134,10 +130,8 @@
 
 /* The section mark — proof pencil on the structure, not the words. */
 .blog-year-title {
-  display: flex;
-  font-weight: 700;
-  align-items: baseline;
-  gap: var(--space-xs-s);
+  @include section-mark;
+  font-weight: var(--font-weight-bold);
   margin-block: var(--space-m-l) var(--space-2xs);
 }
 
@@ -150,6 +144,8 @@
 }
 
 .blog-entry {
+  display: grid;
+  grid-template-columns: 10ch minmax(0, 1fr);
   column-gap: var(--space-s);
   row-gap: var(--space-2xs);
   align-items: baseline;
@@ -187,9 +183,7 @@
 /* The index mark — proof underline on hover/focus. */
 .blog-entry-title a:hover,
 .blog-entry-title a:focus-visible {
-  text-decoration-color: var(--color-blood-red-950);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.22em;
+  @include mark-underline;
 }
 
 .blog-entry-summary {

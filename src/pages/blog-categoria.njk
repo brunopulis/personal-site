@@ -11,17 +11,19 @@ eleventyComputed:
 ---
 
 <div class="h-feed">
-  <header class="blog-header">
-    <h1 class="p-name blog-title">Categoria: {{ categoryData.name }}</h1>
-    <p class="blog-lede">
-      {{ categoryData.items.length }} {{ "artigo" if categoryData.items.length == 1 else "artigos" }} na categoria <strong>{{ categoryData.name }}</strong>.
-    </p>
-    <p class="blog-count">
-      <a href="/blog/categorias/">
-        {% faIcon 'angles-left', 'solid', 20 %}
-        Todas as categorias
-      </a>
-    </p>
+  <header>
+    <div class="flow region" style="--region-space-top: var(--space-xl-2xl)">
+      <h1 class="p-name blog-title">Categoria: {{ categoryData.name }}</h1>
+      <p class="blog-lede">
+        {{ categoryData.items.length }} {{ "artigo" if categoryData.items.length == 1 else "artigos" }} na categoria <strong>{{ categoryData.name }}</strong>.
+      </p>
+      <p class="blog-count">
+        <a href="/blog/">
+          {% faIcon 'angles-left', 'solid', 20 %}
+          Voltar para Blog
+        </a>
+      </p>
+    </div>
   </header>
 
   <ol class="blog-index" role="list">

@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Meus livros
+description: O que li ao longo dos anos.
 permalink: /bookshelf/
 ---
 
@@ -13,31 +14,10 @@ permalink: /bookshelf/
   {% set latestYearBooks = booksGrouped.byYear[latestYear] or [] %}
   {% set latestYearCount = latestYearBooks | length %}
 
-  <header class="blog-header">
-    <p class="blog-lede">
-      Minha biblioteca pessoal,
-      {% if latestYear %}
-        já terminei {{ latestYearCount }} {{ "livro" if latestYearCount == 1 else "livros" }} em {{ latestYear }}.
-      {% endif %}
-    </p>
-    <p class="blog-count">
-      {{ lidos | length }} livros lidos
-    </p>
-
-    <div class="callout flow blog-rss">
-      <p class="cluster" style="--gutter: var(--space-2xs)">
-        {% faIcon 'rss', 'solid', 24 %}
-        <a href="/feeds/books/rss.xml">
-          Assine meu RSS de livros.
-        </a>
-      </p>
-    </div>
-  </header>
-
   {% if categories.length > 0 %}
     <fieldset class="bookshelf-filter" data-bookshelf-filter>
       <legend class="bookshelf-filter-legend">Filtrar por:</legend>
-      <div class="bookshelf-filter-options repel" style="gap: 1rem 0.85rem;">
+      <div class="bookshelf-filter-options repel" style="gap: 1rem 0.85rem; display: flex; align-items: center;">
         <input class="visually-hidden bookshelf-filter-input" type="radio" name="categoria" id="filter-todos" value="todos" checked>
         <label class="bookshelf-filter-label" for="filter-todos">Todos</label>
         {% for cat in categories %}

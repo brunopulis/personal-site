@@ -1,0 +1,20 @@
+// =============================================================================
+// SECTION MARK
+// The single structural wine mark: a short dash that opens a section title.
+// Shared by the index blocks so the brand accent never decorates words.
+// =============================================================================
+
+@mixin section-mark {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs-s);
+}
+
+// The second mark: the wavy wine underline on index hover/focus.
+@mixin mark-underline {
+  text-decoration-line: underline;
+  text-decoration-style: var(--mark-style);
+  text-decoration-color: var(--mark-color);
+  text-decoration-thickness: var(--mark-thickness);
+  text-underline-offset: var(--mark-offset);
+}

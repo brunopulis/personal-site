@@ -1,71 +1,83 @@
 /*
 BOOKSHELF — o inventário de leitura
 
-Anos empilhados como uma estante pública: cada livro é um cartão
-com capa, título, autoria e nota. O filtro por categoria usa um
-grupo de radios nativo estilizado como texto — sem tabs, sem ARIA
-extra — e os anos ficam vazios via :has(). "Lendo atualmente"
-permanece sempre visível acima do filtro.
+A estante vira catálogo: o livro em leitura abre a página como ficha
+destacada, e os anos vêm depois como índice de linhas com capa, dados
+bibliográficos e notas. O vinho marca apenas a estrutura.
 */
 
-/* ---------- Lendo atualmente ---------- */
+.bookshelf {
+  margin-block-start: var(--space-s);
+}
+
+.bookshelf-lede {
+  margin-block: 0 var(--space-l);
+  max-width: 52ch;
+  color: var(--color-ink-soft);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-loose);
+}
+
+/* ---------- Lendo agora ---------- */
 
 .bookshelf-section-title {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-xs-s);
+  @include section-mark;
+  margin: 0;
+  font-size: var(--font-size-l);
+}
+
+.bookshelf-section-title::before,
+.bookshelf-year-title::before {
+  content: '';
+  flex: none;
+  inline-size: 1.5ch;
+  border-block-start: var(--mark-thickness) solid var(--mark-color);
+  transform: translateY(-0.2em);
 }
 
 .bookshelf-reading {
-  --region-space: var(--space-xl);
+  --region-space: var(--space-m);
+  margin-block-end: var(--space-m);
 }
 
 .bookshelf-reading-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: var(--space-m);
+  border-block-start: 1px solid var(--color-rule);
 }
 
 .bookshelf-reading-item {
   display: grid;
-  grid-template-columns: minmax(6rem, 9rem) minmax(0, 1fr);
-  gap: var(--space-s);
+  grid-template-columns: minmax(5rem, 8rem) minmax(0, 1fr);
+  gap: var(--space-s-m);
   align-items: start;
-}
-
-@media (max-width: 39.99rem) {
-  .bookshelf-reading-item {
-    grid-template-columns: 1fr;
-  }
+  padding-block: var(--space-s);
+  border-block-end: 1px solid var(--color-rule);
 }
 
 .bookshelf-reading-meta {
-  --flow-space: var(--space-2xs);
+  --flow-space: var(--space-3xs);
+  min-width: 0;
 }
 
 .bookshelf-reading-meta h3 {
-  margin-block-start: 0;
+  margin: 0;
 }
 
+.bookshelf-reading-subtitle,
+.bookshelf-reading-category,
 .bookshelf-reading-author {
-  margin-block: 0;
+  margin: 0;
   font-size: var(--font-size-meta);
   letter-spacing: 0;
   color: var(--color-ink-soft);
 }
 
-.bookshelf-reading-description {
-  margin-block: 0;
-  max-width: var(--measure-longform, 40rem);
-  color: var(--color-ink-soft);
-}
-
-/* ---------- Filtro por categoria ---------- */
+/* ---------- Filtro por assunto ---------- */
 
 .bookshelf-filter {
-  margin-block-start: var(--space-m);
+  margin-block: var(--space-l) var(--space-s);
   border: 0;
   padding: 0;
 }
@@ -80,13 +92,9 @@ permanece sempre visível acima do filtro.
 .bookshelf-filter-options {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-xs) var(--space-s);
+  gap: var(--space-2xs) var(--space-s);
 }
 
-/*
-  Os inputs são visualmente escondidos pelo utilitário .visually-hidden;
-  os labels carregam toda a interação (:checked + label).
-*/
 .bookshelf-filter-label {
   cursor: pointer;
   font-size: var(--font-size-meta);
@@ -99,23 +107,28 @@ permanece sempre visível acima do filtro.
   color: var(--color-ink);
 }
 
-/* Selecionado — mesmo sublinhado ondulado vinho do índice */
 .bookshelf-filter-input:checked + .bookshelf-filter-label {
+  @include mark-underline;
   color: var(--color-ink);
   font-weight: var(--font-weight-bold);
-  text-decoration: underline wavy var(--color-proof) 2px;
-  text-underline-offset: 0.22em;
 }
 
 .bookshelf-filter-input:focus-visible + .bookshelf-filter-label {
-  outline: 2px solid var(--color-proof);
+  outline: var(--mark-thickness) solid var(--mark-color);
   outline-offset: 2px;
+}
+
+.bookshelf-count {
+  margin: 0;
+  font-size: var(--font-size-meta);
+  letter-spacing: 0;
+  color: var(--color-ink-soft);
 }
 
 /* ---------- Anos ---------- */
 
 .bookshelf-year {
-  --region-space: var(--space-xl);
+  --region-space: var(--space-m);
 }
 
 @supports (content-visibility: auto) {
@@ -125,120 +138,109 @@ permanece sempre visível acima do filtro.
   }
 }
 
-/* Ano cujos livros estão todos filtrados desaparece */
 .bookshelf-year:not(:has(.bookshelf-book:not([hidden]))) {
   display: none;
 }
 
 .bookshelf-year-header {
-  gap: var(--space-xs);
+  gap: var(--space-xs) var(--space-s);
   align-items: baseline;
 }
 
+.bookshelf-year-title {
+  @include section-mark;
+  margin: 0;
+  font-size: var(--font-size-l);
+}
+
 .bookshelf-year-count {
+  margin: 0;
   font-size: var(--font-size-meta);
   letter-spacing: 0;
   color: var(--color-ink-soft);
 }
 
-/* ---------- Grade de livros ---------- */
+/* ---------- Fichas ---------- */
 
 .bookshelf-books {
-  --gutter: var(--space-m);
-  --grid-min-item-size: 11rem;
-
   list-style: none;
-  padding-inline-start: 0;
   margin: 0;
+  padding: 0;
+  border-block-start: 1px solid var(--color-rule);
 }
 
-/* Cartão: coluna (capa em cima) no desktop */
 .bookshelf-book {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-
-  &[hidden] {
-    display: none;
-  }
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) minmax(8rem, 11rem);
+  gap: var(--space-s-m);
+  align-items: start;
+  padding-block: var(--space-s);
+  border-block-end: 1px solid var(--color-rule);
 }
 
-/* Mobile: linhas horizontais — capa pequena à esquerda, info à direita */
-@media (max-width: 39.99rem) {
-  .bookshelf-books {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-m);
-  }
-
-  .bookshelf-book {
-    display: grid;
-    grid-template-columns: minmax(6rem, 7.5rem) minmax(0, 1fr);
-    gap: var(--space-s);
-    align-items: start;
-  }
-}
-
-/* ---------- Capa ---------- */
-
-.bookshelf-cover-link {
-  display: block;
-  text-decoration: none;
-  color: inherit;
+.bookshelf-book[hidden] {
+  display: none;
 }
 
 .bookshelf-cover {
-  width: 100%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .bookshelf-cover {
-    transition: opacity 150ms ease;
-  }
-}
-
-.bookshelf-cover-link:hover .bookshelf-cover,
-.bookshelf-cover-link:focus-visible .bookshelf-cover {
-  opacity: 0.85;
+  inline-size: 100%;
 }
 
 .bookshelf-cover-placeholder {
-  display: grid;
-  place-items: center;
-  background: var(--color-light-silver-500);
-
-  span {
-    font-size: var(--step--1);
-    color: var(--color-paper-raised);
-  }
+  background: var(--color-surface);
 }
 
-/* ---------- Info do cartão ---------- */
+.bookshelf-cover-placeholder span {
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-soft);
+}
 
-.bookshelf-info {
+.bookshelf-info,
+.bookshelf-notes {
   --flow-space: var(--space-3xs);
   min-width: 0;
 }
 
 .bookshelf-info h3 {
-  margin-block-start: 0;
-  font-size: var(--step--1);
-  line-height: 1.35;
+  margin: 0;
+  font-size: var(--font-size-m);
+  line-height: var(--line-height-snug);
   overflow-wrap: anywhere;
 }
 
-.bookshelf-author {
-  margin-block: 0;
+.bookshelf-info h3 a,
+.bookshelf-reading-meta h3 a {
+  color: var(--color-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.bookshelf-info h3 a:hover,
+.bookshelf-info h3 a:focus-visible,
+.bookshelf-reading-meta h3 a:hover,
+.bookshelf-reading-meta h3 a:focus-visible {
+  @include mark-underline;
+}
+
+.bookshelf-author,
+.bookshelf-subtitle,
+.bookshelf-summary,
+.bookshelf-category,
+.bookshelf-rating {
+  margin: 0;
   font-size: var(--font-size-meta);
   letter-spacing: 0;
   color: var(--color-ink-soft);
 }
 
-.bookshelf-rating {
-  margin-block: 0;
+.bookshelf-summary {
+  max-width: 48ch;
+}
+
+.bookshelf-notes {
   font-size: var(--font-size-meta);
-  letter-spacing: 0.125em;
-  color: var(--color-star);
+  letter-spacing: 0;
+  color: var(--color-ink-soft);
 }
 
 .bookshelf-review-link {
@@ -250,7 +252,23 @@ permanece sempre visível acima do filtro.
 
 .bookshelf-review-link:hover,
 .bookshelf-review-link:focus-visible {
+  @include mark-underline;
   color: var(--color-ink);
-  text-decoration-color: var(--color-proof);
-  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 47.99rem) {
+  .bookshelf-reading-item {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+
+  .bookshelf-book {
+    grid-template-columns: 3.75rem minmax(0, 1fr);
+  }
+
+  .bookshelf-notes {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-s);
+  }
 }

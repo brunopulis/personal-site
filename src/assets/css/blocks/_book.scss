@@ -86,9 +86,7 @@ additions. The proof marks stay structural.
 
 .book-purchase:hover,
 .book-purchase:focus-visible {
-  text-decoration-color: var(--color-proof);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.22em;
+  @include mark-underline;
 }
 
 /* ---------- Review content ---------- */

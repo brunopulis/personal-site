@@ -5,8 +5,6 @@ title: Causas que eu apoio
 description: 'As causas em que eu acredito'
 ---
 
-{{ description }}
-
 Sou uma pessoa que ganha a vida com software e escolhe apoiar financeiramente algumas causas que me identifico.
 
 Quero registrar publicamente o que eu escolho e por quê.
@@ -61,4 +59,4 @@ Já escrevi dois artigos sobre isso:
 
 ## Apoie este site
 
-Se você quer apoiar o trabalho que sustenta este site, a página é a [me apoie](/donate/).
+Se você quer apoiar o trabalho que sustenta este site, a página é a [me apoie](/tip/).

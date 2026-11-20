@@ -1,0 +1,23 @@
+// =============================================================================
+// Avatar — author photo and webmention author mark
+// =============================================================================
+
+.avatar {
+  display: block;
+  flex: none;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-avatar-link {
+  display: block;
+  float: left;
+  margin-right: 10px;
+}
+
+.author-avatar {
+  display: block;
+  image-rendering: pixelated;
+}

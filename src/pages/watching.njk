@@ -1,6 +1,7 @@
 ---
-layout: base
+layout: page
 title: "Filmes e Séries"
+description: Filmes e séries que assisti, apresentados de forma organizada.
 permalink: /watching/
 ---
 
@@ -13,28 +14,6 @@ permalink: /watching/
   {% set years = yearsGrouped.years %}
   {% set currentYear = years[0] %}
   {% set categories = allItems | mediaCategories %}
-
-  <header class="blog-header">
-    <h1 class="p-name blog-title">{{ title }}</h1>
-    <p class="blog-lede">
-      Filmes e séries que assisti, apresentados de forma organizada.
-      {% if latestYear %}
-        Já terminei {{ latestYearCount }} {{ "livro" if latestYearCount == 1 else "livros" }} em {{ latestYear }}.
-      {% endif %}
-    </p>
-    <p class="blog-count">
-      {{ lidos | length }} midias vistas
-    </p>
-
-    <div class="callout flow blog-rss">
-      <p class="cluster" style="--gutter: var(--space-2xs)">
-        {% faIcon 'rss', 'solid', 24 %}
-        <a href="/feeds/shows/rss.xml">
-          Assine meu RSS de filmes e séries.
-        </a>
-      </p>
-    </div>
-  </header>
 
   {% if categories.length > 0 %}
   <fieldset class="bookshelf-filter" data-bookshelf-filter>
@@ -95,7 +74,7 @@ permalink: /watching/
                 {{ movie.data.title }}
               </h3>
               {% if movie.data.rating %}
-                <p class="cluster text-xs" style="--gutter: var(--space-3xs); color: var(--color-star);">
+                <p class="cluster text-xs" role="img" aria-label="Nota {{ movie.data.rating }} de 5" style="--gutter: var(--space-3xs); color: var(--color-star);">
                   {% for i in range(1, 6) %}
                     {% if i <= movie.data.rating %}{% faIcon 'star', 'solid', '0.75em' %}{% endif %}
                   {% endfor %}
@@ -142,7 +121,7 @@ permalink: /watching/
                 {{ show.data.title }}
               </h3>
               {% if show.data.rating %}
-                <p class="cluster text-xs" style="--gutter: var(--space-3xs); color: var(--color-star);">
+                <p class="cluster text-xs" role="img" aria-label="Nota {{ show.data.rating }} de 5" style="--gutter: var(--space-3xs); color: var(--color-star);">
                   {% for i in range(1, 6) %}
                     {% if i <= show.data.rating %}{% faIcon 'star', 'solid', '0.75em' %}{% endif %}
                   {% endfor %}

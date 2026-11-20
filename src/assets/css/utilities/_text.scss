@@ -2,6 +2,26 @@
   text-align: center;
 }
 
+.meta {
+  font-size: var(--font-size-meta);
+  letter-spacing: 0;
+  color: var(--color-ink-soft);
+}
+
+.lede {
+  font-size: var(--font-size-lede);
+  line-height: var(--line-height-loose);
+  color: var(--color-text);
+}
+
+.font-medium {
+  font-weight: var(--font-weight-medium);
+}
+
+.font-bold {
+  font-weight: var(--font-weight-bold);
+}
+
 .uppercase {
   text-transform: uppercase;
 }

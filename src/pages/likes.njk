@@ -8,35 +8,37 @@ permalink: '/likes/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumb
 title: Likes
 ---
 
-<div class="h-feed flow">
-  <h1 class="p-name" lang="en">
-    {{ title }}
-  </h1>
-  <a class="visually-hidden u-url" href="{{ meta.url }}/likes/" aria-label="Likes"></a>
-  <p>Uma coleção de links e ideias que gostei.</p>
+<div class="region">
+  <div class="h-feed flow">
+    <h1 class="p-name" lang="en">
+      {{ title }}
+    </h1>
+    <a class="visually-hidden u-url" href="{{ meta.url }}/likes/" aria-label="Likes"></a>
+    <p>Uma coleção de links e ideias que gostei.</p>
 
-  <section class="flow">
-    {% for like in likes %}
-      <article class="callout flow h-entry" style="background-color: var(--color-surface); border-color: var(--color-surface-raised); border-style: solid">
-        <time class="meta font-bold dt-published" datetime="{{ like.date | htmlDateString }}">
-          {{ like.date | readableDate }}
-        </time>
+    <section class="flow">
+      {% for like in likes %}
+        <article class="callout flow h-entry" style="background-color: var(--color-surface); border-color: var(--color-surface-raised); border-style: solid">
+          <time class="meta font-bold dt-published" datetime="{{ like.date | htmlDateString }}">
+            {{ like.date | readableDate }}
+          </time>
 
-        <div class="e-content">
-          {{ like.content | safe }}
-        </div>
-      </article>
-    {% endfor %}
-  </section>
+          <div class="e-content">
+            {{ like.content | safe }}
+          </div>
+        </article>
+      {% endfor %}
+    </section>
 
-  <nav class="repel region" style="--region-space: var(--space-l)" aria-label="Pagination">
-    {% if pagination.href.previous %}
-      <a class="button" href="{{ pagination.href.previous }}">Anterior</a>
-    {% else %}
-      <span></span>
-    {% endif %}
-    {% if pagination.href.next %}
-      <a class="button" href="{{ pagination.href.next }}">Próximo</a>
-    {% endif %}
-  </nav>
+    <nav class="repel region" style="--region-space: var(--space-l)" aria-label="Pagination">
+      {% if pagination.href.previous %}
+        <a class="button" href="{{ pagination.href.previous }}">Anterior</a>
+      {% else %}
+        <span></span>
+      {% endif %}
+      {% if pagination.href.next %}
+        <a class="button" href="{{ pagination.href.next }}">Próximo</a>
+      {% endif %}
+    </nav>
+  </div>
 </div>

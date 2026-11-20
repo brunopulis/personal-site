@@ -1,0 +1,75 @@
+// =============================================================================
+// Margin — the personal annotation layer
+// =============================================================================
+
+.margin-note {
+  --flow-space: var(--space-2xs);
+  padding-block: var(--space-s-m);
+  border-block-start: 1px solid var(--color-rule);
+  color: var(--color-ink-soft);
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-base);
+}
+
+.margin-note:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.margin-note--profile {
+  --flow-space: var(--space-xs);
+}
+
+.margin-note:last-child {
+  padding-block-end: 0;
+}
+
+.margin-note p,
+.margin-note li {
+  max-width: 34ch;
+}
+
+.margin-note a {
+  color: var(--color-ink);
+  text-decoration-thickness: 1px;
+}
+
+.margin-note a:hover,
+.margin-note a:focus-visible {
+  @include mark-underline;
+}
+
+.margin-note-title {
+  @include section-mark;
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-compact);
+  color: var(--color-ink);
+  font-weight: var(--font-weight-medium);
+}
+
+.margin-note-title::before {
+  content: '——';
+  color: var(--color-proof);
+  letter-spacing: -0.08em;
+  font-weight: var(--font-weight-regular);
+}
+
+.margin-note-bio {
+  color: var(--color-text);
+}
+
+.margin-note-link {
+  font-size: var(--font-size-meta);
+}
+
+.margin-note-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-3xs);
+}
+
+.margin-note .meta {
+  color: var(--color-ink-soft);
+}
