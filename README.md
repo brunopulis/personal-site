@@ -1,340 +1,135 @@
-![IndieWeb Blog Starter preview](./screenshot.png)
+# Site de Bruno Pulis
 
-# IndieWeb Blog Starter
+Site pessoal e caderno de reflexões sobre acessibilidade, desenvolvimento web e
+teologia, publicado em [brunopulis.com](https://brunopulis.com). Projeto estático
+gerado com Eleventy, escrito majoritariamente em Markdown e Nunjucks, com CSS
+próprio e busca local via Pagefind.
 
-A modern, feature-complete blog template built with Eleventy and Tailwind CSS. Designed for writers who want to own their content and participate in the IndieWeb.
+## Stack
 
-> New to this? Read the non-technical guide: [GUIDE.md](./GUIDE.md)
+- **Eleventy 3** com configuração ESM em `.eleventy.js`
+- **Markdown + Nunjucks** para conteúdo e templates
+- **CSS próprio** (sem Tailwind, sem framework e sem webfonts)
+- **Pagefind** para busca estática
+- **Vitest** para testes unitários e **Cypress + cypress-axe** para e2e/a11y
+- **Vercel** para deploy de `_site/`
 
-## Features
+O conteúdo e a interface são em português. A direção visual está documentada em
+[`docs/design.md`](./docs/design.md).
 
-- **Simple setup** - Edit one config file and you're ready to publish
-- **IndieWeb ready** - Microformats, webmentions, and RSS built-in
-- **Modern design** - Clean, accessible, mobile-first interface
-- **Privacy focused** - No tracking by default, optional ethical analytics
-- **Full-featured** - Search, tags, dark mode, and more
+## Começando
 
-## ⚡ Quick Start
+Requer Node.js e pnpm (o projeto fixa `pnpm@12.21.0` no `package.json`).
 
-1. **Clone and install**:
-
-   ```bash
-   git clone https://github.com/yourusername/indieweb-blog-starter.git
-   cd indieweb-blog-starter
-   npm install
-   ```
-
-2. **Configure your site** (most important step!):
-   Edit `src/_data/site.json` with your information:
-
-   ```json
-   {
-     "name": "Your Blog Name",
-     "author": "Your Name",
-     "email": "your@email.com",
-     "url": "https://yourdomain.com",
-     "bio": {
-       "short": "Your tagline",
-       "long": "Your longer bio..."
-     },
-     "social": {
-       "github": "yourusername",
-       "mastodon": "@you@mastodon.social"
-     }
-   }
-   ```
-
-3. **Start writing**:
-
-   ```bash
-   npm run dev
-   ```
-
-   Visit `http://localhost:8080` and start creating!
-
-4. **Deploy**:
-   ```bash
-   npm run build
-   ```
-
-## 🎯 Features
-
-- 🚀 **Zero Config**: Just edit one file and you're ready
-- 🌙 **Dark Mode**: Automatic system detection + manual toggle
-- ♿ **Accessible**: WCAG 2.1 AA compliant with accessibility controls
-- 🔍 **Smart Search**: Client-side FlexSearch with live results
-- 🕸️ **IndieWeb Ready**: Microformats2, Webmentions, h-card
-- 📡 **RSS Feed**: Automatic feed generation
-- 🎨 **Tag Colors**: Automatic color mapping for tags
-- 📱 **Mobile First**: Responsive design that works everywhere
-- 🔒 **Privacy Focused**: Optional analytics (Plausible/Fathom)
-- 🎪 **Easter Eggs**: Hidden interactions for fun
-
-## 🛠️ Easy Configuration
-
-Unlike other templates that require editing dozens of files, this template uses a single configuration file (`src/_data/site.json`) for most customization:
-
-### Indie Creator Guide
-
-See the in-depth post: [Guide to Making It as an Indie Creator](https://indieweb-blog-starter.windsurf.build/blog/guide-to-making-it-as-an-indie-creator/) for practical steps to grow an audience, accept support, and keep a simple workflow using this template.
-
-Quick reference (matches the code in `src/_includes/layouts/post.njk`, `src/contact.njk`, and `src/donate.njk`):
-
-- **Newsletter** (renders on posts when enabled):
-
-  ```json
-  {
-    "newsletter": {
-      "enabled": true,
-      "provider": "buttondown",
-      "action": "https://buttondown.email/api/emails/embed-subscribe/yourusername",
-      "title": "Join the Newsletter",
-      "description": "Get thoughtful updates delivered to your inbox."
-    }
-  }
-  ```
-
-  Use any provider by swapping the `action` with a POST endpoint.
-
-- **Contact form** (configure a backend):
-  In `src/contact.njk`, wire up Netlify Forms or a service like Formspree/Basin by adding provider attributes, e.g.:
-
-  ```html
-  <form name="contact" method="POST" data-netlify="true">
-    <input type="hidden" name="form-name" value="contact" />
-    <!-- fields -->
-  </form>
-  ```
-
-- **Donations/Sponsorship** (renders on `/donate/`):
-  ```json
-  {
-    "donate": {
-      "enabled": true,
-      "kofi": "yourusername",
-      "buymeacoffee": "yourusername",
-      "github": "yourusername",
-      "message": "If you find value in my writing, consider supporting my work."
-    }
-  }
-  ```
-
-### Essential Settings
-
-- **Site info**: Name, description, URL, author
-- **Social links**: GitHub, Mastodon, Twitter (all optional)
-- **Bio**: Short tagline and longer description
-- **Contact**: Email and location
-
-### Optional Features
-
-- **Newsletter**: Buttondown, ConvertKit, or custom integration
-- **Donations**: Ko-fi, Buy Me a Coffee, GitHub Sponsors
-- **Analytics**: Plausible, Fathom, or Simple Analytics
-- **Webmentions**: Automatic setup with webmention.io
-
-### Quick Setup Examples
-
-**Minimal setup** (just the essentials):
-
-```json
-{
-  "name": "My Blog",
-  "author": "Jane Doe",
-  "email": "jane@example.com",
-  "url": "https://janedoe.blog"
-}
+```bash
+pnpm install
+cp .env.example .env
+npm run dev
 ```
 
-**Full setup** with all features:
+O servidor sobe em `http://localhost:8080`. Para trabalhar sem rede, defina
+`SKIP_FETCH_ASSETS=1` no `.env`.
 
-```json
-{
-  "name": "Jane's Digital Garden",
-  "author": "Jane Doe",
-  "email": "jane@example.com",
-  "url": "https://janedoe.blog",
-  "bio": {
-    "short": "Writer & digital minimalist",
-    "long": "I write about technology, minimalism, and intentional living."
-  },
-  "social": {
-    "github": "janedoe",
-    "mastodon": "@jane@mastodon.social"
-  },
-  "newsletter": {
-    "enabled": true,
-    "provider": "buttondown",
-    "action": "https://buttondown.email/api/emails/embed-subscribe/jane"
-  },
-  "analytics": {
-    "enabled": true,
-    "provider": "plausible"
-  }
-}
-```
+## Comandos
 
-## 📁 Template Structure
+| Comando | Finalidade |
+| --- | --- |
+| `npm run dev` | Eleventy em modo serve na porta 8080 |
+| `npm run build:11ty` | Build de produção do site |
+| `npm run build:search` | Gera o índice Pagefind em `_site/` |
+| `npm run build:setup` | Busca/configura assets remotos opcionais |
+| `npm run add-book` | Cadastra um livro usando a API do TMDB |
+| `npm run add-movie` | Cadastra um filme usando a API do TMDB |
+| `npm test` | Suíte unitária completa (Vitest) |
+| `npm run test:watch` | Vitest em modo watch |
+| `npm run test:coverage` | Cobertura dos módulos de configuração |
+| `npm run test:changed` | Testa apenas o que mudou em staging |
+| `npm run verify` | Testes unitários + Cypress, ignorando o diff |
+| `npm run test:e2e:headless` | Cypress headless contra o servidor local |
+| `npm run test:e2e:chrome` | Cypress com Chrome for Testing |
+| `npm run test:e2e:open` | Cypress interativo |
+
+Os testes e2e esperam o site rodando na porta 8080. Os hooks do Husky rodam
+`lint-staged` e `npm run test:changed` no commit; no push, incluem Cypress.
+
+> **Atenção:** `npm run build` ainda referencia `build:admin`, mas esse script
+> (e o TinaCMS) não existe mais neste checkout. Até o `package.json` ser
+> ajustado, gere o site com `npm run build:11ty && npm run build:search`.
+
+## Estrutura
 
 ```
 src/
-├── _data/
-│   ├── site.json       # 🎯 Main config file (edit this!)
+├── _config/        # coleções, filtros, plugins, shortcodes e eventos
+├── _data/          # site.js, navegação, estatísticas, tags, webmentions
+├── _includes/      # partials, head e CSS gerado (css/global.css)
+├── _layouts/       # layouts Nunjucks (base, page, post, book, tags...)
+├── assets/         # CSS, JS, imagens e arquivos estáticos
+├── content/        # posts, notes, books, likes, poetry, watching/
+├── feeds/          # RSS, Atom e JSON por tipo de conteúdo
+└── pages/          # páginas do site (sobre, blog, livros, busca, etc.)
 
-├── _includes/
-│   ├── layouts/        # Page layouts
-│   └── partials/       # Reusable components
-├── assets/
-│   ├── css/           # Tailwind CSS
-│   └── js/            # Interactive features
-├── blog/              # 📝 Your blog posts go here
-├── about.njk          # About page
-├── contact.njk        # Contact page
-├── uses.njk           # Tools & setup page
-├── now.njk            # What you're up to now
-├── blogroll.njk       # Recommended blogs
-├── archive.njk        # Post archive
-└── style.njk          # Living style guide
+scripts/            # build setup, cadastro de livros/filmes, test gate
+tests/unit/         # Vitest
+tests/e2e/          # Cypress + axe
 ```
 
-## 🖼️ Configurable Placeholder Assets
+## Escrevendo conteúdo
 
-This template includes a tiny build helper that fetches placeholder images so your site looks complete out‑of‑the‑box without committing binaries. Files are saved to `src/assets/` and passed through to `/assets/` at build time.
+Cada tipo vive em `src/content/` com front matter YAML. Exemplo de post:
 
-What gets fetched by default:
-
-- **profile.jpg** — used on `about` page
-- **og-default.png** — fallback Open Graph image
-- **retro-stars.png** — background tile used in one demo post
-
-How to customize:
-
-- **Drop in your own files**: place files with the same names in `src/assets/` and the fetcher will skip downloading.
-- **Environment variables**: set any of these to your own URLs
-  - `PROFILE_IMAGE_URL`
-  - `OG_DEFAULT_URL`
-  - `RETRO_STARS_URL`
-  - Example: `PROFILE_IMAGE_URL=https://example.com/me.jpg npm run build`
-- **site.json config**: add an optional `assets` section to `src/_data/site.json`:
-  ```json
-  {
-    "assets": {
-      "profileUrl": "https://example.com/me.jpg",
-      "ogDefaultUrl": "https://example.com/og.png",
-      "retroStarsUrl": "https://example.com/retro-stars.png"
-    }
-  }
-  ```
-- **Skip entirely**: set `SKIP_FETCH_ASSETS=1` (or `true`) to bypass downloading (useful for offline/CI).
-
-The fetcher runs as part of the build (`npm run build`), before CSS and Eleventy.
-
-## 🚀 Deployment
-
-### Netlify (One-Click Deploy)
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/yourusername/indieweb-blog-starter)
-
-### GitHub Pages
-
-1. Push to GitHub
-2. Enable GitHub Pages in repository settings
-3. The included workflow will build and deploy automatically
-
-### Manual Netlify
-
-1. Connect your GitHub repository
-2. Build command: `npm run build`
-3. Publish directory: `_site`
-
-### Manual Deployment
-
-```bash
-npm run build
-# Upload _site/ folder to your web server
-```
-
-## 🌐 IndieWeb Setup
-
-This template includes IndieWeb features out of the box:
-
-### Webmentions
-
-1. Sign up at [webmention.io](https://webmention.io)
-2. Add your domain to `site.json`:
-   ```json
-   "webmentions": {
-     "enabled": true,
-     "domain": "yourdomain.com"
-   }
-   ```
-
-### Microformats
-
-- h-card for your identity
-- h-entry for blog posts
-- h-feed for your blog listing
-- All automatically included!
-
-## 🎨 Customization
-
-### Colors & Styling
-
-- Edit `src/assets/css/abstracts/_theme.scss` for theme colors and tokens
-- Modify `src/assets/css/app.scss` for custom styles
-
-
-### Adding Pages
-
-1. Create a new `.njk` file in `src/`
-2. Add front matter with layout and permalink
-3. Add navigation link in `src/_includes/layouts/base.njk`
-
-### Newsletter Integration
-
-Supports multiple providers:
-
-- **Buttondown**: Set `newsletter.provider` to `"buttondown"`
-- **ConvertKit**: Set to `"convertkit"`
-- **Custom**: Use any form action URL
-
-## 🗺️ Roadmap
-
-The following improvements are planned to keep this template modern, accessible, and fun to use:
-
-- [ ] **Themes**: additional vibrant code themes and optional color presets
-- [ ] **PWA/Offline**: add service worker for basic offline reading
-- [ ] **i18n**: language switcher and localized date formatting
-- [ ] **Webmentions UI**: simple moderation/preview UI and richer templates
-- [ ] **SEO**: JSON-LD schema and improved link previews
-- [ ] **Accessibility**: periodic audits and keyboard interaction tests
-- [ ] **Testing**: expand Playwright e2e coverage (mobile and dark mode)
-- [ ] **Content Starter**: more sample posts and page templates
-
-Have suggestions? Open an issue or PR.
-
-## 🤝 Contributing
-
-Found a bug or want to improve something? Contributions welcome!
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
-
-## 📄 License
-
-MIT License - feel free to use this template for any project!
-
-## 🙏 Acknowledgments
-
-Built with:
-
-- [Eleventy](https://11ty.dev) - Static site generator
-- [Tailwind CSS](https://tailwindcss.com) - Utility-first CSS
-- [FlexSearch](https://github.com/nextapps-de/flexsearch) - Client-side search
-- IndieWeb principles and community wisdom
-
+```md
+---
+title: 'Título do post'
+description: 'Um resumo curto'
+pubDate: 2026-01-01
+category: Pessoal
+tags: [acessibilidade]
 ---
 
-**Ready to break free from social media?** Clone this template and start building your corner of the independent web! 🌱
+Texto em Markdown.
+```
+
+Notas usam `published: true` e `type: note`; livros usam `status`, `category` e
+`attendedYear`; filmes e séries ficam em `watching/movies/` e
+`watching/shows/`. Feeds e páginas de arquivo são gerados a partir dessas
+coleções.
+
+## Configuração
+
+- Dados gerais, autor, navegação, tema e limites da home ficam em
+  [`src/_data/site.js`](./src/_data/site.js).
+- Links do menu ficam em `src/_data/nav.js`.
+- Variáveis locais vão no `.env` (veja `.env.example`). `TMDB_API_KEY` é
+  necessária para os scripts de cadastro; `SKIP_FETCH_ASSETS=1` desliga buscas
+  remotas em CI/offline.
+- Imagens são transformadas automaticamente pelo `@11ty/eleventy-img` em
+  avif/webp/jpeg.
+- Nunca adicione webfonts: a tipografia usa apenas fontes do sistema.
+
+## Estilização
+
+O CSS servido é `src/_includes/css/global.css`, minificado e injetado no `<head>`
+em produção (em dev, carrega como arquivo externo). As fontes de estilo ficam em
+`src/assets/css/`. A paleta e as regras de marca estão em `docs/design.md`; o
+projeto não usa Tailwind nem classes utilitárias.
+
+## Testes
+
+- `npm test` cobre filtros, coleções, scripts e regras de taxonomia.
+- `tests/unit/css-classes.test.js` impede classes de template sem definição no
+  CSS, com allowlist em `tests/fixtures/legacy-classes.json`.
+- `npm run test:e2e:headless` valida páginas e acessibilidade com cypress-axe.
+- `npm run test:changed` é o filtro usado pelo pre-commit; caminhos sem relação
+  estática com os testes caem na suíte completa.
+
+## Deploy
+
+A Vercel usa `vercel.json`: build com `npm run build` e saída em `_site/`. Os
+headers incluem CSP e cache longo para `/assets/`. Para publicar em outro host,
+basta enviar o conteúdo de `_site/`.
+
+## Licença
+
+AGPL-3.0-or-later, herdada do starter IndieWeb Blog Starter (ver
+[`LICENSE`](./LICENSE)).
