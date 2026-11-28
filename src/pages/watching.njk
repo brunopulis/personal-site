@@ -15,11 +15,16 @@ permalink: /watching/
   {% set currentYear = years[0] %}
   {% set categories = allItems | mediaCategories %}
 
-  {% if categories.length > 0 %}
-  <fieldset class="bookshelf-filter" data-bookshelf-filter>
-    <legend class="bookshelf-filter-legend">Filtrar por:</legend>
-    <div class="bookshelf-filter-options repel" style="gap: 1rem 0.85rem;">
-      <input class="visually-hidden bookshelf-filter-input" type="radio" name="categoria" id="filter-todos" value="todos" checked>
+  <fieldset class="filtering" data-bookshelf-filter>
+    <legend class="bookshelf-filter-legend">Filtros:</legend>
+    <div class="overflow">
+      <input
+        class="visually-hidden bookshelf-filter-input"
+        type="radio"
+        name="categoria"
+        id="filter-todos"
+        value="todos"
+        checked>
       <label class="bookshelf-filter-label" for="filter-todos">Todos</label>
       {% for cat in categories %}
         <input
@@ -33,7 +38,6 @@ permalink: /watching/
       {% endfor %}
     </div>
   </fieldset>
-  {% endif %}
 
   {% set recentMovies = collections.movies | sortByDate | limit(12) %}
   {% set recentShows = collections.shows | sortByDate | limit(12) %}
@@ -58,7 +62,11 @@ permalink: /watching/
                 <img
                   src="{{ movie.data.poster | localPoster }}"
                   alt=""
+                  eleventy:widths="180"
+                  width="180"
+                  height="260"
                   loading="lazy"
+                  decoding="async"
                 >
               </div>
             {% else %}
@@ -76,7 +84,9 @@ permalink: /watching/
               {% if movie.data.rating %}
                 <p class="cluster text-xs" role="img" aria-label="Nota {{ movie.data.rating }} de 5" style="--gutter: var(--space-3xs); color: var(--color-star);">
                   {% for i in range(1, 6) %}
-                    {% if i <= movie.data.rating %}{% faIcon 'star', 'solid', '0.75em' %}{% endif %}
+                    {% if i <= movie.data.rating %}
+                      <i class="fa-solid fa-star" aria-hidden="true"></i>
+                    {% endif %}
                   {% endfor %}
                 </p>
               {% endif %}
@@ -108,7 +118,11 @@ permalink: /watching/
                 <img
                   src="{{ show.data.poster | localPoster }}"
                   alt=""
+                  eleventy:widths="180"
+                  width="180"
+                  height="260"
                   loading="lazy"
+                  decoding="async"
                 >
               </div>
             {% else %}
@@ -123,7 +137,9 @@ permalink: /watching/
               {% if show.data.rating %}
                 <p class="cluster text-xs" role="img" aria-label="Nota {{ show.data.rating }} de 5" style="--gutter: var(--space-3xs); color: var(--color-star);">
                   {% for i in range(1, 6) %}
-                    {% if i <= show.data.rating %}{% faIcon 'star', 'solid', '0.75em' %}{% endif %}
+                    {% if i <= show.data.rating %}
+                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                    {% endif %}
                   {% endfor %}
                 </p>
               {% endif %}

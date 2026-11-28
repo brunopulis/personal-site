@@ -3,16 +3,6 @@ layout: page
 title: "Filmes e Séries"
 ---
 
-<nav class="region" style="--region-space: var(--space-s)">
-  <ol class="cluster" role="list" style="--gutter: var(--space-2xs)">
-    <li><a href="/">Home</a></li>
-    <li>{% faIcon 'chevron-right', 'solid', '0.8em' %}</li>
-    <li><a href="/watching/">{{ title }}</a></li>
-    <li>{% faIcon 'chevron-right', 'solid', '0.8em' %}</li>
-    <li>{{ title }}</li>
-  </ol>
-</nav>
-
 <article class="h-entry">
   <div class="cluster" style="--gutter: var(--space-s); --cluster-vertical-alignment: flex-start;">
     {% if poster %}
@@ -40,7 +30,7 @@ title: "Filmes e Séries"
         {% endif %}
 
         {% if favorite %}
-          <span class="meta" style="color: var(--color-star)" aria-label="Favorito">{% faIcon 'star', 'solid', '0.75em' %} Favorito</span>
+          <span class="meta" style="color: var(--color-star)" aria-label="Favorito"><i class="fa-solid fa-star" aria-hidden="true"></i> Favorito</span>
         {% endif %}
       </div>
 
@@ -48,9 +38,9 @@ title: "Filmes e Séries"
         <div class="cluster" style="--gutter: var(--space-3xs)" aria-label="Nota: {{ rating }} de 5">
           {% for i in range(1, 6) %}
               {% if i <= rating %}
-                {% faIcon 'star', 'solid', 20, '', '', 'color: var(--color-star)' %}
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
               {% else %}
-                {% faIcon 'star', 'solid', 20, '', '', 'color: var(--color-star-empty)' %}
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
               {% endif %}
           {% endfor %}
         </div>
@@ -73,7 +63,6 @@ title: "Filmes e Séries"
           class="cluster"
           style="--gutter: var(--space-2xs)"
         >
-          {% faIcon 'arrow-up-right-from-square', 'solid', 16 %}
           Ver no TMDB
         </a>
       {% endif %}

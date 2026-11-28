@@ -5,7 +5,6 @@ permalink: /watching/shows/
 ---
 
 <header class="flow">
-  <h1 class="mb-2">Séries</h1>
   <p class="meta">
     Todas as séries que assisti.
   </p>
@@ -34,7 +33,11 @@ permalink: /watching/shows/
                 <img
                   src="{{ show.data.poster | localPoster }}"
                   alt=""
+                  eleventy:widths="180"
+                  width="180"
+                  height="260"
                   loading="lazy"
+                  decoding="async"
                 >
               </div>
             {% else %}
@@ -50,7 +53,9 @@ permalink: /watching/shows/
               {% if show.data.rating %}
                 <p class="cluster text-xs" style="--gutter: var(--space-3xs); color: var(--color-star);">
                   {% for i in range(1, 6) %}
-                    {% if i <= show.data.rating %}{% faIcon 'star', 'solid', '0.75em' %}{% endif %}
+                    {% if i <= show.data.rating %}
+                      <i class="fa-solid fa-star" aria-hidden="true"></i>
+                    {% endif %}
                   {% endfor %}
                 </p>
               {% endif %}

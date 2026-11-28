@@ -10,7 +10,7 @@ description: Artigos e conteúdos longos sobre acessibilidade, desenvolvimento w
     <div class="h-feed">
       {% set groupedPosts = collections.posts | groupPostsByMonth %}
       {% for month in groupedPosts %}
-        <section class="archive-month">
+        <div class="archive-month">
           <h2 class="archive-month-heading">{{ month.monthYear }}</h2>
           <ul class="post-list">
             {% for post in month.posts %}
@@ -43,7 +43,7 @@ description: Artigos e conteúdos longos sobre acessibilidade, desenvolvimento w
               </li>
             {%- endfor %}
           </ul>
-        </section>
+        </div>
       {% endfor %}
     </div>
   </div>

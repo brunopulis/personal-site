@@ -44,10 +44,6 @@ description: Ideias curtas e fáceis de conectar, cada nota tem seu próprio lin
       <span class="button" aria-disabled="true">Anterior</span>
     {% endif %}
 
-    <span class="notes-folio">
-      Página {{ pagination.pageNumber + 1 }} de {{ pagination.pages | length }}
-    </span>
-
     {% if pagination.href.next %}
       <a class="button" href="{{ pagination.href.next }}" rel="next">Próximo</a>
     {% else %}

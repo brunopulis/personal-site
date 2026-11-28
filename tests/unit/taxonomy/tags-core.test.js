@@ -3,6 +3,7 @@ import {
   normalizeTag,
   buildTagGroups,
   chunk,
+  groupTagsByLetter,
   META_TAGS,
   ALIASES
 } from '../../../src/_config/taxonomy/tags-core.js';
@@ -66,6 +67,28 @@ describe('ALIASES', () => {
   it('keeps the alias target registered', () => {
     expect(ALIASES).toHaveProperty('fronted');
     expect(ALIASES.fronted).toEqual({name: 'frontend', slug: 'frontend'});
+  });
+});
+
+describe('groupTagsByLetter', () => {
+  it('groups tags by initial, ignoring accents and ordering names in pt-BR', () => {
+    const tags = [
+      {name: 'Ética', slug: 'etica', count: 2},
+      {name: 'acessibilidade', slug: 'acessibilidade', count: 5},
+      {name: 'Áudio', slug: 'audio', count: 1},
+      {name: 'Brasil', slug: 'brasil', count: 3}
+    ];
+
+    expect(groupTagsByLetter(tags)).toEqual([
+      {letter: 'A', tags: [tags[1], tags[2]]},
+      {letter: 'B', tags: [tags[3]]},
+      {letter: 'E', tags: [tags[0]]}
+    ]);
+  });
+
+  it('returns empty array for invalid input', () => {
+    expect(groupTagsByLetter(null)).toEqual([]);
+    expect(groupTagsByLetter([{name: ''}])).toEqual([]);
   });
 });
 

@@ -9,7 +9,6 @@ Um mapa completo com tudo nesse site. Explore e descubra!
 ## Conteúdo
 
 - [Blog](/blog/)
-- [Newsletter](/newsletters/)
 - [Notas](/notes/)
 - [Poemas](/poetry/)
 - [Tags](/tags/)

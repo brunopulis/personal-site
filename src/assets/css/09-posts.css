@@ -150,3 +150,43 @@ figcaption {
 .featured-image img {
   max-width: 100%;
 }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(
+    var(--grid-placement, auto-fill),
+    minmax(var(--grid-min-item-size, 16rem), 1fr)
+  );
+  gap: var(--gutter, var(--space-s-l));
+}
+
+/* Two column when space permits */
+.grid[data-layout='50-50'] {
+  --grid-placement: auto-fit;
+  --grid-min-item-size: clamp(16rem, 50vw, 26rem);
+}
+
+/* Three column when space permits */
+.grid[data-layout='33x3'] {
+  --grid-placement: auto-fit;
+  --grid-min-item-size: clamp(16rem, 33vw, 18rem);
+}
+
+.bookshelf-info * {
+  margin: 0 0 0.725rem;
+}
+
+.bookshelf__name {
+  margin: 0.75rem 0 0.75rem;
+  font-size: var(--step--1);
+}
+
+.bookshelf-summary {
+  max-width: 25ch;
+}
+
+.bookshelf-filter-label {
+  padding-right: 0.825rem;
+  text-decoration: underline;
+  font-weight: 600;
+}

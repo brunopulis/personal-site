@@ -84,7 +84,7 @@ export default {
   },
 
   fonts: {
-    body: "'system-ui, -apple-system, sans-serif",
+    body: 'system-ui, -apple-system, sans-serif',
     heading: 'system-ui, -apple-system, sans-serif',
     monospace:
       "ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace"

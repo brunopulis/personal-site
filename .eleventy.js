@@ -179,7 +179,8 @@ export default async function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({
     // -- node_modules
-    'node_modules/lite-youtube-embed/src/lite-yt-embed.{css,js}': `assets/components/`
+    'node_modules/lite-youtube-embed/src/lite-yt-embed.{css,js}': `assets/components/`,
+    'node_modules/speedlify2-score/speedlify2-score.js': 'static/speedlify2-score.js'
   });
 
   // General Settings

@@ -1,0 +1,47 @@
+{% set reading = collections.books | currentlyReading %}
+
+{% if reading.length > 0 %}
+  <section class="bookshelf-reading region" aria-labelledby="bookshelf-reading-title">
+    <h2 class="bookshelf-section-title" id="bookshelf-reading-title">
+      Lendo agora
+    </h2>
+
+    <div class="grid" data-layout='33x3'>
+      {% for book in reading %}
+        <article>
+          <a class="bookshelf-cover" href="{{ book.url }}">
+            {% if book.data.poster %}
+              <span class="frame">
+                <img
+                  src="{{ book.data.poster }}"
+                  alt="Capa do livro: {{ book.data.title }}"
+                  eleventy:widths="180"
+                  width="180"
+                  height="260"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
+            {% else %}
+              <span class="frame bookshelf-cover-placeholder">
+                <span>{{ book.data.title | truncate(1, true, '') }}</span>
+              </span>
+            {% endif %}
+          </a>
+          <div class="bookshelf-reading-meta flow">
+            <h3 class="p-name"><a href="{{ book.url }}">{{ book.data.title }}</a></h3>
+            {% if book.data.subtitle %}
+              <p class="bookshelf-reading-subtitle">{{ book.data.subtitle }}</p>
+            {% endif %}
+            {% if book.data.category %}
+              <p class="bookshelf-reading-category p-category">{{ book.data.category }}</p>
+            {% endif %}
+            {% if book.data.author %}
+              <p class="bookshelf-reading-author">{{ book.data.author }}</p>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}

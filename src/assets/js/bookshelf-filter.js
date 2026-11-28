@@ -5,22 +5,38 @@
   if (!filter) return;
 
   const radios = Array.from(filter.querySelectorAll('input[type="radio"]'));
-  const items = document.querySelectorAll('[data-category], [data-categories]');
-  if (!radios.length || !items.length) return;
-
-  function itemCategories(item) {
-    if (item.dataset.categories) {
-      return item.dataset.categories.split(/\s+/).filter(Boolean);
-    }
-    return item.dataset.category ? [item.dataset.category] : [];
-  }
+  const books = Array.from(document.querySelectorAll('[data-bookshelf-book]'));
+  const years = Array.from(document.querySelectorAll('[data-year]'));
+  const status = document.querySelector('[data-bookshelf-status]');
+  if (!radios.length || !books.length) return;
 
   function applyFilter(value) {
     const showAll = value === 'todos';
+    const selected = radios.find(radio => radio.value === value);
+    const label = selected && selected.dataset.label ? selected.dataset.label : value;
 
-    items.forEach(item => {
-      item.hidden = !showAll && !itemCategories(item).includes(value);
+    books.forEach(book => {
+      const categories = book.dataset.category ? book.dataset.category.split(/\s+/).filter(Boolean) : [];
+      book.hidden = !showAll && !categories.includes(value);
     });
+
+    years.forEach(year => {
+      const visibleBooks = Array.from(year.querySelectorAll('[data-bookshelf-book]')).filter(
+        book => !book.hidden
+      );
+      year.hidden = visibleBooks.length === 0;
+    });
+
+    const visible = books.filter(book => !book.hidden).length;
+    if (status) {
+      if (visible === 0) {
+        status.textContent = 'Nenhum livro neste assunto';
+      } else if (showAll) {
+        status.textContent = `${books.length} ${books.length === 1 ? 'livro' : 'livros'} no acervo`;
+      } else {
+        status.textContent = `${visible} ${visible === 1 ? 'livro' : 'livros'} em ${label}`;
+      }
+    }
 
     const url = showAll
       ? window.location.pathname

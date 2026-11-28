@@ -1,0 +1,46 @@
+---
+layout: base
+---
+
+<article class="h-entry page">
+  <header>
+    <h1 class="p-name">{{ title }}</h1>
+  </header>
+  <div class="e-content">
+    <p>Navegue por tópico. As tags estão organizadas em ordem alfabética.</p>
+
+    {% set groups = tagsData | groupTagsByLetter %}
+
+    {% if groups.length %}
+      <nav class="tag-alpha-nav" aria-label="Pular para a letra">
+        <p class="tag-alpha-nav__label">Pular para a letra:</p>
+        <ul class="tag-alpha-nav__list" role="list">
+          {% for group in groups %}
+            <li>
+              <a class="tag-alpha-nav__link" href="#letter-{{ group.letter }}">{{ group.letter }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      <div class="tag-alpha">
+        {% for group in groups %}
+          <section class="tag-alpha__group" aria-labelledby="letter-{{ group.letter }}">
+            <h2 class="tag-alpha__letter" id="letter-{{ group.letter }}">{{ group.letter }}</h2>
+            <ul class="tag__list" role="list">
+              {% for tag in group.tags %}
+                <li class="tag__item">
+                  <a class="tag__link tag__link--alpha p-category" id="{{ tag.slug }}" href="/tags/{{ tag.slug }}/">
+                    #{{ tag.name }} <span class="tag-count">({{ tag.count }})</span>
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>Nenhuma tag encontrada.</p>
+    {% endif %}
+  </div>
+</article>

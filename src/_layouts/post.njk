@@ -1,73 +1,44 @@
 ---
 layout: base
 ---
-
-<nav class="region" style="--region-space: var(--space-s)" aria-label="Breadcrumb">
-  <ol class="cluster" role="list" style="--gutter: var(--space-2xs)">
-    <li><a href="/">Home</a></li>
-    <li>{% faIcon 'chevron-right', 'solid', '0.8em' %}</li>
-    <li><a href="/blog/">Blog</a></li>
-    <li>{% faIcon 'chevron-right', 'solid', '0.8em' %}</li>
-    <li>{{ title }}</li>
-  </ol>
-</nav>
-
-<article class="region h-entry" style="--region-space: var(--space-xl)">
-  {% if featuredImage %}
-    <img
-      class="u-photo"
-      src="{{ featuredImage }}"
-      alt="Featured image for {{ title }}"
-    />
+<article class="h-entry">
+  {% if featured_image %}
+    <figure class="featured-image">
+      <img src="{{ featured_image }}" alt="{{ featured_image_alt }}" loading="lazy">
+      {% if featured_image_caption %}
+        <figcaption>{{ featured_image_caption | markdown | safe }}</figcaption>
+      {% endif %}
+    </figure>
   {% endif %}
-
-  <header class="region">
-    <h1 class="p-name">{{ title }}</h1>
-    {% if subtitle %}
-      <p class="lede">{{ subtitle }}</p>
-    {% endif %}
-    <p class="meta">
-      Publicado em:
-      <time class="dt-published" datetime="{{ page.date | htmlDateString }}">
-        {{ page.date | readableDate }}
-      </time>
-      por
-      <span class="p-author h-card">
-        <a class="p-name u-url" href="/about/">
-          {{ author or meta.author.name }}
-        </a>
-      </span>
-      <span aria-hidden="true">•</span>
-      <span>{{ content | readingTime }} min de leitura</span>
-    </p>
-    <a class="visually-hidden u-url" href="{{ page.url }}">Permalink</a>
+  <header class="post-header">
+    <h1 class="p-name post-title">{{ title }}</h1>
+    <div class="post-meta">
+      <time class="dt-published" datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>
+      {% if postType %}
+        <span class="separator">·</span>
+        <span class="post-type">{{ postType | capitalize }} by {{ site.author.name }}</span>
+      {% endif %}
+      <span class="separator">·</span>
+      <span class="post-stats">{{ content | readingTime }}</span>
+      <span class="separator">·</span>
+      <span class="post-stats">{{ content | wordCount }} words</span>
+    </div>
   </header>
-
-  <div class="e-content prose">
+  <div class="e-content">
     {{ content | safe }}
   </div>
-
-  {% if category %}
-    <nav class="cluster" style="--gutter: var(--space-2xs)" aria-label="Categoria">
-      <span class="meta uppercase">Categoria</span>
-      <a class="p-category" href="/blog/categoria/{{ category | slugify }}/">{{ category }}</a>
-    </nav>
-  {% endif %}
-
-  {% if tags %}
-    <nav class="cluster" style="--gutter: var(--space-2xs)" aria-label="Tags">
-      <span class="meta uppercase">Tags</span>
-      {% for tag in tags %}
-        <a class="p-category" href="/tags/{{ tag | slug }}/">#{{ tag }}</a>
-      {% endfor %}
-    </nav>
-  {% endif %}
-
-  {% include "partials/share-links.njk" %}
-  {% include "partials/author.njk" %}
-  {% if meta.author.newsletter.enabled %}
-    {% include "partials/newsletter.njk" %}
-  {% endif %}
-
-  {% include "partials/webmentions.njk" %}
+  <footer class="post-footer">
+    {% if tags %}
+      <div class="post-tags">
+        {% set taglist = tags | filterTagList %}
+        {% for tag in taglist %}
+          <a class="p-category tag" href="/tags/#{{ tag | slugify }}">#{{ tag }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </footer>
 </article>
+
+{% if site.webmention.enabled %}
+  {% include "partials/webmentions.njk" %}
+{% endif %}

@@ -1,28 +1,11 @@
 ---
 layout: base
 ---
-
-<article class="h-entry flow">
-  <header class="flow region" style="--flow-space: var(--space-s)">
-    <h1 class="p-name" data-pagefind-meta="title">
-      {{ title }}
-    </h1>
-    {% if description %}
-      <p>{{ description }}</p>
-    {% endif %}
+<div class="h-entry page">
+  <header>
+    <h1 class="p-name">{{ title }}</h1>
   </header>
-
   <div class="e-content">
     {{ content | safe }}
-
-    {% include "partials/last-modified.njk" %}
   </div>
-
-  <a class="visually-hidden u-url" href="{{ meta.url }}{{ page.url }}">Permalink</a>
-  <a class="visually-hidden u-uid" href="{{ meta.url }}{{ page.url }}">{{ meta.url }}{{ page.url }}</a>
-
-  <div class="visually-hidden p-author h-card">
-    <a class="p-name u-url" rel="author" href="{{ meta.url }}">{{ meta.author.name }}</a>
-    <img class="u-photo" src="/assets/images/pulis-8bits.png" alt="{{ meta.author.name }}" />
-  </div>
-</article>
+</div>

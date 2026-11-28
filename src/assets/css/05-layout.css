@@ -82,3 +82,16 @@ article {
     padding: 0 2rem;
   }
 }
+
+.frame {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.frame img,
+.frame video {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}

@@ -237,6 +237,9 @@ importers:
       lite-youtube-embed:
         specifier: ^0.3.4
         version: 0.3.5
+      speedlify2-score:
+        specifier: ^1.1.0
+        version: 1.1.0
     devDependencies:
       '@11ty/eleventy':
         specifier: ^3.1.8
@@ -4155,6 +4158,13 @@ packages:
         integrity: sha512-cLS9TtWkIQFyLkJ3/5aFQAOHOSKTlOs/7WDut/XPSdjom1fJhUdkepeJAKXa9Y05+FabHd0sti+Et559vDtkpQ==
       }
 
+  speedlify2-score@1.1.0:
+    resolution:
+      {
+        integrity: sha512-ONueTMWZsNvqIpAA9EQ5/fqj/5AttnrlVYqdFDZbYP28Paz+HmHwWPiwYkAN2tZwfoVb8FuIgDS7HhL/OYx+uA==
+      }
+    engines: {node: '>=22'}
+
   sshpk@1.18.0:
     resolution:
       {
@@ -6998,6 +7008,8 @@ snapshots:
       spdx-license-ids: 3.0.24
 
   spdx-license-ids@3.0.24: {}
+
+  speedlify2-score@1.1.0: {}
 
   sshpk@1.18.0:
     dependencies:

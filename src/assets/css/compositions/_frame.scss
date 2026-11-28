@@ -19,9 +19,10 @@ CUSTOM PROPERTIES AND CONFIGURATION
 }
 
 /* Handles cropping of img and video content */
-.frame > img,
-.frame > video {
+.frame img,
+.frame video {
   inline-size: 100%;
   block-size: 100%;
+  aspect-ratio: var(--n) / var(--d);
   object-fit: cover;
 }
