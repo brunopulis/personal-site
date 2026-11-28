@@ -8,7 +8,7 @@ describe('About page', () => {
     const titulo = 'Sobre mim';
 
     cy.contains('h1', titulo);
-    cy.get('h1.p-name').should('contain.text', titulo).and('be.visible');
+    cy.get('main h1.p-name').should('contain.text', titulo).and('be.visible');
   });
 
   it('shows the intro paragraph', () => {
@@ -48,24 +48,10 @@ describe('About page', () => {
     });
   });
 
-  it('shows the last modified info', () => {
-    cy.get('.e-content');
-
-    cy.get('.e-content')
-      .contains('p', /Última modificação:/)
-      .should('be.visible');
-  });
-
   it('uses the expected microformats', () => {
-    cy.get('.h-entry');
-
-    cy.get('article.h-entry').should('be.visible');
-    cy.get('h1.p-name').should('be.visible');
-    cy.get('header a.u-url').should('have.attr', 'href');
-    cy.get('a.u-uid').should('have.attr', 'href');
-    cy.get('.p-author.h-card').within(() => {
-      cy.get('a.p-name[rel="author"]').should('be.visible');
-      cy.get('img.u-photo').should('have.attr', 'src');
+    cy.get('.h-entry.page').within(() => {
+      cy.get('h1.p-name').should('be.visible');
+      cy.get('.e-content').should('exist');
     });
   });
 

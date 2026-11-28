@@ -5,93 +5,51 @@ describe('Blog page', () => {
   });
 
   it('loads successfully', () => {
-    const titulo = 'Blog';
-
-    cy.get('h1').should('contain.text', titulo).and('be.visible');
+    cy.get('main h1.p-name').should('contain.text', 'Arquivo').and('be.visible');
   });
 
-  it('shows the lede description', () => {
-    const lede =
-      'Artigos e conteúdos longos sobre acessibilidade, desenvolvimento web e a vida por trás da tela.';
-
-    cy.get('.blog-lede');
-    cy.get('.blog-lede').should('contain.text', lede).and('be.visible');
+  it('shows the archive lede', () => {
+    cy.get('.e-content > p')
+      .first()
+      .should('contain.text', 'posts, primeiro os mais recentes')
+      .and('be.visible');
   });
 
   it('shows the total number of published posts', () => {
-    cy.get('.blog-header .blog-count').invoke('text');
-
-    cy.get('.blog-header .blog-count')
+    cy.get('.e-content > p')
+      .first()
       .invoke('text')
       .then(texto => {
-        const esperado = Number(texto.match(/(\d+)\s+artigos/)[1]);
-        cy.get('.blog-entry').should('have.length', esperado);
+        const esperado = Number(texto.match(/Todos os (\d+) posts/)[1]);
+        cy.get('.post-list > li.h-entry').should('have.length', esperado);
       });
   });
 
-  it('links to the RSS feed', () => {
-    const hrefFeed = '/feeds/blog/rss.xml';
-
-    cy.get('.blog-rss');
-    cy.get(`.blog-rss a[href="${hrefFeed}"]`).should('be.visible');
+  it('links to the blog RSS feed from the feeds page', () => {
+    cy.visit('/feeds/');
+    cy.get('a[href="/feeds/blog/rss.xml"]').should('be.visible');
   });
 
-  it('has archive sub-navigation', () => {
-    const subnav = ['Categorias', 'Tags'];
-
-    cy.get('.blog-subnav');
-
-    cy.get('.blog-subnav-current')
-      .should('have.attr', 'aria-current', 'true')
-      .and('contain.text', 'Todas as postagens')
-      .and('be.visible');
-    subnav.forEach(label => {
-      cy.get('.blog-subnav').contains('a', label).should('be.visible');
-    });
+  it('marks the archive as the current nav item', () => {
+    cy.get('.site-nav a[aria-current="page"]').should('contain.text', 'Posts').and('be.visible');
   });
 
-  it('shows the archive info', () => {
-    cy.get('.blog-header .blog-count');
-
-    cy.get('.blog-header .blog-count').should('contain.text', 'Arquivo completo').and('be.visible');
-    cy.get('.blog-header .blog-count')
-      .invoke('text')
-      .should('match', /artigos publicados desde \d{4}/);
-  });
-
-  it('has jump-to-year links for each year section', () => {
-    cy.get('.blog-jump-list a');
-
-    cy.get('.blog-jump-list a')
-      .its('length')
-      .then(jumps => {
-        cy.get('.blog-year').should('have.length', jumps);
-      });
-    cy.get('.blog-jump-list a').each($link => {
-      const alvo = $link.attr('href');
-      cy.get(alvo).should('exist');
-    });
-  });
-
-  it('groups posts by year', () => {
-    cy.get('.blog-year');
-
-    cy.get('.blog-year').each($section => {
-      cy.wrap($section).within(() => {
-        cy.get('h2.blog-year-title').should('be.visible');
-        cy.get('.blog-entry').should('be.visible');
+  it('groups posts by month', () => {
+    cy.get('.archive-month').should('have.length.at.least', 1);
+    cy.get('.archive-month').each($mes => {
+      cy.wrap($mes).within(() => {
+        cy.get('h2.archive-month-heading').should('be.visible');
+        cy.get('.post-list > li.h-entry').should('have.length.at.least', 1);
       });
     });
   });
 
   it('renders each post entry with date, title and link', () => {
-    cy.get('.blog-entry');
-
-    cy.get('.blog-entry').should('have.length.at.least', 1);
-    cy.get('.blog-entry').each($entry => {
+    cy.get('.post-list > li.h-entry').should('have.length.at.least', 1);
+    cy.get('.post-list > li.h-entry').each($entry => {
       cy.wrap($entry).within(() => {
-        cy.get('time.dt-published').should('be.visible');
-        cy.get('h3.blog-entry-title a.u-url')
+        cy.get('time.dt-published').should('have.attr', 'datetime');
+        cy.get('a.u-url.p-name.post-title-archive')
           .should('be.visible')
           .invoke('attr', 'href')
           .should('match', /^\/blog\//);
@@ -100,11 +58,12 @@ describe('Blog page', () => {
   });
 
   it('uses the expected microformats', () => {
-    cy.get('.h-feed');
-
     cy.get('.h-feed').should('be.visible');
-    cy.get('h1.p-name').should('be.visible').and('contain.text', 'Blog');
-    cy.get('header a.u-url[aria-label="Blog"]').should('have.attr', 'href');
+    cy.get('.h-feed').within(() => {
+      cy.get('.h-entry').should('have.length.at.least', 1);
+      cy.get('time.dt-published').should('have.length.at.least', 1);
+      cy.get('a.u-url.p-name').should('have.length.at.least', 1);
+    });
   });
 
   it('has no A11Y issues', () => {

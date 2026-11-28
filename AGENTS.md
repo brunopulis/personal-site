@@ -22,8 +22,8 @@
 | `npm run verify` | suíte completa (unit + e2e), ignorando o diff — usar antes de abrir PR |
 | `npm run test:watch` | `vitest` (watch mode) |
 | `npm run test:coverage` | `vitest run --coverage` (covers `src/_config/**`) |
-| `npm run test:e2e` | `cypress run` against an already-running dev server |
-| `npm run test:e2e:ci` | starts `eleventy --serve --port=8080` and runs Cypress (`start-server-and-test`) |
+| `npm run test:e2e:headless` | `cypress run` against an already-running dev server |
+| `npm run test:e2e:ci` | starts `eleventy --serve --port=8080` and runs Cypress (`scripts/test-e2e-ci.js`) |
 
 ## Architecture
 

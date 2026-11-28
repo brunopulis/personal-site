@@ -3,10 +3,10 @@ describe('Navigation', () => {
     cy.visit('/');
   });
 
-  it('navigates to Blog', () => {
-    cy.contains('a', 'Blog').click();
+  it('navigates to Posts', () => {
+    cy.get('.site-nav a[href="/blog/"]').click();
     cy.url().should('include', '/blog/');
-    cy.contains('h1', 'Blog').should('be.visible');
+    cy.get('main h1').should('contain.text', 'Arquivo').and('be.visible');
   });
 
   it('navigates to Notas', () => {
@@ -16,8 +16,8 @@ describe('Navigation', () => {
   });
 
   it('navigates to Privacidade', () => {
-    cy.contains('a', 'Privacidade').click();
-    cy.url().should('include', '/privacy/');
-    cy.contains('h1', 'Privacidade').should('be.visible');
+    cy.get('footer a[href="/privacy"]').click();
+    cy.url().should('include', '/privacy');
+    cy.get('main h1').should('contain.text', 'Privacidade').and('be.visible');
   });
 });
