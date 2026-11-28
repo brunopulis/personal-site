@@ -1,5 +1,5 @@
 ---
-title: 'Você Lê Bons Livros?: A Relação da Leitura e a Vida Cristã'
+title: 'Você Lê Bons Livros?'
 author: 'Sinclair B. Ferguson'
 category: Teologia
 status: 'lido'
