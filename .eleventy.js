@@ -35,7 +35,7 @@ import filters, {formatNumber} from './src/_config/filters.js';
 import plugins from './src/_config/plugins.js';
 import shortcodes from './src/_config/shortcodes.js';
 
-import {wordCount, totalWords, sortByOrder, filterTagList, isoDate} from './src/_config/filters/starter.js';
+import {wordCount, totalWords, sortByOrder, filterTagList} from './src/_config/filters/starter.js';
 import {syncPosters} from './scripts/sync-posters.js';
 
 export default async function (eleventyConfig) {
@@ -118,6 +118,10 @@ export default async function (eleventyConfig) {
   // Filters
   eleventyConfig.addFilter('localPoster', filters.localPoster);
   eleventyConfig.addFilter('formatDate', filters.formatDate);
+  eleventyConfig.addFilter('isoDate', filters.isoDate);
+  eleventyConfig.addFilter('readableDate', filters.readableDate);
+  eleventyConfig.addFilter('toRfc822Date', filters.toRfc822Date);
+  eleventyConfig.addFilter('htmlDateString', filters.htmlDateString);
   eleventyConfig.addFilter('splitlines', filters.splitlines);
   eleventyConfig.addFilter('striptags', filters.striptags);
   eleventyConfig.addFilter('slugify', filters.slugifyString);
@@ -139,9 +143,6 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('sortByDate', filters.sortByDate);
   eleventyConfig.addFilter('limit', filters.limit);
   eleventyConfig.addFilter('lastModified', filters.lastModified);
-  eleventyConfig.addFilter('toRfc822Date', filters.toRfc822Date);
-  eleventyConfig.addFilter('readableDate', filters.readableDate);
-  eleventyConfig.addFilter('htmlDateString', filters.htmlDateString);
   eleventyConfig.addFilter('readingTime', filters.readingTime);
   eleventyConfig.addFilter('xmlEscape', filters.xmlEscape);
   eleventyConfig.addFilter('head', filters.head);
@@ -150,7 +151,6 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('totalWords', totalWords);
   eleventyConfig.addFilter('sortByOrder', sortByOrder);
   eleventyConfig.addFilter('filterTagList', filterTagList);
-  eleventyConfig.addFilter('isoDate', isoDate);
   eleventyConfig.addFilter('markdown', content => plugins.markdownLib.render(content));
 
   // Shortcodes

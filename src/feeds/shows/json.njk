@@ -30,8 +30,8 @@
   {%- if show.data.description %}
     "summary": {{ show.data.description | dump | safe }},
   {%- endif %}
-  "date_published": "{{ show.date | toRfc822Date }}", "date_modified":
-  "{{ show.data.updated | default(show.date) | toRfc822Date }}"
+  "date_published": "{{ show.date | isoDate }}", "date_modified":
+  "{{ show.data.updated | default(show.date) | isoDate }}"
   {%- if show.data.category %}
     , "tags": {{ [show.data.category, show.data.status] | dump | safe }}
   {%- endif %}

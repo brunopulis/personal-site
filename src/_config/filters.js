@@ -1,7 +1,7 @@
 import {assetHash} from './filters/asset-hash.js';
 import {bookCategories, booksByYear, currentlyReading} from './filters/books.js';
 import {excerpt} from './filters/excerpt.js';
-import {formatDate, toRfc822Date} from './filters/dates.js';
+import {formatDate, isoDate, readableDate, toRfc822Date} from './filters/dates.js';
 import {groupPostsByMonth} from './filters/groupPostsByMonth.js';
 import {head} from './filters/head.js';
 import {htmlDateString} from './filters/htmlDateString.js';
@@ -15,7 +15,6 @@ import {
   groupByYear,
   mediaCategories
 } from './filters/media.js';
-import {readableDate} from './filters/readableDate.js';
 import {readingTime} from './filters/readingTime.js';
 import {slugifyString} from './filters/slugify.js';
 import {sortByDate} from './filters/sort-by-date.js';
@@ -36,6 +35,8 @@ export default {
   currentlyReading,
   excerpt,
   formatDate,
+  isoDate,
+  readableDate,
   groupPostsByMonth,
   groupTagsByLetter,
   head,
@@ -47,7 +48,6 @@ export default {
   filterFavorites,
   groupByYear,
   mediaCategories,
-  readableDate,
   readingTime,
   slugifyString,
   sortByDate,

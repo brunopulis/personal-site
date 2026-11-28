@@ -27,8 +27,8 @@
   {%- if book.data.summary %}
     "summary": {{ book.data.summary | dump | safe }},
   {%- endif %}
-  "date_published": "{{ book.date | toRfc822Date }}", "date_modified":
-  "{{ book.data.updated | default(book.date) | toRfc822Date }}"
+  "date_published": "{{ book.date | isoDate }}", "date_modified":
+  "{{ book.data.updated | default(book.date) | isoDate }}"
   {%- if book.data.tags %}
     , "tags": {{ book.data.tags | dump | safe }}
   {%- endif %}

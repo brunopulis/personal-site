@@ -27,8 +27,8 @@
   {%- if post.data.summary %}
     "summary": {{ post.data.summary | dump | safe }},
   {%- endif %}
-  "date_published": "{{ post.date | toRfc822Date }}", "date_modified":
-  "{{ post.data.updated | default(post.date) | toRfc822Date }}"
+  "date_published": "{{ post.date | isoDate }}", "date_modified":
+  "{{ post.data.updated | default(post.date) | isoDate }}"
   {%- if post.data.tags %}
     , "tags": {{ post.data.tags | dump | safe }}
   {%- endif %}

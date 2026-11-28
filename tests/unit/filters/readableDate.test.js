@@ -1,5 +1,5 @@
 import {describe, it, expect} from 'vitest';
-import {readableDate} from '../../../src/_config/filters/readableDate.js';
+import {readableDate} from '../../../src/_config/filters/dates.js';
 
 describe('readableDate', () => {
   it('formats a Date in pt-BR short format', () => {
