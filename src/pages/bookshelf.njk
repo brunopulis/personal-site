@@ -1,99 +1,119 @@
 ---
 layout: page
 title: Meus livros
-description: O que li ao longo dos anos.
+description: Livros lidos, em leitura e resenhas publicadas.
 permalink: /bookshelf/
 ---
 
-<div class="h-feed flow">
+<div class="bookshelf h-feed flow">
   {% set booksGrouped = collections.books | booksByYear %}
-  {% set lendo = collections.books | currentlyReading %}
-  {% set lidos = collections.books | where('data.status', 'lido') %}
-  {% set categories = lidos | bookCategories %}
-  {% set latestYear = booksGrouped.years[0] %}
-  {% set latestYearBooks = booksGrouped.byYear[latestYear] or [] %}
-  {% set latestYearCount = latestYearBooks | length %}
+  {% set readed = collections.books | where('data.status', 'lido') %}
+  {% set categories = readed | bookCategories %}
 
-  {% if categories.length > 0 %}
-    <fieldset class="bookshelf-filter" data-bookshelf-filter>
-      <legend class="bookshelf-filter-legend">Filtrar por:</legend>
-      <div class="bookshelf-filter-options repel" style="gap: 1rem 0.85rem; display: flex; align-items: center;">
-        <input class="visually-hidden bookshelf-filter-input" type="radio" name="categoria" id="filter-todos" value="todos" checked>
-        <label class="bookshelf-filter-label" for="filter-todos">Todos</label>
-        {% for cat in categories %}
+  <p class="bookshelf-lede">
+    Registro das leituras terminadas, do que está em andamento e das resenhas escritas.
+    Use os assuntos ou os anos para navegar.
+  </p>
+
+  <div class="flow">
+    {% if categories.length > 0 %}
+      <fieldset class="flow bookshelf-filter" data-bookshelf-filter>
+        <legend class="bookshelf-filter-legend">Filtrar por:</legend>
+        <div class="bookshelf-filter-options">
           <input
             class="visually-hidden bookshelf-filter-input"
             type="radio"
             name="categoria"
-            id="filter-{{ cat.name | slugify }}"
-            value="{{ cat.name | slugify }}"
+            id="filter-todos"
+            value="todos"
+            data-label="Todos"
+            checked
           >
-          <label class="bookshelf-filter-label" for="filter-{{ cat.name | slugify }}">{{ cat.name }}</label>
-        {% endfor %}
-      </div>
-    </fieldset>
-  {% endif %}
-
-  {% for year in booksGrouped.years %}
-    {% set yearBooks = booksGrouped.byYear[year] %}
-    {% set bookCount = yearBooks | length %}
-
-    <section class="region bookshelf-year" data-year="{{ year }}">
-      <div class="cluster bookshelf-year-header">
-        <h2>{{ year }}</h2>
-        <span class="bookshelf-year-count p-category">
-          {{ bookCount }} {{ "livro" if bookCount == 1 else "livros" }}
-        </span>
-      </div>
-
-      <ul class="grid bookshelf-books" role="list">
-        {% for book in yearBooks %}
-          {% set hasReview = book.content | striptags | trim | length > 0 %}
-          <li class="bookshelf-book h-entry" data-category="{{ book.data.category | slugify }}">
-            <a
-              href="{{ book.url }}"
-              class="bookshelf-cover-link"
-              aria-label="Capa do livro: {{ book.data.title }}"
+          <label class="bookshelf-filter-label" for="filter-todos">Todos</label>
+          {% for cat in categories %}
+            <input
+              class="visually-hidden bookshelf-filter-input"
+              type="radio"
+              name="categoria"
+              id="filter-{{ cat.name | slugify }}"
+              value="{{ cat.name | slugify }}"
+              data-label="{{ cat.name }}"
             >
-              {% if book.data.poster %}
-                <div class="frame bookshelf-cover">
-                  <img
-                    src="{{ book.data.poster }}"
-                    alt=""
-                    eleventy:widths="360"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                </div>
-              {% else %}
-                <div class="frame bookshelf-cover-placeholder">
-                  <span>{{ book.data.title | truncate(1, true, "") }}</span>
-                </div>
-              {% endif %}
-            </a>
-            <div class="bookshelf-info flow">
-              <h3 class="p-name">{{ book.data.title }}</h3>
-              {% if book.data.author %}
-                <p class="bookshelf-author">{{ book.data.author }}</p>
-              {% endif %}
-              {% if book.data.rating %}
-                <p class="bookshelf-rating" role="img" aria-label="Nota {{ book.data.rating }} de 5">
-                  {% for i in range(1, 6) %}{{ '★' if i <= book.data.rating else '☆' }}{% endfor %}
-                </p>
-              {% endif %}
-              {% if hasReview %}
-                <a href="{{ book.url }}" class="bookshelf-review-link">
-                  Leia minha resenha <span class="visually-hidden">do livro: {{ book.data.title }}</span>
-                </a>
-              {% endif %}
-            </div>
-          </li>
-        {% endfor %}
-      </ul>
-    </section>
-  {% endfor %}
-</div>
+            <label class="bookshelf-filter-label" for="filter-{{ cat.name | slugify }}">{{ cat.name }}</label>
+          {% endfor %}
+        </div>
+      </fieldset>
+    {% endif %}
 
-{% if booksGrouped.years.length > 0 %}
-  <script src="/assets/js/bookshelf-filter.js" defer></script>
-{% endif %}
+    <p class="bookshelf-count" data-bookshelf-status role="status">
+      {% if readed.length > 0 %}
+        {{ readed.length }} {{ 'livro' if readed.length == 1 else 'livros' }} no acervo
+      {% else %}
+        Nenhum livro registrado
+      {% endif %}
+    </p>
+
+    {% for year in booksGrouped.years %}
+      {% set yearBooks = booksGrouped.byYear[year] %}
+      {% set bookCount = yearBooks | length %}
+
+      <section class="region bookshelf-year" data-year="{{ year }}" aria-labelledby="bookshelf-year-{{ year }}">
+        <div class="cluster bookshelf-year-header">
+          <h2 class="bookshelf-year-title" id="bookshelf-year-{{ year }}">{{ year }}</h2>
+          <p class="bookshelf-year-count">{{ bookCount }} {{ 'livro' if bookCount == 1 else 'livros' }}</p>
+        </div>
+
+        <div class="grid" data-layout='33x3' style="--grid-min-item-size: 20rem; row-gap: 2rem; --gutter: var(--space-xs)">
+          {% for book in yearBooks %}
+            {% set hasReview = book.content | striptags | trim | length > 0 %}
+            <article class="bookshelf-book" data-bookshelf-book data-category="{{ book.data.category | slugify }}">
+              <a class="bookshelf-cover" href="{{ book.url }}" aria-label="Capa do livro: {{ book.data.title }}">
+                {% if book.data.poster %}
+                  <span class="frame">
+                    <img
+                      src="{{ book.data.poster }}"
+                      alt=""
+                      eleventy:widths="180"
+                      width="180"
+                      height="270"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  </span>
+                {% else %}
+                  <span class="frame bookshelf-cover-placeholder">
+                    <span>{{ book.data.title | truncate(1, true, '') }}</span>
+                  </span>
+                {% endif %}
+              </a>
+
+              <div class="bookshelf-info flow">
+                <h3 class="bookshelf__name p-name">
+                  <a href="{{ book.url }}">{{ book.data.title }}</a>
+                </h3>
+                {% if book.data.author %}
+                  <p class="bookshelf-author">{{ book.data.author }}</p>
+                {% endif %}
+
+                {% if book.data.rating %}
+                  <p class="bookshelf-rating" role="img" aria-label="Nota {{ book.data.rating }} de 5">
+                    {% for i in range(1, 6) %}{{ '★' if i <= book.data.rating else '☆' }}{% endfor %}
+                  </p>
+                {% endif %}
+                {% if hasReview %}
+                  <a class="bookshelf-review-link" href="{{ book.url }}">
+                    Ler resenha <span class="visually-hidden">de {{ book.data.title }}</span>
+                  </a>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+
+  {% if booksGrouped.years.length > 0 %}
+    <script src="/assets/js/bookshelf-filter.js" defer></script>
+  {% endif %}
+</div>
