@@ -44,7 +44,7 @@
     "@11ty/font-awesome": "^2.0.0",
     "@fortawesome/fontawesome-free": "^7.3.1",
     "chota": "^0.9.2",
-    "lite-youtube-embed": "^0.3.4",
+    "lite-youtube-embed": "^0.4.0",
     "speedlify2-score": "^1.1.0"
   },
   "devDependencies": {
