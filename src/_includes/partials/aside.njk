@@ -5,7 +5,7 @@
       {% set compact = false %}
       {% include "partials/h-card.njk" %}
       <p>
-        <a href="/about/">More about me →</a>
+        <a href="/about/">Saiba mais sobre mim</a>
       </p>
     </div>
     {% if collections.posts and collections.posts.length > 0 %}
@@ -98,7 +98,7 @@
             <li>
               <a href="{{ ring.url }}">{{ ring.name }}</a>
               {% if ring.note %}
-                <span class="module-note">: {{ ring.note }}</span>
+                <p class="module-note">: {{ ring.note }}</p>
               {% endif %}
               <a href="{{ ring.prev }}">Site anterior</a>
               {% if ring.randomSite %}

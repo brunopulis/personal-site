@@ -101,7 +101,7 @@ export default {
       darkGrey: '#171e1e',
       error: '#8a1212',
       success: '#3b4a4a',
-      linkVisited: '#565c5c',
+      linkVisited: '#551A8B',
       linkHover: '#610404'
     },
     dark: {

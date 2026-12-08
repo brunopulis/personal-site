@@ -27,6 +27,6 @@ export default [
     url: 'https://fediring.net/',
     prev: 'https://fediring.net/previous?host=brunopulis.com',
     next: 'https://fediring.net/next?host=brunopulis.com',
-    note: 'a directory of 88x31 badges, not a webring itself, but the classic companion to one'
+    note: 'A directory of 88x31 badges, not a webring itself, but the classic companion to one'
   }
 ];

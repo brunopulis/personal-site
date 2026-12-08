@@ -13,6 +13,14 @@ Um mapa completo com tudo nesse site. Explore e descubra!
 - [Poemas](/poetry/)
 - [Tags](/tags/)
 
+## Coleções
+
+- [Livros](/bookshelf/)
+- [Filmes e Séries](/watching/)
+- [Likes](/likes/) (em inglês)
+- [Favoritos](/links/)
+- [Blogroll](/blogroll/)
+
 ## Sobre mim
 
 - [Sobre](/about/)
@@ -27,14 +35,6 @@ Um mapa completo com tudo nesse site. Explore e descubra!
 - [Currículo](/resume/)
 - [O que uso](/uses/)
 - [Projetos](/projects/)
-
-## Coleções
-
-- [Livros](/bookshelf/)
-- [Filmes e Séries](/watching/)
-- [Likes](/likes/) (em inglês)
-- [Favoritos](/links/)
-- [Blogroll](/blogroll/)
 
 ## Sobre o site
 
