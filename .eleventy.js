@@ -179,6 +179,8 @@ export default async function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({
     // -- node_modules
+    'node_modules/@11ty/is-land/is-land.js': 'assets/components/is-land.js',
+    'node_modules/@zachleat/snow-fall/snow-fall.js': 'assets/components/snow-fall.js',
     'node_modules/lite-youtube-embed/src/lite-yt-embed.{css,js}': `assets/components/`,
     'node_modules/speedlify2-score/speedlify2-score.js': 'static/speedlify2-score.js'
   });
