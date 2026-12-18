@@ -58,6 +58,11 @@
 <link rel="stylesheet" href="{{ '/assets/css/14-progressive-enhancement.css' | assetHash }}">
 <link rel="stylesheet" href="{{ '/assets/css/15-pagefind.css' | assetHash }}">
 <link rel="stylesheet" href="{{ '/assets/css/syntax-highlighting.css' | assetHash }}">
+{% if site.christmasTheme.enabled %}
+  <link rel="stylesheet" href="{{ '/assets/css/16-christmas.css' | assetHash }}">
+  <script type="module" src="/assets/components/is-land.js"></script>
+  <script type="module" src="/assets/components/snow-fall.js"></script>
+{% endif %}
 
 <!-- JavaScript -->
 {% if site.hero.enabled %}

@@ -56,6 +56,10 @@ export default {
   homepagePostsLimit: 5,
   repoUrl: 'https://github.com/brunopulis/personal-site',
 
+  christmasTheme: {
+    enabled: true
+  },
+
   // The dismissible intro banner shown on the homepage (see
   // partials/hero.njk). Meant to explain the starter to a first-time
   // visitor. Edit or disable it once your own site's copy replaces it.

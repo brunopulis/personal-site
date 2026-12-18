@@ -6,6 +6,11 @@
 <body>
   <script>document.documentElement.classList.remove('no-js');</script>
   <a class="skip-link" id="skip-to-content" href="#main-content">Pular para o conteúdo</a>
+  {% if site.christmasTheme.enabled %}
+    <is-land on:media="(prefers-reduced-motion: no-preference)">
+      <snow-fall text="❄️" count="200" aria-hidden="true"></snow-fall>
+    </is-land>
+  {% endif %}
   {% include "partials/header.njk" %}
   <main id="main-content" tabindex="-1">
     {% if site.sidebar %}
