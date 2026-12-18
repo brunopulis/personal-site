@@ -25,6 +25,11 @@
         book => !book.hidden
       );
       year.hidden = visibleBooks.length === 0;
+
+      const count = year.querySelector('[data-bookshelf-year-count]');
+      if (count) {
+        count.textContent = `${visibleBooks.length} ${visibleBooks.length === 1 ? 'livro' : 'livros'}`;
+      }
     });
 
     const visible = books.filter(book => !book.hidden).length;
