@@ -60,14 +60,15 @@ permalink: /bookshelf/
       <section class="region bookshelf-year" data-year="{{ year }}" aria-labelledby="bookshelf-year-{{ year }}">
         <div class="cluster bookshelf-year-header">
           <h2 class="bookshelf-year-title" id="bookshelf-year-{{ year }}">{{ year }}</h2>
-          <p class="bookshelf-year-count">{{ bookCount }} {{ 'livro' if bookCount == 1 else 'livros' }}</p>
+          <p class="bookshelf-year-count" data-bookshelf-year-count>{{ bookCount }} {{ 'livro' if bookCount == 1 else 'livros' }}</p>
         </div>
 
         <div class="grid" data-layout='33x3' style="--grid-min-item-size: 20rem; row-gap: 2rem; --gutter: var(--space-xs)">
           {% for book in yearBooks %}
             {% set hasReview = book.content | striptags | trim | length > 0 %}
+            {% set bookLink = book.data.url if (not hasReview and book.data.url) else book.url %}
             <article class="bookshelf-book" data-bookshelf-book data-category="{{ book.data.category | slugify }}">
-              <a class="bookshelf-cover" href="{{ book.url }}" aria-label="Capa do livro: {{ book.data.title }}">
+              <a class="bookshelf-cover" href="{{ bookLink }}"{% if not hasReview and book.data.url %} target="_blank" rel="noopener"{% endif %} aria-label="Capa do livro: {{ book.data.title }}">
                 {% if book.data.poster %}
                   <span class="frame">
                     <img
@@ -89,7 +90,9 @@ permalink: /bookshelf/
 
               <div class="bookshelf-info flow">
                 <h3 class="bookshelf__name p-name">
-                  <a href="{{ book.url }}">{{ book.data.title }}</a>
+                  <a href="{{ bookLink }}"{% if not hasReview and book.data.url %} target="_blank" rel="noopener"{% endif %}>
+                    {{ book.data.title }}
+                  </a>
                 </h3>
                 {% if book.data.author %}
                   <p class="bookshelf-author">{{ book.data.author }}</p>
@@ -99,11 +102,6 @@ permalink: /bookshelf/
                   <p class="bookshelf-rating" role="img" aria-label="Nota {{ book.data.rating }} de 5">
                     {% for i in range(1, 6) %}{{ '★' if i <= book.data.rating else '☆' }}{% endfor %}
                   </p>
-                {% endif %}
-                {% if hasReview %}
-                  <a class="bookshelf-review-link" href="{{ book.url }}">
-                    Ler resenha <span class="visually-hidden">de {{ book.data.title }}</span>
-                  </a>
                 {% endif %}
               </div>
             </article>
