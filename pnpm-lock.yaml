@@ -313,17 +313,17 @@ importers:
         specifier: ^3.7.2
         version: 3.7.2
       markdown-it:
-        specifier: ^15.0.3
-        version: 15.0.3
+        specifier: ^15.1.0
+        version: 15.1.0
       markdown-it-abbr:
         specifier: ^2.0.0
         version: 2.0.0
       markdown-it-anchor:
         specifier: ^10.0.0
-        version: 10.1.0(markdown-it@15.0.3)
+        version: 10.1.0(markdown-it@15.1.0)
       markdown-it-attrs:
         specifier: ^5.0.1
-        version: 5.0.1(markdown-it@15.0.3)
+        version: 5.0.1(markdown-it@15.1.0)
       markdown-it-emoji:
         specifier: ^3.1.0
         version: 3.1.0
@@ -338,7 +338,7 @@ importers:
         version: 4.0.0
       markdown-it-prism:
         specifier: ^4.0.0
-        version: 4.0.0(markdown-it-attrs@5.0.1(markdown-it@15.0.3))(markdown-it@15.0.3)
+        version: 4.0.0(markdown-it-attrs@5.0.1(markdown-it@15.1.0))(markdown-it@15.1.0)
       npm-run-all:
         specifier: ^4.1.5
         version: 4.1.5
@@ -424,10 +424,7 @@ packages:
     engines: {node: '>=11'}
 
   '@11ty/is-land@5.3.0':
-    resolution:
-      {
-        integrity: sha512-gjeOvZh0G+6t5fHu2s3dcaQ8zeMtw2yfPS7Vwv13gh8A50Nf1ZFGCLbhqU2uLbEBmLCDsff9XFRWdDkPEFOMJQ==
-      }
+    resolution: {integrity: sha512-gjeOvZh0G+6t5fHu2s3dcaQ8zeMtw2yfPS7Vwv13gh8A50Nf1ZFGCLbhqU2uLbEBmLCDsff9XFRWdDkPEFOMJQ==}
 
   '@11ty/lodash-custom@4.17.21':
     resolution: {integrity: sha512-Mqt6im1xpb1Ykn3nbcCovWXK3ggywRJa+IXIdoz4wIIK+cvozADH63lexcuPpGS/gJ6/m2JxyyXDyupkMr5DHw==}
@@ -994,10 +991,7 @@ packages:
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
 
   '@zachleat/snow-fall@1.0.3':
-    resolution:
-      {
-        integrity: sha512-Y9srRbmO+k31vSm+eINYRV9DRoeWGV5/hlAn9o34bLpoWo+T5945v6XGBrFzQYjhyEGB4j/4zXuTW1zTxp2Reg==
-      }
+    resolution: {integrity: sha512-Y9srRbmO+k31vSm+eINYRV9DRoeWGV5/hlAn9o34bLpoWo+T5945v6XGBrFzQYjhyEGB4j/4zXuTW1zTxp2Reg==}
 
   a-sync-waterfall@1.0.1:
     resolution: {integrity: sha512-RYTOHHdWipFUliRFMCS4X2Yn2X8M87V/OpSqWzKKOGhzqyUxzyVmhHDH9sAvG+ZuQf/TAOFsLCpMw09I1ufUnA==}
@@ -1999,8 +1993,8 @@ packages:
   linkify-it@5.0.2:
     resolution: {integrity: sha512-ONTm2jCMAVZjgQa/Fy1kScXsuOoF5NPTsoFBdE1KVIZ2vAh/r9+Bqo+0jINCBYnavTPQZz38QzFTme79ENoN3Q==}
 
-  linkify-it@6.1.0:
-    resolution: {integrity: sha512-wJ/TwpSDTLepCrQoYWYIExIKg5Zchex2Nn5yk2mFnB+6PtdkHtyLx742md9csRjjOnGkKIS/RrbY7l8D6gT9Vw==}
+  linkify-it@6.1.2:
+    resolution: {integrity: sha512-cSnsAHdN6l53Dnq8OWZhivjOtShE/c39QDt891RYmA8KLN9Wt8szHE63V8Z7b2tTADnFnp5/i/Y07DHRzEUnTQ==}
 
   lint-staged@17.7.0:
     resolution: {integrity: sha512-Sd6NxkMgy7tSRicpCTSUWxnE6gIdAdaZvHGqo/AVlhkosx5YbN+TGAY5Vz8qMn/4KKTceXRQidrkYd6paMybRw==}
@@ -2101,8 +2095,8 @@ packages:
     resolution: {integrity: sha512-L//tDAkjTjJCU6pBUSBTgs3Kg4InVaZuUZog/b6V12UKhcDQ7S78877ibbCanRExwPuYP1CZD7Gd2dxSy1GXRg==}
     hasBin: true
 
-  markdown-it@15.0.3:
-    resolution: {integrity: sha512-+Az7Ojz3iRGu8KYMvJ6xVhvrxP3eE+vEtJX75Ow88XBpcQNV/0lGX5ZynIIBftREo4DC2jsveAMDaeltmm8QvQ==}
+  markdown-it@15.1.0:
+    resolution: {integrity: sha512-E6taz2PK9J4gjjLUWLEbUO3l6wnlxUMY4rD221N9SQgusthhVyumVewMFdH+qSnIvD6y4Gq5pcEpIhUCeVnsCQ==}
     hasBin: true
 
   math-intrinsics@1.1.0:
@@ -4591,7 +4585,7 @@ snapshots:
     dependencies:
       uc.micro: 2.1.0
 
-  linkify-it@6.1.0:
+  linkify-it@6.1.2:
     dependencies:
       uc.micro: 3.0.0
 
@@ -4664,13 +4658,13 @@ snapshots:
 
   markdown-it-abbr@2.0.0: {}
 
-  markdown-it-anchor@10.1.0(markdown-it@15.0.3):
+  markdown-it-anchor@10.1.0(markdown-it@15.1.0):
     dependencies:
-      markdown-it: 15.0.3
+      markdown-it: 15.1.0
 
-  markdown-it-attrs@5.0.1(markdown-it@15.0.3):
+  markdown-it-attrs@5.0.1(markdown-it@15.1.0):
     dependencies:
-      markdown-it: 15.0.3
+      markdown-it: 15.1.0
 
   markdown-it-emoji@3.1.0: {}
 
@@ -4680,12 +4674,12 @@ snapshots:
 
   markdown-it-mark@4.0.0: {}
 
-  markdown-it-prism@4.0.0(markdown-it-attrs@5.0.1(markdown-it@15.0.3))(markdown-it@15.0.3):
+  markdown-it-prism@4.0.0(markdown-it-attrs@5.0.1(markdown-it@15.1.0))(markdown-it@15.1.0):
     dependencies:
-      markdown-it: 15.0.3
+      markdown-it: 15.1.0
       prismjs: 1.30.0
     optionalDependencies:
-      markdown-it-attrs: 5.0.1(markdown-it@15.0.3)
+      markdown-it-attrs: 5.0.1(markdown-it@15.1.0)
 
   markdown-it@14.3.3:
     dependencies:
@@ -4696,11 +4690,11 @@ snapshots:
       punycode.js: 2.3.1
       uc.micro: 2.1.0
 
-  markdown-it@15.0.3:
+  markdown-it@15.1.0:
     dependencies:
       argparse: 3.0.4
       entities: 8.1.0
-      linkify-it: 6.1.0
+      linkify-it: 6.1.2
       mdurl: 2.1.0
       punycode.js: 2.3.1
       uc.micro: 3.0.0
