@@ -3,7 +3,7 @@
 ## Stack
 
 - **Eleventy v3** (ESM, `"type": "module"`) — static site generator
-- **Custom CSS** (no framework, no build pipeline) — files in `src/assets/css/`, with `src/_includes/css/global.css` checked in and inlined via `{% css "global" %}`; tokens in `src/assets/css/01-variables.css.njk`
+- **Custom CSS** (no framework, no build pipeline) — files in `src/assets/css/`, linked from `src/_includes/partials/head.njk`; tokens in `src/assets/css/01-variables.css.njk`
 - **Nunjucks** (.njk) templates + **WebC** components
 - **Vitest** for unit tests; **Cypress + cypress-axe** for e2e and a11y smoke tests
 - **Pagefind** for static search (runs after Eleventy on `_site/`)
@@ -27,10 +27,10 @@
 
 ## Architecture
 
-- **`src/_config/`** — Eleventy config: collections, filters (modular), plugins, shortcodes, events
+- **`src/_config/`** — Eleventy config: collections, filters (modular), plugins, shortcodes
 - **`src/_data/`** — global data (main config: `site.json`)
 - **`src/_layouts/`** — layout templates (`.njk`)
-- **`src/content/`** — all content by type: `posts/`, `books/`, `watching/movies/`, `watching/shows/`, `games/`, `notes/`, `poetry/`, `likes/`, `newsletters/`
+- **`src/content/`** — all content by type: `posts/`, `books/`, `watching/movies/`, `watching/shows/`, `games/`, `notes/`, `poetry/`, `likes/`
 - **`src/pages/`** — site pages (about, contact, blog, etc.)
 - **`scripts/`** — build helpers and data sync scripts (movies, shows, icons, stats, assets)
 - **`tests/`** — Vitest unit tests (`tests/unit`) + Cypress e2e specs (`tests/e2e`)

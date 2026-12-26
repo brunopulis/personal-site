@@ -129,7 +129,6 @@ export default function () {
   const srcDir = path.join(rootDir, 'src', 'content');
 
   const posts = processContent(srcDir, 'posts');
-  const newsletters = processContent(srcDir, 'newsletters');
   const books = getAllFiles(path.join(srcDir, 'books')).filter(f => {
     const content = fs.readFileSync(f, 'utf-8');
     const fm = extractFrontmatter(content);
@@ -137,10 +136,9 @@ export default function () {
   });
   const notes = getAllFiles(path.join(srcDir, 'notes'));
 
-  const allContent = [...posts, ...newsletters];
+  const allContent = [...posts];
 
   const totalPosts = posts.length;
-  const totalNewsletters = newsletters.length;
   const totalContent = allContent.length;
 
   let totalWords = 0;

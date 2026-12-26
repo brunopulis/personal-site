@@ -11,7 +11,6 @@ const CONTENT_DIRS = [
   'src/content/notes',
   'src/content/books',
   'src/content/likes',
-  'src/content/newsletters',
   'src/content/poetry',
   'src/content/watching/movies',
   'src/content/watching/shows'

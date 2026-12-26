@@ -36,8 +36,7 @@ eleventyExcludeFromCollections: true
 {%- set paginated = [
   {name: 'notes', items: collections.notes},
   {name: 'poetry', items: collections.poetry},
-  {name: 'likes', items: collections.likes},
-  {name: 'newsletters', items: collections.newsletters}
+  {name: 'likes', items: collections.likes}
 ] %}
 {%- for section in paginated %}
   {%- set totalPages = (section.items.length / pageSize) | round(0, 'ceil') %}

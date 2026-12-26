@@ -8,7 +8,7 @@ describe('classify', () => {
       'src/content/notes/2026-09-20.md',
       'src/content/watching/movies/algum-filme.md',
       'src/drafts/2026-08-31.md',
-      'src/assets/og-images/preview.jpeg',
+      'src/assets/files/doc.pdf',
       'src/assets/images/foto.avif',
       'src/assets/svg/logo.svg'
     ];
@@ -54,7 +54,7 @@ describe('classify', () => {
       'src/_layouts/base.njk',
       'src/assets/css/blocks/_home.scss',
       'src/feeds/blog/rss.xml',
-      'src/common/helpers.js'
+      'src/assets/js/main.js'
     ];
 
     for (const file of e2eOnly) {
@@ -90,7 +90,7 @@ describe('planFor', () => {
   });
 
   it('ignora commit só de conteúdo', () => {
-    const plan = planFor(['src/content/posts/2026/2026-09-24.md', 'src/assets/og-images/p.jpeg']);
+    const plan = planFor(['src/content/posts/2026/2026-09-24.md', 'src/assets/files/p.pdf']);
 
     expect(plan).toEqual({unit: 'skip', e2e: false, sources: [], specs: []});
   });

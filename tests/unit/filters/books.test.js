@@ -1,33 +1,8 @@
 import {describe, it, expect} from 'vitest';
-import {bookCategories, booksByYear, currentlyReading} from '../../../src/_config/filters/books.js';
+import {bookCategories, booksByYear} from '../../../src/_config/filters/books.js';
 
 const makeBook = (status, attendedYear = 2026) => ({
   data: {status, attendedYear}
-});
-
-describe('currentlyReading', () => {
-  it('return only books with status lendo', () => {
-    const books = [makeBook('lendo'), makeBook('lido'), makeBook('lendo')];
-    expect(currentlyReading(books)).toHaveLength(2);
-  });
-
-  it('return empty array for null', () => {
-    expect(currentlyReading(null)).toEqual([]);
-  });
-
-  it('return empty array for non-array', () => {
-    expect(currentlyReading('string')).toEqual([]);
-  });
-
-  it('return empty array when nothing is being read', () => {
-    const books = [makeBook('lido'), makeBook('lido')];
-    expect(currentlyReading(books)).toEqual([]);
-  });
-
-  it('skip books without status', () => {
-    const books = [{data: {}}, makeBook('lendo')];
-    expect(currentlyReading(books)).toHaveLength(1);
-  });
 });
 
 describe('booksByYear', () => {

@@ -1,13 +1,5 @@
 import {countCategories, groupByYearField} from './aggregate.js';
 
-export const currentlyReading = books => {
-  if (!books || !Array.isArray(books)) {
-    return [];
-  }
-
-  return books.filter(book => book.data?.status === 'lendo');
-};
-
 export const booksByYear = (books, status = 'lido') => {
   if (!books || !Array.isArray(books)) {
     return {byYear: {}, years: []};

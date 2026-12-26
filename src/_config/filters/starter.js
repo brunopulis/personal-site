@@ -12,8 +12,3 @@ export const totalWords = items =>
 export const sortByOrder = items => [...(items ?? [])].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
 export const filterTagList = tags => (tags ?? []).filter(tag => !SYSTEM_TAGS.has(tag));
-
-export const isoDate = date => {
-  const value = date instanceof Date ? date : new Date(date);
-  return Number.isNaN(value.getTime()) ? '' : value.toISOString();
-};

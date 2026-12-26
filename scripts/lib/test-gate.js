@@ -20,7 +20,7 @@ const CONTENT_DIRS = [
   'src/drafts/',
   'src/assets/files/',
   'src/assets/images/',
-  'src/assets/og-images/',
+  'src/assets/files/',
   'src/assets/svg/'
 ];
 
@@ -63,7 +63,6 @@ const E2E_DIRS = [
   'src/pages/',
   'src/assets/css/',
   'src/assets/js/',
-  'src/common/',
   'src/feeds/'
 ];
 

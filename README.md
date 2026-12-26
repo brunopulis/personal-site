@@ -62,7 +62,7 @@ Os testes e2e esperam o site rodando na porta 8080. Os hooks do Husky rodam
 src/
 ├── _config/        # coleções, filtros, plugins, shortcodes e eventos
 ├── _data/          # site.js, navegação, estatísticas, tags, webmentions
-├── _includes/      # partials, head e CSS gerado (css/global.css)
+├── _includes/      # partials e head
 ├── _layouts/       # layouts Nunjucks (base, page, post, book, tags...)
 ├── assets/         # CSS, JS, imagens e arquivos estáticos
 ├── content/        # posts, notes, books, likes, poetry, watching/
@@ -109,16 +109,14 @@ coleções.
 
 ## Estilização
 
-O CSS servido é `src/_includes/css/global.css`, minificado e injetado no `<head>`
-em produção (em dev, carrega como arquivo externo). As fontes de estilo ficam em
-`src/assets/css/`. A paleta e as regras de marca estão em `docs/design.md`; o
+O CSS servido vem dos arquivos em `src/assets/css/`, referenciados em
+`src/_includes/partials/head.njk` e versionados por `assetHash`; os tokens são
+gerados por `src/assets/css/01-variables.css.njk`. A paleta e as regras de marca estão em `docs/design.md`; o
 projeto não usa Tailwind nem classes utilitárias.
 
 ## Testes
 
 - `npm test` cobre filtros, coleções, scripts e regras de taxonomia.
-- `tests/unit/css-classes.test.js` impede classes de template sem definição no
-  CSS, com allowlist em `tests/fixtures/legacy-classes.json`.
 - `npm run test:e2e:headless` valida páginas e acessibilidade com cypress-axe.
 - `npm run test:changed` é o filtro usado pelo pre-commit; caminhos sem relação
   estática com os testes caem na suíte completa.

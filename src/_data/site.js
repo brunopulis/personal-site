@@ -44,7 +44,7 @@ export default {
   },
 
   seo: {
-    ogImageDefault: '/assets/images/og-default.png',
+    ogImageDefault: '/assets/og-default.png',
     // Turn this on if you want twitter:card meta tags too. Open Graph
     // covers most readers (including Mastodon/the fediverse) on its own.
     twitterCardFallback: false
@@ -58,21 +58,6 @@ export default {
 
   christmasTheme: {
     enabled: true
-  },
-
-  // The dismissible intro banner shown on the homepage (see
-  // partials/hero.njk). Meant to explain the starter to a first-time
-  // visitor. Edit or disable it once your own site's copy replaces it.
-  // Dismissing it is remembered in localStorage (progressive enhancement:
-  // with JS off, it always shows, and there's no dismiss button).
-  hero: {
-    enabled: false,
-    title: 'Welcome to the IndieWeb 11ty Starter',
-    body: "This is a minimal Eleventy starter for getting into the IndieWeb: microformats, webmentions, RSS, and build-time search, with no client-side JavaScript. Replace this hero and the rest of src/_data/site.js with your own once you're ready.",
-    features:
-      'IndieWeb microformats (h-card/h-entry) · sending &amp; receiving webmentions · RSS + JSON feeds · build-time search via Pagefind · CSS-only dark mode · no client-side JavaScript.',
-    ctaText: 'Read the README',
-    ctaUrl: 'https://github.com/brunopulis/personal-site#readme'
   },
 
   webmention: {
@@ -172,13 +157,6 @@ export default {
 //   author: 'Bruno Pulis',
 //   email: 'brunopulis@protonmail.com',
 //   photo: '/assets/images/pulis-8bits.png',
-//   newsletter: {
-//     enabled: true,
-//     provider: 'substack',
-//     action: 'https://brunopulis.substack.com',
-//     title: 'Assine minha newsletter',
-//     description: 'Receba atualizações direto no seu e-mail. Sem spam, apenas conteúdo significativo.'
-//   },
 //   donate: {
 //     enabled: true,
 //     kofi: 'brunopulis',

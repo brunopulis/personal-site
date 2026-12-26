@@ -8,8 +8,8 @@
 <title>{% if title %}{{ title }} | {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ site.description }}">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-<link rel="icon" type="image/png" href="{{ '/assets/images/favicon/favicon-32x32.png' | assetHash }}" sizes="32x32">
-<link rel="icon" type="image/png" href="{{ '/assets/images/favicon/favicon-16x16.png' | assetHash }}" sizes="16x16">
+<link rel="icon" type="image/png" href="{{ '/assets/favicon-32x32.png' | assetHash }}" sizes="32x32">
+<link rel="icon" type="image/png" href="{{ '/assets/favicon-16x16.png' | assetHash }}" sizes="16x16">
 
 <!-- Open Graph -->
 <meta property="og:title" content="{% if title %}{{ title }}{% else %}{{ site.title }}{% endif %}">
@@ -54,29 +54,14 @@
 <link rel="stylesheet" href="{{ '/assets/css/10-archive.css' | assetHash }}">
 <link rel="stylesheet" href="{{ '/assets/css/11-webmentions.css' | assetHash }}">
 <link rel="stylesheet" href="{{ '/assets/css/12-footer.css' | assetHash }}">
-<link rel="stylesheet" href="{{ '/assets/css/13-hero.css' | assetHash }}">
 <link rel="stylesheet" href="{{ '/assets/css/14-progressive-enhancement.css' | assetHash }}">
 <link rel="stylesheet" href="{{ '/assets/css/15-pagefind.css' | assetHash }}">
 <link rel="stylesheet" href="{{ '/assets/css/syntax-highlighting.css' | assetHash }}">
+
 {% if site.christmasTheme.enabled %}
   <link rel="stylesheet" href="{{ '/assets/css/16-christmas.css' | assetHash }}">
   <script type="module" src="/assets/components/is-land.js"></script>
   <script type="module" src="/assets/components/snow-fall.js"></script>
-{% endif %}
-
-<!-- JavaScript -->
-{% if site.hero.enabled %}
-  <script>
-    (function() {
-      var HERO_ID = "hero-section";
-      var STORAGE_KEY = "heroDismissed";
-      if (localStorage.getItem(STORAGE_KEY) === "true") {
-        document.write('<style id="hero-hide-style">#' + HERO_ID + '{display:none;}</style>');
-        document.write('<style id="show-hero-button-style">#show-hero-button{display:inline-block !important;}</style>');
-      }
-    })();
-  </script>
-  <script src="{{ '/assets/js/hero.js' | assetHash }}"></script>
 {% endif %}
 
 {% if site.author.relMe %}
@@ -84,3 +69,9 @@
     <link rel="me" href="{{ relMeUrl.url }}">
   {% endfor %}
 {% endif %}
+
+<script
+  defer
+  src="https://cloud.umami.is/script.js"
+  data-website-id="88ff3bbf-61c5-4303-bea2-f0da4f5dbb53"
+></script>

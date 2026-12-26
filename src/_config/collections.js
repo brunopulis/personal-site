@@ -11,10 +11,6 @@ export const getAllLikes = collection => {
   return collection.getFilteredByGlob('./src/content/likes/**/*.md').reverse();
 };
 
-export const getAllNewsletters = collection => {
-  return collection.getFilteredByGlob('./src/content/newsletters/**/*.md').reverse();
-};
-
 export const getAllBooks = collection => {
   return collection.getFilteredByGlob('./src/content/books/**/*.md').reverse();
 };
@@ -48,15 +44,6 @@ export const getAllNotes = collection => {
 
 export const getAllPoetry = collection => {
   return collection.getFilteredByGlob('./src/content/poetry/**/*.md').reverse();
-};
-
-export const tagList = collection => {
-  const tagsSet = new Set();
-  collection.getAll().forEach(item => {
-    if (!item.data.tags) return;
-    item.data.tags.filter(tag => !['posts', 'docs', 'all'].includes(tag)).forEach(tag => tagsSet.add(tag));
-  });
-  return Array.from(tagsSet).sort();
 };
 
 const FEED_SOURCES = [
