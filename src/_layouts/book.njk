@@ -3,10 +3,39 @@ layout: base
 ---
 
 <article class="h-entry page">
-  <header>
-    <h1 class="p-name">{{ title }}</h1>
-  </header>
-  <div class="e-content">
+  <div class="flow">
+    {% if poster %}
+      <span>
+        <img
+          src="{{ poster }}"
+          alt=""
+          eleventy:widths="240"
+          width="240"
+          height="368"
+          loading="eager"
+          fetchpriority="high"
+          decoding="sync"
+        >
+      </span>
+    {% else %}
+      <span class="bookshelf-cover-placeholder">
+        <span>{{ title | truncate(1, true, '') }}</span>
+      </span>
+    {% endif %}
+    <header>
+      <h1 class="p-name">{{ title }}</h1>
+      <p>{{ author }}</p>
+      <p>
+        <a class="book-purchase" href="{{ url }}" target="_blank" rel="noopener">
+          Comprar <span class="visually-hidden">{{ title }}</span>
+        </a>
+      </p>
+      <span>{{ status }}</span>
+      <progress max="100" value="100"></progress>
+    </header>
+  </div>
+
+  <div class="flow e-content">
     {% set hasNotes = content | striptags | trim | length > 0 %}
     {% if hasNotes %}
       {{ content | safe }}

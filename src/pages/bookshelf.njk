@@ -45,32 +45,25 @@ permalink: /bookshelf/
       </fieldset>
     {% endif %}
 
-    <p class="bookshelf-count" data-bookshelf-status role="status">
-      {% if readed.length > 0 %}
-        {{ readed.length }} {{ 'livro' if readed.length == 1 else 'livros' }} no acervo
-      {% else %}
-        Nenhum livro registrado
-      {% endif %}
-    </p>
-
     {% for year in booksGrouped.years %}
       {% set yearBooks = booksGrouped.byYear[year] %}
       {% set bookCount = yearBooks | length %}
 
       <section class="region bookshelf-year" data-year="{{ year }}" aria-labelledby="bookshelf-year-{{ year }}">
         <div class="cluster bookshelf-year-header">
-          <h2 class="bookshelf-year-title" id="bookshelf-year-{{ year }}">{{ year }}</h2>
-          <p class="bookshelf-year-count" data-bookshelf-year-count>{{ bookCount }} {{ 'livro' if bookCount == 1 else 'livros' }}</p>
+          <h2 class="bookshelf-year-title" id="bookshelf-year-{{ year }}">
+            {{ year }} <span class="bookshelf-year-count" data-bookshelf-year-count>{{ bookCount }} {{ 'livro' if bookCount == 1 else 'livros' }}</span>
+          </h2>
         </div>
 
-        <div class="grid" data-layout='33x3' style="--grid-min-item-size: 20rem; row-gap: 2rem; --gutter: var(--space-xs)">
+        <div class="grid">
           {% for book in yearBooks %}
             {% set hasReview = book.content | striptags | trim | length > 0 %}
             {% set bookLink = book.data.url if (not hasReview and book.data.url) else book.url %}
             <article class="bookshelf-book" data-bookshelf-book data-category="{{ book.data.category | slugify }}">
               <a class="bookshelf-cover" href="{{ bookLink }}"{% if not hasReview and book.data.url %} target="_blank" rel="noopener"{% endif %} aria-label="Capa do livro: {{ book.data.title }}">
                 {% if book.data.poster %}
-                  <span class="frame">
+                  <span>
                     <img
                       src="{{ book.data.poster }}"
                       alt=""
@@ -82,7 +75,7 @@ permalink: /bookshelf/
                     >
                   </span>
                 {% else %}
-                  <span class="frame bookshelf-cover-placeholder">
+                  <span class="bookshelf-cover-placeholder">
                     <span>{{ book.data.title | truncate(1, true, '') }}</span>
                   </span>
                 {% endif %}
