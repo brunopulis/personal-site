@@ -46,7 +46,7 @@ O servidor sobe em `http://localhost:8080`. Para trabalhar sem rede, defina
 | `npm run test:changed` | Testa apenas o que mudou em staging |
 | `npm run verify` | Testes unitários + Cypress, ignorando o diff |
 | `npm run test:e2e:headless` | Cypress headless contra o servidor local |
-| `npm run test:e2e:chrome` | Cypress com Chrome for Testing |
+| `npm run test:e2e:chrome` | Cypress headless com Chrome |
 | `npm run test:e2e:open` | Cypress interativo |
 
 Os testes e2e esperam o site rodando na porta 8080. Os hooks do Husky rodam

@@ -41,7 +41,7 @@ function stopServer() {
 
 function runCypress() {
   return new Promise((resolve, reject) => {
-    const cypress = spawn(pnpm, ['exec', 'cypress', 'run'], {stdio: 'inherit'});
+    const cypress = spawn(pnpm, ['exec', 'cypress', 'run', '--browser', 'chrome'], {stdio: 'inherit'});
     cypress.on('error', reject);
     cypress.on('exit', code => resolve(code ?? 1));
   });

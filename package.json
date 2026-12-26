@@ -27,9 +27,9 @@
     "test:watch": "vitest",
     "verify": "node scripts/test-changed.js --all --e2e",
     "test:coverage": "vitest run --coverage",
-    "test:e2e:headless": "cypress run",
-    "test:e2e:chrome": "cypress --browser chrome-for-testing",
-    "test:e2e:open": "cypress open",
+    "test:e2e:headless": "cypress run --browser chrome",
+    "test:e2e:chrome": "cypress run --browser chrome",
+    "test:e2e:open": "cypress open --browser chrome",
     "test:e2e:ci": "node scripts/test-e2e-ci.js",
     "prepare": "husky"
   },
