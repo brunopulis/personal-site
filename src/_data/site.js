@@ -57,7 +57,7 @@ export default {
   repoUrl: 'https://github.com/brunopulis/personal-site',
 
   christmasTheme: {
-    enabled: true
+    enabled: false
   },
 
   webmention: {
@@ -69,7 +69,7 @@ export default {
 
   feed: {
     enabled: true,
-    formats: ['rss', 'json'] // drop whichever you don't want
+    formats: ['rss', 'json', 'xml', 'atom'] // drop whichever you don't want
   },
 
   fonts: {
