@@ -8,6 +8,7 @@ import {eleventyImageTransformPlugin} from '@11ty/eleventy-img';
 import {markdownLib} from './plugins/markdown.js';
 import {drafts} from './plugins/drafts.js';
 import {fontAwesome} from './plugins/font-awesome.js';
+import {cssNakedDay} from './plugins/css-naked-day.js';
 
 // Custom transforms
 import {htmlConfig} from './plugins/html-config.js';
@@ -20,5 +21,6 @@ export default {
   markdownLib,
   drafts,
   htmlConfig,
+  cssNakedDay,
   fontAwesome
 };
