@@ -1,7 +1,7 @@
 ---
 title: Alternativas ao Google Analytics
 pubDate: 2024-05-09
-category: Design e Desenvolvimento
+category: Desenvolvimento e Qualidade
 tags:
   - tecnologia
 atUri: "at://did:plc:jtwk3253wycggbzl3sr7b6gi/site.standard.document/3mpu4fixryl2g"

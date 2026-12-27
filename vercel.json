@@ -47,6 +47,28 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/blog/categoria/design-e-desenvolvimento",
+      "destination": "/blog/categoria/desenvolvimento-e-qualidade/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/categoria/design-e-desenvolvimento/",
+      "destination": "/blog/categoria/desenvolvimento-e-qualidade/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/categoria/qualidade-de-software",
+      "destination": "/blog/categoria/desenvolvimento-e-qualidade/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/categoria/qualidade-de-software/",
+      "destination": "/blog/categoria/desenvolvimento-e-qualidade/",
+      "statusCode": 301
+    }
+  ],
   "buildCommand": "npm run build",
   "outputDirectory": "_site"
 }

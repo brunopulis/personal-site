@@ -39,6 +39,19 @@
             {{ allTags.length }} tag{{ 's' if allTags.length != 1 }}</li>
         </ul>
       </div>
+      <div class="module">
+        <h2>Categoria</h2>
+        <ul class="plain-list">
+          {% for category in collections.postCategories | sort(true, false, "items.length") %}
+            <li class="tag__item">
+              <a class="p-category tag__link" href="/blog/categoria/{{ category.slug }}/">
+                {{ category.name }}
+                <span class="meta">({{ category.items.length }})</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
       <div class="module module-recent">
         <h2>Posts recentes</h2>
         <ul class="plain-list">

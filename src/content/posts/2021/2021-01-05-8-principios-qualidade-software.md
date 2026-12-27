@@ -1,7 +1,7 @@
 ---
 title: 8 Princípios da Qualidade de Software
 pubDate: 2021-01-05
-category: Qualidade de Software
+category: Desenvolvimento e Qualidade
 atUri: "at://did:plc:jtwk3253wycggbzl3sr7b6gi/site.standard.document/3mpu4fn3imt2u"
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Compartilhando post no Mastodon
 pubDate: 2024-09-23
-category: Design e Desenvolvimento
+category: Desenvolvimento e Qualidade
 tags:
   - indie web
 atUri: "at://did:plc:jtwk3253wycggbzl3sr7b6gi/site.standard.document/3mpu4fi5sh32x"

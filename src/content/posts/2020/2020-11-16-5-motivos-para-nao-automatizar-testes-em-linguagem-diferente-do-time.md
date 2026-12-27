@@ -2,7 +2,7 @@
 title: 5 motivos para não automatizar testes em linguagem diferente do time
 excerpt: Descobertas com automacao de software
 pubDate: 2020-11-16
-category: Qualidade de Software
+category: Desenvolvimento e Qualidade
 atUri: "at://did:plc:jtwk3253wycggbzl3sr7b6gi/site.standard.document/3mpu4fnc6ct2v"
 ---
 
