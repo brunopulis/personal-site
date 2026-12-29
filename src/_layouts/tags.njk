@@ -31,7 +31,7 @@ layout: base
               {% for tag in group.tags %}
                 <li class="tag__item">
                   <a class="tag__link tag__link--alpha p-category" id="{{ tag.slug }}" href="/tags/{{ tag.slug }}/">
-                    #{{ tag.name }} <span class="tag-count">({{ tag.count }})</span>
+                    {{ tag.name }} <span class="tag-count">({{ tag.count }})</span>
                   </a>
                 </li>
               {% endfor %}

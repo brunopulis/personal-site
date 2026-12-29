@@ -1,11 +1,30 @@
 ---
-title: 'Home'
+title: 'Artigos recentes'
 permalink: '/'
 description: 'Bruno Pulis — engenheiro de acessibilidade, desenvolvedor frontend e teólogo. Um caderno sobre a web como lugar de gente.'
 ---
 
+<p>
+  Sou Bruno Pulis, teólogo, engenheiro de acessibilidade, descubra <a href="/about">sobre mim</a>,
+  como <a href="/colophon">esse site foi feito</a> e <a href="/uses">ferramentas que uso</a>.
+</p>
+<p>Me encontre por ai:</p>
+{% if site.author.relMe.length > 0 %}
+  <ul class="social-media__list">
+    {% for link in site.author.relMe %}
+      <li class="social-media__item">
+        <a href="{{ link.url }}" class="social-media__link" rel="me">
+          {% if link.icon %}
+            <span class="{{ link.icon }}" aria-hidden="true"></span>
+          {% endif %}
+          {{ link.name }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
 <div class="h-feed">
-  <h2 class="p-name" style="display:none;">{{ site.title }}</h2>
   <div class="p-author h-card" style="display:none;">
     <a class="u-url p-name" href="{{ site.url }}">{{ site.author.name }}</a>
   </div>
@@ -14,36 +33,33 @@ description: 'Bruno Pulis — engenheiro de acessibilidade, desenvolvedor fronte
       <h2 class="p-name post-title">
         <a class="u-url" href="{{ post.url }}" data-pagefind-meta="title">{{ post.data.title }}</a>
       </h2>
-      <p class="post-meta">
-        <time class="dt-published" datetime="{{ post.date | isoDate }}">
-          {{ post.date | readableDate }}
-        </time>
+      <p>
+        <time class="dt-published" datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
         <span class="separator">·</span>
-        <span class="post-type">
-          Artigo por {{ site.author.name }}
-        </span>
+        <span>{{ post.templateContent | readingTime }}</span>
         <span class="separator">·</span>
-        <span class="post-stats">
-          {{ post.templateContent | readingTime }}
-        </span>
-        <span class="separator">·</span>
-        <span class="post-stats">
-          {{ post.templateContent | wordCount }} palavras
-        </span>
+        {% if post.data.category %}
+          <span>
+            Categoria:
+            <a href="/blog/categoria/{{ post.data.category | slugify }}/" class="post-meta__category">
+              {{ post.data.category }}
+            </a>
+          </span>
+        {% endif %}
       </p>
-      {% if post.data.tags %}
-        <p class="post-tags-small">
-          {% for tag in post.data.tags | filterTagList %}
-            <a class="p-category tag tag-small" href="/tags/#{{ tag | slugify }}">#{{ tag }}</a>
-          {% endfor %}
-        </p>
-      {% endif %}
-      <p class="post-blurb e-content">
+      <p class="e-content">
         {{ post.data.description or (post.templateContent | excerpt(150)) }}
       </p>
+      {% if post.data.tags %}
+        <div class="row">
+          {% for tag in post.data.tags | filterTagList %}
+            <a class="p-category tag" href="/tags/{{ tag | slugify }}">{{ tag }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
     </article>
   {%- endfor %}
   <nav class="pagination" aria-label="Paginação">
-    <a href="/posts/">View all posts →</a>
+    <a href="/posts/">Ver todos os artigos</a>
   </nav>
 </div>

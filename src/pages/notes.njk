@@ -30,7 +30,7 @@ description: Ideias curtas e fáceis de conectar, cada nota tem seu próprio lin
       {% if tags %}
         <ul class="cluster note-entry-tags" role="list" style="--gutter: var(--space-2xs)">
           {% for tag in tags %}
-            <li><a class="p-category" href="/tags/{{ tag | slug }}/">#{{ tag }}</a></li>
+            <li><a class="p-category" href="/tags/{{ tag | slug }}/">{{ tag }}</a></li>
           {% endfor %}
         </ul>
       {% endif %}

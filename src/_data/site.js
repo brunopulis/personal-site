@@ -39,6 +39,11 @@ export default {
         icon: 'fa-brands fa-bluesky',
         url: 'https://bsky.app/profile/brunopulis.com',
         name: 'Bluesky'
+      },
+      {
+        icon: 'fa-solid fa-rss',
+        url: '/feeds',
+        name: 'RSS'
       }
     ]
   },
@@ -47,7 +52,7 @@ export default {
     ogImageDefault: '/assets/og-default.png',
     // Turn this on if you want twitter:card meta tags too. Open Graph
     // covers most readers (including Mastodon/the fediverse) on its own.
-    twitterCardFallback: false
+    twitterCardFallback: true
   },
 
   nav: true, // whether nav.js entries render in the header/footer
@@ -57,6 +62,12 @@ export default {
   repoUrl: 'https://github.com/brunopulis/personal-site',
 
   christmasTheme: {
+    enabled: false
+  },
+
+  // CSS Naked Day (https://css-naked-day.github.io/): turn this on to ship
+  // pages without stylesheets, without inline styles and with a notice.
+  cssNakedDay: {
     enabled: false
   },
 
@@ -81,7 +92,7 @@ export default {
 
   theme: {
     light: {
-      bg: '#f5f5f5',
+      bg: '#f7f5f4',
       bgSecondary: '#e3e3e1',
       font: '#171e1e',
       primary: '#610404',
@@ -91,20 +102,7 @@ export default {
       error: '#8a1212',
       success: '#3b4a4a',
       linkVisited: '#551A8B',
-      linkHover: '#610404'
-    },
-    dark: {
-      bg: '#18181b',
-      bgSecondary: '#27272a',
-      font: '#f4f4f5',
-      primary: '#6d8cf0',
-      lightGrey: '#3f3f46',
-      grey: '#52525b',
-      darkGrey: '#a1a1aa',
-      error: '#f87171',
-      success: '#4ade80',
-      linkVisited: '#a68df0',
-      linkHover: '#93b4ff'
+      linkHover: '#3f070a'
     }
   },
 

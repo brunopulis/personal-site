@@ -41,11 +41,15 @@ eleventyComputed:
                     <span class="separator">·</span>
                     <span class="post-stats">{{ post.templateContent | wordCount }} palavras</span>
                   </div>
+                  {% if post.data.category %}
+                    <span class="separator">·</span>
+                    <a href="/blog/categoria/{{ post.data.category | slugify }}/">{{ post.data.category }}</a>
+                  {% endif %}
                   {% if post.data.tags %}
                     <p class="post-tags-small">
                       {% set taglist = post.data.tags | filterTagList %}
                       {% for tag in taglist %}
-                        <a class="p-category tag tag-small" href="/tags/#{{ tag | slugify }}">{{ tag }}</a>
+                        <a class="p-category tag tag-small" href="/tags/{{ tag | slugify }}">{{ tag }}</a>
                       {% endfor %}
                     </p>
                   {% endif %}

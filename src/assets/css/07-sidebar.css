@@ -33,14 +33,35 @@
   margin-bottom: 0.25rem;
 }
 
+.categories__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+}
+
 /* Stats and "Elsewhere" use a leading icon instead of a bullet. */
 .icon-list li {
-  display: flex;
+  display: inline-flex;
   align-items: baseline;
   gap: 0.5rem;
 }
 
-.icon-list svg[aria-hidden='true'] {
+.social-media__list {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.social-media__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.webrings__item svg[aria-hidden='true'],
+.social-media__item svg[aria-hidden='true'] {
   color: var(--color-primary);
   flex-shrink: 0;
 }

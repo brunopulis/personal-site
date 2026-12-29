@@ -4,19 +4,41 @@
   <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
 </div>
 <footer class="site-footer" role="contentinfo">
-  <div class="site-footer-grid container">
+  <div class="site-footer-grid wrapper">
     <section class="site-footer-col">
-      <h2 class="site-footer-heading">Sobre</h2>
-      {% set compact = true %}
-      {% include "partials/h-card.njk" %}
-      <hr>
-      <p class="meta">{{ site.description }}</p>
-      <p class="meta">
-        Feito com
-        <a href="https://11ty.dev" lang="en">Eleventy</a>,
-        um projeto de
-        <a href="{{ site.credits.projectUrl }}">{{ site.credits.project }}</a>
-      </p>
+      <h2 class="site-footer-heading">Webrings</h2>
+      <ul class="site-footer-list">
+        <li class="webrings__item">
+          <a href="https://xn--sr8hvo.ws/">a11y-webring.club</a>
+          <a href="https://a11y-webring.club/prev" aria-label="site anterior do A11y Webring">
+            <span class="fa-solid fa-arrow-left" aria-hidden="true"></span>
+          </a>
+          <a href="https://a11y-webring.club/random" aria-label="site aleatório do A11y Webring">
+            <span class="fa-solid fa-shuffle" aria-hidden="true"></span>
+          </a>
+          <a href="https://a11y-webring.club/next" aria-label="próximo site do A11y Webring">
+            <span class="fa-solid fa-arrow-right" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li class="webrings__item">
+          <a href="https://xn--sr8hvo.ws/previous" aria-label="site anterior do indieweb webring">
+            <span class="fa-solid fa-arrow-left" aria-hidden="true"></span>
+          </a>
+          <a href="https://xn--sr8hvo.ws/">IndieWeb Webring <span class="emoji" aria-hidden="true">🕸💍</span></a>
+          <a href="https://xn--sr8hvo.ws/next" aria-label="próximo site do A11y Webring">
+            <span class="fa-solid fa-arrow-right" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li class="webrings__item">
+          <a href="https://fediring.net/previous?host=brunopulis.com" aria-label="site anterior do fediring">
+            <span class="fa-solid fa-arrow-left" aria-hidden="true"></span>
+          </a>
+          <a href="https://fediring.net/">Fediring</a>
+          <a href="https://fediring.net/next?host=brunopulis.com" aria-label="próximo site do fediring">
+            <span class="fa-solid fa-arrow-right" aria-hidden="true"></span>
+          </a>
+        </li>
+      </ul>
     </section>
     <nav class="site-footer-col">
       <h2 class="site-footer-heading">Páginas</h2>
@@ -74,19 +96,23 @@
       </ul>
     </section>
   </div>
-  <div class="site-footer-copyright container">
-    <p class="meta">
-      &copy; 2012
-      <a href="{{ site.url }}">{{ site.title }}</a>
-      · Feito por
-      <a href="{{ site.credits.madeByUrl }}">{{ site.credits.madeBy }}</a>
-      ·
-      <a href="{{ site.license.url }}">{{ site.license.name }}</a>
-    </p>
+  <div class="site-footer-copyright">
+    <div class="wrapper">
+      <div class="row space">
+        <p class="meta">
+          &copy; 2012
+          <a href="{{ site.url }}">{{ site.title }}</a>
+          · Feito por
+          <a href="{{ site.credits.madeByUrl }}">{{ site.credits.madeBy }}</a>
+          ·
+          <a href="{{ site.license.url }}">{{ site.license.name }}</a>
+        </p>
 
-    <speedlify2-score
-      speedlify-url="https://brunopulis.github.io/speedlify/"
-      url="https://brunopulis.com/"></speedlify2-score>
-    <script src="/assets/js/speedlify-badge.js" defer></script>
+        <speedlify2-score
+          speedlify-url="https://brunopulis.github.io/speedlify/"
+          url="https://brunopulis.com/"></speedlify2-score>
+        <script src="/assets/js/speedlify-badge.js" defer></script>
+      </div>
+    </div>
   </div>
 </footer>

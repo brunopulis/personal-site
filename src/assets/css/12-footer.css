@@ -36,10 +36,23 @@
 }
 
 .site-footer-heading {
+  color: var(--color-primary);
+  font-weight: 700;
   font-size: 1rem;
   margin: 0 0 0.75rem;
 }
 
+.webrings__list {
+  display: flex;
+}
+
+.webrings__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.webrings__list,
 .site-footer-list {
   list-style: none;
   margin: 0;

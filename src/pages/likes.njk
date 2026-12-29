@@ -18,7 +18,7 @@ title: Likes
 
     <section class="flow">
       {% for like in likes %}
-        <article class="callout flow h-entry" style="background-color: var(--color-surface); border-color: var(--color-surface-raised); border-style: solid">
+        <article class="callout flow h-entry" style="background-color: var(--color-surface); border-color: var(--color-surface-raised); border-style: solid; padding: 10px;">
           <time class="meta font-bold dt-published" datetime="{{ like.date | htmlDateString }}">
             {{ like.date | readableDate }}
           </time>

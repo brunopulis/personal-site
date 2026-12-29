@@ -15,32 +15,32 @@ Um mapa completo com tudo nesse site. Explore e descubra!
 
 ## Coleções
 
-- [Livros](/bookshelf/)
+- [Blogroll](/blogroll/)
+- [Favoritos](/links/)
 - [Filmes e Séries](/watching/)
 - [Likes](/likes/) (em inglês)
-- [Favoritos](/links/)
-- [Blogroll](/blogroll/)
+- [Livros](/bookshelf/)
 
 ## Sobre mim
 
-- [Sobre](/about/)
 - [Agora](/now/)
-- [Por que esse site existe?](/why/)
-- [Valores](/values/)
 - [Deficiência](/disability/)
 - [Me apoie](/tip/)
+- [Por que esse site existe?](/why/)
+- [Sobre](/about/)
+- [Valores](/values/)
 
 ## Profissional
 
 - [Currículo](/resume/)
-- [O que uso](/uses/)
 - [Projetos](/projects/)
+- [O que uso](/uses/)
 
 ## Sobre o site
 
-- [Estatísticas do site](/stats/)
-- [Declaração de Acessibilidade](/accessibility/)
-- [Privacidade](/privacy/)
 - [Aviso legal](/disclaimer/)
 - [Causas que apoio](/giving/)
+- [Declaração de Acessibilidade](/accessibility/)
+- [Estatísticas do site](/stats/)
 - [POSSE](/posse/)
+- [Privacidade](/privacy/)
