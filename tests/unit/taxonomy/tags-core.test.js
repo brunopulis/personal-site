@@ -49,13 +49,41 @@ describe('buildTagGroups', () => {
   it('exclude meta/format tags from the topic browse', () => {
     const rows = [
       {tag: 'poesia', item: 'a'},
-      {tag: '100DaysToOffLoad', item: 'b'},
-      {tag: 'til', item: 'c'}
+      {tag: 'til', item: 'b'},
+      {tag: 'music', item: 'c'}
     ];
 
     const groups = buildTagGroups(rows);
     expect(groups).toEqual([]);
     expect(META_TAGS).toContain('poesia');
+  });
+
+  it('includes 100DaysToOffLoad as a regular topic tag', () => {
+    const groups = buildTagGroups([{tag: '100DaysToOffLoad', item: 'a'}]);
+
+    expect(groups.map(group => group.slug)).toEqual(['100daystooffload']);
+  });
+
+  it('includes meta tags when generating tag pages', () => {
+    const rows = [
+      {tag: 'poesia', item: 'a'},
+      {tag: 'til', item: 'b'}
+    ];
+
+    const groups = buildTagGroups(rows, {includeMeta: true});
+    expect(groups.map(group => group.slug)).toEqual(['poesia', 'til']);
+  });
+
+  it('still excludes reserved tags when meta tags are included', () => {
+    const groups = buildTagGroups(
+      [
+        {tag: 'posts', item: 'a'},
+        {tag: 'poesia', item: 'b'}
+      ],
+      {includeMeta: true}
+    );
+
+    expect(groups.map(group => group.slug)).toEqual(['poesia']);
   });
 
   it('returns empty array for null or unknown items', () => {

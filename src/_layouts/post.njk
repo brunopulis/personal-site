@@ -18,10 +18,9 @@ layout: base
         <span class="separator">·</span>
         <span class="post-type">{{ postType | capitalize }} by {{ site.author.name }}</span>
       {% endif %}
-      <span class="separator">·</span>
       <span class="post-stats">{{ content | readingTime }}</span>
       <span class="separator">·</span>
-      <span class="post-stats">{{ content | wordCount }} words</span>
+      <span class="post-stats">{{ content | wordCount }} palavras</span>
     </div>
   </header>
   <div class="e-content">
@@ -29,10 +28,9 @@ layout: base
   </div>
   <footer class="post-footer">
     {% if tags %}
-      <div class="post-tags">
-        {% set taglist = tags | filterTagList %}
-        {% for tag in taglist %}
-          <a class="p-category tag" href="/tags/#{{ tag | slugify }}">#{{ tag }}</a>
+      <div class="row">
+        {% for tag in tags | filterTagList %}
+          <a class="p-category tag" href="/tags/{{ tag | slugify }}/">{{ tag }}</a>
         {% endfor %}
       </div>
     {% endif %}

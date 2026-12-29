@@ -109,7 +109,7 @@ export const getTagsPages = collection => {
     [...new Set(tags)].forEach(tag => rows.push({tag, item}));
   });
 
-  const groups = buildTagGroups(rows).map(group => ({
+  const groups = buildTagGroups(rows, {includeMeta: true}).map(group => ({
     ...group,
     items: [...group.items].sort((a, b) => tagContentDate(b) - tagContentDate(a))
   }));

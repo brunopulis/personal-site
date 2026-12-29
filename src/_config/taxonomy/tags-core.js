@@ -2,7 +2,7 @@ import {slugifyString} from '../filters/slugify.js';
 
 export const RESERVED_TAGS = ['posts', 'docs', 'all'];
 
-export const META_TAGS = ['100daystooffload', 'clean-code', 'lang', 'music', 'poesia', 'til'];
+export const META_TAGS = ['clean-code', 'lang', 'music', 'poesia', 'til'];
 
 export const ALIASES = {
   fronted: {name: 'frontend', slug: 'frontend'}
@@ -15,7 +15,7 @@ export const normalizeTag = raw => {
   return alias || {name, slug};
 };
 
-export const buildTagGroups = rows => {
+export const buildTagGroups = (rows, {includeMeta = false} = {}) => {
   if (!rows || !Array.isArray(rows)) return [];
 
   const groups = new Map();
@@ -24,7 +24,7 @@ export const buildTagGroups = rows => {
     const {name, slug} = normalizeTag(row.tag);
     if (!slug) continue;
     if (RESERVED_TAGS.includes(slug)) continue;
-    if (META_TAGS.includes(slug)) continue;
+    if (!includeMeta && META_TAGS.includes(slug)) continue;
 
     if (!groups.has(slug)) {
       groups.set(slug, {slug, names: new Map(), items: []});
