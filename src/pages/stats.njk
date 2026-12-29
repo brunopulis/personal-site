@@ -1,69 +1,653 @@
 ---
 layout: base
 title: Estatísticas
-description: Estatísticas desse site.
+description: Um retrato público do arquivo do site — publicações, atividade, leituras, filmes, séries e poemas.
 permalink: /stats/
 ---
 
-<div class="region">
-  {% set stats = siteStats %}
-  <section class="flow" style="--flow-space: var(--space-m)">
-    <h1 class="p-name">Estatísticas Gerais</h1>
-    <p>{{ description }}</p>
-    <dl class="grid" data-layout='33x3'>
-      <div class="callout" style="background-color: var(--color-surface); border-style: solid;">
-        <dt class="mb-1 font-bold meta">Total de posts</dt>
-        <dd class="font-bold text-3xl">{{ stats.totalPosts }}</dd>
-      </div>
-      <div class="callout" style="background-color: var(--color-surface); border-style: solid;">
-        <dt class="mb-1 font-bold meta">Total de palavras</dt>
-        <dd class="font-bold text-3xl">{{ stats.totalWords | formatNumber }}</dd>
-      </div>
-      <div class="callout" style="background-color: var(--color-surface); border-style: solid;">
-        <dt class="mb-1 font-bold meta">Média de palavras por post</dt>
-        <dd class="font-bold text-3xl">{{ stats.averageWordsPerPost }}</dd>
-      </div>
-      <div class="callout" style="background-color: var(--color-surface); border-style: solid;">
-        <dt class="mb-1 font-bold meta">Total de tags</dt>
-        <dd class="font-bold text-3xl">{{ stats.totalTags }}</dd>
-      </div>
-      <div class="callout" style="background-color: var(--color-surface); border-style: solid;">
-        <dt class="mb-1 font-bold meta">Livros lidos</dt>
-        <dd class="font-bold text-3xl">{{ stats.totalBooks }}</dd>
-      </div>
-    </dl>
-  </section>
+{% set stats = siteStats %}
+{% set activity = stats.activity %}
+{% set timeline = activity.timeline %}
 
-  <section class="region flow" style="--region-space: var(--space-2xl); --flow-space: var(--space-m)">
-    <h2 class="p-name">Posts por ano</h2>
-    <ul class="flow" role="list">
-      {% for year in stats.yearsSorted %}
-        <li class="py-2 border-b repel" style="--stroke-color: var(--color-light-silver-200);">
-          <span class="font-bold">{{ year }}</span>
-          <span class="font-bold text-brand">
-            {{ stats.postsByYear[year] }}
-          </span>
-        </li>
-      {% endfor %}
+<div class="stats">
+  <header class="stats-header">
+    <p class="stats-eyebrow">Painel público</p>
+    <h1 class="stats-title p-name">Estatísticas do site</h1>
+    <p class="stats-lede">
+      Um retrato do que existe por aqui: textos, notas, leituras, filmes, séries e poemas. Tudo é
+      calculado a partir dos arquivos do site a cada build, sem analytics.
+    </p>
+    <p class="stats-updated">
+      Atualizado em <time datetime="{{ stats.today }}">{{ stats.generatedAt }}</time>
+    </p>
+  </header>
+
+  <nav class="stats-nav" aria-label="Seções das estatísticas">
+    <ul>
+      <li><a href="#panorama">Panorama</a></li>
+      <li><a href="#atividade">Atividade</a></li>
+      <li><a href="#linha-do-tempo">Linha do tempo</a></li>
+      <li><a href="#por-ano">Por ano</a></li>
+      <li><a href="#ritmo">Ritmo</a></li>
+      <li><a href="#temas">Temas</a></li>
+      <li><a href="#biblioteca">Biblioteca</a></li>
+      <li><a href="#marcos">Marcos</a></li>
     </ul>
-  </section>
+  </nav>
 
-  <section class="flow" style="--flow-space: var(--space-s)">
-    <h2>Nuvem de tags</h2>
-    <ul class="tag-list grid" role="list">
-      {% for tag in stats.allTags %}
-        <li>
-          <a class="font-bold" href="/tags/{{ tag | slugify }}/">
-            {{ tag }}
+  <section class="stats-section" id="panorama" aria-labelledby="stats-panorama-title">
+    <h2 class="stats-section__title" id="stats-panorama-title">
+      <span class="stats-section__mark" aria-hidden="true">——</span>Panorama
+    </h2>
+    <p class="stats-section__lede">
+      O arquivo completo em números. O blog está no ar desde fevereiro de 2014.
+    </p>
+
+    <ul class="stats-highlights" role="list">
+      <li class="stats-highlight">
+        <p>Posts publicados</p>
+        <dd>
+          <span class="stats-highlight__value">{{ stats.totalPosts }}</span>
+          <span class="stats-highlight__note">artigos no blog</span>
+        </dd>
+      </li>
+      <li class="stats-highlight">
+        <p>Palavras escritas</p>
+        <dd>
+          <span class="stats-highlight__value">{{ stats.totalWords | formatNumber }}</span>
+          <span class="stats-highlight__note">média de {{ stats.averageWordsPerPost }} por post</span>
+        </dd>
+      </li>
+      <li class="stats-highlight">
+        <p>Tempo de leitura</p>
+        <dd>
+          <span class="stats-highlight__value">{{ stats.readingTime.label }}</span>
+          <span class="stats-highlight__note">a cerca de 200 palavras por minuto</span>
+        </dd>
+      </li>
+      <li class="stats-highlight">
+        <p>Livros lidos</p>
+        <dd>
+          <span class="stats-highlight__value">{{ stats.totalBooks }}</span>
+          <span class="stats-highlight__note">nota média {{ stats.books.averageRatingLabel }} de 5</span>
+        </dd>
+      </li>
+      <li class="stats-highlight">
+        <p>Registros no arquivo</p>
+        <dd>
+          <span class="stats-highlight__value">{{ stats.totalRecords }}</span>
+          <span class="stats-highlight__note">entre posts, notas, mídias e poemas</span>
+        </dd>
+      </li>
+    </ul>
+
+    <h3 class="stats-subtitle">Tudo que vive no site</h3>
+    <ul class="stats-types" role="list">
+      {% for type in stats.contentTypes %}
+        <li class="stats-types__item">
+          <a class="stats-types__link" href="{{ type.href }}">
+            <span class="stats-types__count">{{ type.count }}</span>
+            <span class="stats-types__label">{{ type.label }}</span>
           </a>
         </li>
       {% endfor %}
     </ul>
   </section>
 
-  <section class="region" style="--region-space: var(--space-l)">
-    <p class="italic meta">
-      Copiei essas estatísticas do <a href="https://kevquirk.com/stats/">Kev Quirk</a> porque sim, ele provavelmente pegou de algum outro lugar também. Viva o Open Source!
+  <section class="stats-section" id="atividade" aria-labelledby="stats-atividade-title">
+    <h2 class="stats-section__title" id="stats-atividade-title">
+      <span class="stats-section__mark" aria-hidden="true">——</span>Atividade
+    </h2>
+    <p class="stats-section__lede">
+      Posts, notas e curtidas datados entre {{ activity.period.startLabel }} e
+      {{ activity.period.endLabel }}. Cada quadrado do calendário é um dia.
+    </p>
+
+    <dl class="stats-facts">
+      <div class="stats-fact">
+        <dt>Publicações nos últimos 12 meses</dt>
+        <dd>{{ activity.period.total }}</dd>
+      </div>
+      <div class="stats-fact">
+        <dt>Dias ativos nos últimos 12 meses</dt>
+        <dd>{{ activity.period.activeDays }}</dd>
+      </div>
+      <div class="stats-fact">
+        <dt>Maior sequência</dt>
+        <dd>
+          {{ activity.longestStreak.length }} dias
+          <span class="stats-fact__note">{{ activity.longestStreak.label }}</span>
+        </dd>
+      </div>
+      <div class="stats-fact">
+        <dt>Maior intervalo</dt>
+        <dd>
+          {{ activity.longestGap.days }} dias
+          <span class="stats-fact__note">{{ activity.longestGap.label }}</span>
+        </dd>
+      </div>
+      <div class="stats-fact">
+        <dt>Ritmo médio entre dias ativos</dt>
+        <dd>{{ activity.averageGapLabel }}</dd>
+      </div>
+      <div class="stats-fact">
+        <dt>Dia mais produtivo</dt>
+        <dd>
+          {{ activity.busiestDay.count }} publicações
+          <span class="stats-fact__note">{{ activity.busiestDay.label }}</span>
+        </dd>
+      </div>
+      <div class="stats-fact">
+        <dt>Semana mais produtiva</dt>
+        <dd>
+          {{ activity.busiestWeek.count }} publicações
+          <span class="stats-fact__note">{{ activity.busiestWeek.label }}</span>
+        </dd>
+      </div>
+      <div class="stats-fact">
+        <dt>Mês mais produtivo</dt>
+        <dd>
+          {{ activity.busiestMonth.count }} publicações
+          <span class="stats-fact__note">{{ activity.busiestMonth.label }}</span>
+        </dd>
+      </div>
+    </dl>
+
+    <figure class="stats-figure">
+      <figcaption class="stats-figure__caption">
+        <span class="stats-figure__title">Calendário de atividade</span>
+        <span class="stats-figure__desc">
+          Últimas 53 semanas, terminando na semana atual. Quanto mais escuro, mais publicações no
+          dia.
+        </span>
+      </figcaption>
+
+      <div
+        class="stats-scroll"
+        tabindex="0"
+        role="group"
+        aria-label="Calendário de atividade das últimas 53 semanas"
+        data-stats-scroll-end
+      >
+        <div class="stats-calendar" aria-hidden="true">
+          <div class="stats-calendar__months">
+            {% for label in activity.calendar.monthLabels %}
+              <span style="--col: {{ label.column }}">{{ label.label }}</span>
+            {% endfor %}
+          </div>
+          <div class="stats-calendar__main">
+            <div class="stats-calendar__weekdays">
+              <span>seg</span>
+              <span></span>
+              <span>qua</span>
+              <span></span>
+              <span>sex</span>
+              <span></span>
+              <span>dom</span>
+            </div>
+            <div class="stats-calendar__grid">
+              {% for week in activity.calendar.weeks %}
+                {% for day in week %}
+                  <span
+                    class="stats-calendar__cell stats-calendar__cell--l{{ day.level }}{% if day.future %} stats-calendar__cell--future{% endif %}"
+                    {% if day.title %}title="{{ day.title }}"{% endif %}
+                  ></span>
+                {% endfor %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="stats-legend" role="list" aria-label="Legenda do calendário">
+        <li><span class="stats-legend__swatch stats-calendar__cell--l0" aria-hidden="true"></span>0</li>
+        <li><span class="stats-legend__swatch stats-calendar__cell--l1" aria-hidden="true"></span>1</li>
+        <li><span class="stats-legend__swatch stats-calendar__cell--l2" aria-hidden="true"></span>2</li>
+        <li><span class="stats-legend__swatch stats-calendar__cell--l3" aria-hidden="true"></span>3</li>
+        <li><span class="stats-legend__swatch stats-calendar__cell--l4" aria-hidden="true"></span>4+</li>
+      </ul>
+      <p class="stats-figure__note">publicações por dia</p>
+    </figure>
+
+    <details class="stats-details">
+      <summary>Ver dias com publicações em tabela</summary>
+      <div
+        class="stats-table-wrap"
+        tabindex="0"
+        role="region"
+        aria-label="Tabela de dias ativos"
+      >
+        <table class="stats-table">
+          <caption>
+            Dias ativos entre {{ activity.period.startLabel }} e {{ activity.period.endLabel }}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Data</th>
+              <th scope="col">Publicações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for day in activity.period.days %}
+              <tr>
+                <th scope="row"><time datetime="{{ day.date }}">{{ day.label }}</time></th>
+                <td>{{ day.count }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="stats-section" id="linha-do-tempo" aria-labelledby="stats-timeline-title">
+    <h2 class="stats-section__title" id="stats-timeline-title">
+      <span class="stats-section__mark" aria-hidden="true">——</span>Linha do tempo
+    </h2>
+    <p class="stats-section__lede">
+      Publicações mês a mês, de {{ timeline.months[0].longLabel }} a
+      {{ timeline.months[timeline.months.length - 1].longLabel }}. São {{ timeline.totalMonths }}
+      meses, dos quais {{ timeline.activeMonths.length }} têm pelo menos uma publicação.
+    </p>
+
+    <figure class="stats-figure">
+      <figcaption class="stats-figure__caption">
+        <span class="stats-figure__title">Publicações por mês</span>
+        <span class="stats-figure__desc">
+          Posts, notas e curtidas empilhados na mesma coluna. Passe o cursor sobre um mês para ver os
+          totais; a tabela abaixo traz os mesmos dados.
+        </span>
+      </figcaption>
+
+      <ul class="stats-legend stats-legend--series" role="list" aria-label="Legenda da linha do tempo">
+        <li><span class="stats-timeline__seg stats-timeline__seg--posts" aria-hidden="true"></span>Posts</li>
+        <li><span class="stats-timeline__seg stats-timeline__seg--notes" aria-hidden="true"></span>Notas</li>
+        <li><span class="stats-timeline__seg stats-timeline__seg--likes" aria-hidden="true"></span>Curtidas</li>
+      </ul>
+
+      <div
+        class="stats-scroll stats-scroll--timeline"
+        tabindex="0"
+        role="group"
+        aria-label="Gráfico de publicações por mês"
+        data-stats-scroll-end
+      >
+        <div class="stats-timeline" aria-hidden="true">
+          <div class="stats-timeline__years">
+            {% for group in timeline.years %}
+              <span style="--col: {{ group.column }}; --span: {{ group.span }}">{{ group.year }}</span>
+            {% endfor %}
+          </div>
+          <div class="stats-timeline__plot">
+            {% for month in timeline.months %}
+              <div class="stats-timeline__month" title="{{ month.title }}">
+                <div class="stats-timeline__bar">
+                  {% if month.posts > 0 %}
+                    <span
+                      class="stats-timeline__seg stats-timeline__seg--posts"
+                      style="--h: {{ month.postsPct }}%"
+                    ></span>
+                  {% endif %}
+                  {% if month.notes > 0 %}
+                    <span
+                      class="stats-timeline__seg stats-timeline__seg--notes"
+                      style="--h: {{ month.notesPct }}%"
+                    ></span>
+                  {% endif %}
+                  {% if month.likes > 0 %}
+                    <span
+                      class="stats-timeline__seg stats-timeline__seg--likes"
+                      style="--h: {{ month.likesPct }}%"
+                    ></span>
+                  {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <details class="stats-details">
+      <summary>Ver publicações por mês em tabela</summary>
+      <div
+        class="stats-table-wrap"
+        tabindex="0"
+        role="region"
+        aria-label="Tabela de publicações por mês"
+      >
+        <table class="stats-table">
+          <caption>Meses com pelo menos uma publicação</caption>
+          <thead>
+            <tr>
+              <th scope="col">Mês</th>
+              <th scope="col">Posts</th>
+              <th scope="col">Notas</th>
+              <th scope="col">Curtidas</th>
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for month in timeline.activeMonths %}
+              <tr>
+                <th scope="row">{{ month.longLabel }}</th>
+                <td>{{ month.posts }}</td>
+                <td>{{ month.notes }}</td>
+                <td>{{ month.likes }}</td>
+                <td>{{ month.total }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="stats-section" id="por-ano" aria-labelledby="stats-ano-title">
+    <h2 class="stats-section__title" id="stats-ano-title">
+      <span class="stats-section__mark" aria-hidden="true">——</span>Por ano
+    </h2>
+    <p class="stats-section__lede">
+      O que foi publicado e consumido em cada ano, com a categoria de post mais frequente.
+    </p>
+
+    <p class="stats-table-hint">
+      A tabela é mais larga que a tela: deslize na horizontal ou use as setas do teclado para ver
+      todas as colunas.
+    </p>
+
+    <div
+      class="stats-table-wrap"
+      tabindex="0"
+      role="region"
+      aria-label="Tabela de publicações e consumo por ano"
+    >
+      <table class="stats-table stats-table--years">
+        <caption>
+          Posts, notas, curtidas, livros, filmes e séries por ano
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Ano</th>
+            <th scope="col">Posts</th>
+            <th scope="col">Notas</th>
+            <th scope="col">Curtidas</th>
+            <th scope="col">Livros</th>
+            <th scope="col">Filmes</th>
+            <th scope="col">Séries</th>
+            <th scope="col">Total</th>
+            <th scope="col">Categoria principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in stats.yearRows %}
+            <tr>
+              <th scope="row">{{ row.year }}</th>
+              <td>{{ row.posts }}</td>
+              <td>{{ row.notes }}</td>
+              <td>{{ row.likes }}</td>
+              <td>{{ row.books }}</td>
+              <td>{{ row.movies }}</td>
+              <td>{{ row.shows }}</td>
+              <td>{{ row.total }}</td>
+              <td>
+                {% if row.topCategory %}
+                  <a href="/blog/categoria/{{ row.topCategory.slug }}/">{{ row.topCategory.name }}</a>
+                  <span class="stats-table__muted">({{ row.topCategory.count }})</span>
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="stats-section__note">
+      Os poemas ficam de fora desta tabela porque a maioria não tem data de publicação registrada;
+      eles aparecem no panorama, no calendário quando datados e nas tags.
     </p>
   </section>
+
+  <section class="stats-section" id="ritmo" aria-labelledby="stats-ritmo-title">
+    <h2 class="stats-section__title" id="stats-ritmo-title">
+      <span class="stats-section__mark" aria-hidden="true">——</span>Ritmo
+    </h2>
+    <p class="stats-section__lede">
+      Quando as publicações datadas (posts, notas e curtidas) acontecem ao longo da semana e do ano.
+    </p>
+
+    <div class="stats-split">
+      <div class="stats-chart-block">
+        <h3 class="stats-subtitle">Por dia da semana</h3>
+        <ul class="stats-bars" role="list">
+          {% for day in activity.weekday %}
+            <li class="stats-bars__row">
+              <span class="stats-bars__name">{{ day.label }}</span>
+              <span class="stats-bars__track" aria-hidden="true">
+                <span class="stats-bars__fill" style="--bar: {{ day.barPct }}%"></span>
+              </span>
+              <span class="stats-bars__value">{{ day.count }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="stats-chart-block">
+        <h3 class="stats-subtitle">Por mês do ano</h3>
+        <ul class="stats-bars" role="list">
+          {% for month in activity.months %}
+            <li class="stats-bars__row">
+              <span class="stats-bars__name">{{ month.label }}</span>
+              <span class="stats-bars__track" aria-hidden="true">
+                <span class="stats-bars__fill" style="--bar: {{ month.barPct }}%"></span>
+              </span>
+              <span class="stats-bars__value">{{ month.count }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section" id="temas" aria-labelledby="stats-temas-title">
+    <h2 class="stats-section__title" id="stats-temas-title">
+      <span class="stats-section__mark" aria-hidden="true">——</span>Temas
+    </h2>
+    <p class="stats-section__lede">
+      As categorias dos posts e as tags espalhadas por todo o conteúdo do site.
+    </p>
+
+    <div class="stats-chart-block">
+      <h3 class="stats-subtitle">Categorias dos posts</h3>
+      <ul class="stats-bars stats-bars--links" role="list">
+        {% for category in stats.categories %}
+          <li class="stats-bars__row">
+            <a class="stats-bars__name" href="/blog/categoria/{{ category.slug }}/">{{ category.name }}</a>
+            <span class="stats-bars__track" aria-hidden="true">
+              <span class="stats-bars__fill" style="--bar: {{ category.barPct }}%"></span>
+            </span>
+            <span class="stats-bars__value">{{ category.count }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <h3 class="stats-subtitle">Tags</h3>
+    <p class="stats-section__note">
+      {{ stats.totalTags }} tags em todo o conteúdo. O tamanho acompanha a frequência; o número ao
+      lado indica quantos itens usam a tag.
+    </p>
+    <ul class="stats-tags" role="list">
+      {% for tag in stats.tags %}
+        <li class="stats-tags__item" data-level="{{ tag.level }}">
+          <a class="stats-tags__link" href="/tags/{{ tag.slug }}/">
+            {{ tag.name }}
+            <span class="stats-tags__count">{{ tag.count }}<span class="visually-hidden"> conteúdos</span></span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="stats-section" id="biblioteca" aria-labelledby="stats-biblioteca-title">
+    <h2 class="stats-section__title" id="stats-biblioteca-title">
+      <span class="stats-section__mark" aria-hidden="true">——</span>Biblioteca
+    </h2>
+    <p class="stats-section__lede">
+      Leituras concluídas e títulos assistidos, organizados por ano e por assunto.
+    </p>
+
+    <div class="stats-split">
+      <div class="stats-chart-block">
+        <h3 class="stats-subtitle">Livros lidos</h3>
+        <p class="stats-summary">
+          <strong>{{ stats.books.total }}</strong> livros ·
+          nota média <strong>{{ stats.books.averageRatingLabel }}</strong> de 5
+        </p>
+
+        <h4 class="stats-minor-title">Por ano</h4>
+        <ul class="stats-bars" role="list">
+          {% for row in stats.books.byYear %}
+            <li class="stats-bars__row">
+              <span class="stats-bars__name">{{ row.year }}</span>
+              <span class="stats-bars__track" aria-hidden="true">
+                <span class="stats-bars__fill" style="--bar: {{ row.barPct }}%"></span>
+              </span>
+              <span class="stats-bars__value">{{ row.count }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+
+        <h4 class="stats-minor-title">Assuntos mais lidos</h4>
+        <ul class="stats-bars" role="list">
+          {% for category in stats.books.topCategories %}
+            <li class="stats-bars__row">
+              <span class="stats-bars__name">{{ category.name }}</span>
+              <span class="stats-bars__track" aria-hidden="true">
+                <span class="stats-bars__fill" style="--bar: {{ category.barPct }}%"></span>
+              </span>
+              <span class="stats-bars__value">{{ category.count }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="stats-chart-block">
+        <h3 class="stats-subtitle">Filmes e séries</h3>
+        <p class="stats-summary">
+          <strong>{{ stats.watching.total }}</strong> títulos ·
+          {{ stats.watching.totalMovies }} filmes e {{ stats.watching.totalShows }} séries ·
+          <strong>{{ stats.watching.favorites }}</strong> favoritos
+        </p>
+
+        <h4 class="stats-minor-title">Por ano</h4>
+        <ul class="stats-bars" role="list">
+          {% for row in stats.watching.byYear %}
+            <li class="stats-bars__row">
+              <span class="stats-bars__name">{{ row.year }}</span>
+              <span class="stats-bars__track" aria-hidden="true">
+                <span class="stats-bars__fill" style="--bar: {{ row.barPct }}%"></span>
+              </span>
+              <span class="stats-bars__value">{{ row.total }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+
+        <h4 class="stats-minor-title">Gêneros mais assistidos</h4>
+        <ul class="stats-bars" role="list">
+          {% for category in stats.watching.topCategories %}
+            <li class="stats-bars__row">
+              <span class="stats-bars__name">{{ category.name }}</span>
+              <span class="stats-bars__track" aria-hidden="true">
+                <span class="stats-bars__fill" style="--bar: {{ category.barPct }}%"></span>
+              </span>
+              <span class="stats-bars__value">{{ category.count }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section" id="marcos" aria-labelledby="stats-marcos-title">
+    <h2 class="stats-section__title" id="stats-marcos-title">
+      <span class="stats-section__mark" aria-hidden="true">——</span>Marcos
+    </h2>
+    <p class="stats-section__lede">
+      Primeiros e últimos textos, leituras mais longas e cada marca redonda de posts publicados.
+    </p>
+
+    <div class="stats-split">
+      <div>
+        <h3 class="stats-subtitle">O começo e o agora</h3>
+        <dl class="stats-records">
+          <div class="stats-record">
+            <dt>Primeiro post</dt>
+            <dd>
+              <a href="{{ stats.records.firstPost.url }}">{{ stats.records.firstPost.title }}</a>
+              <span class="stats-record__note">{{ stats.records.firstPost.dateLabel }}</span>
+            </dd>
+          </div>
+          <div class="stats-record">
+            <dt>Último post</dt>
+            <dd>
+              <a href="{{ stats.records.latestPost.url }}">{{ stats.records.latestPost.title }}</a>
+              <span class="stats-record__note">{{ stats.records.latestPost.dateLabel }}</span>
+            </dd>
+          </div>
+          <div class="stats-record">
+            <dt>Tempo no ar</dt>
+            <dd>{{ stats.records.blogAge.label }}</dd>
+          </div>
+          <div class="stats-record">
+            <dt>Palavras por post</dt>
+            <dd>
+              {{ stats.records.medianWords }} na mediana
+              <span class="stats-record__note">média de {{ stats.averageWordsPerPost }}</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div>
+        <h3 class="stats-subtitle">Posts mais longos</h3>
+        <ol class="stats-ranked" role="list">
+          {% for post in stats.records.longestPosts %}
+            <li class="stats-ranked__item">
+              <a href="{{ post.url }}">{{ post.title }}</a>
+              <span class="stats-ranked__meta">{{ post.dateLabel }} · {{ post.words | formatNumber }} palavras</span>
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+
+    <h3 class="stats-subtitle">Marcos de publicação</h3>
+    <ol class="stats-milestones" role="list">
+      {% for milestone in stats.records.milestones %}
+        <li class="stats-milestone">
+          <span class="stats-milestone__number">{{ milestone.number }}º post</span>
+          <a href="{{ milestone.url }}">{{ milestone.title }}</a>
+          <span class="stats-milestone__date">{{ milestone.dateLabel }}</span>
+        </li>
+      {% endfor %}
+    </ol>
+    <p class="stats-section__note">
+      Próximo marco: {{ stats.records.nextMilestone.number }} posts — faltam
+      {{ stats.records.nextMilestone.remaining }}.
+    </p>
+  </section>
+
+  <footer class="stats-footer">
+    <p>
+      Estatísticas geradas a partir dos arquivos do próprio site a cada build, sem analytics.
+      Inspirado nas páginas de <a href="https://ilye.ss/stats/">ilye.ss</a> e
+      <a href="https://www.coryd.dev/stats">coryd.dev</a>; a ideia original veio do
+      <a href="https://kevquirk.com/stats/">Kev Quirk</a>. Viva o Open Source!
+    </p>
+  </footer>
 </div>
+
+<script src="/assets/js/stats.js" defer></script>
