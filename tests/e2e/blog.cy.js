@@ -31,7 +31,7 @@ describe('Blog page', () => {
   });
 
   it('marks the archive as the current nav item', () => {
-    cy.get('.site-nav a[aria-current="page"]').should('contain.text', 'Posts').and('be.visible');
+    cy.get('.site-nav a[aria-current="page"]').should('contain.text', 'Artigos').and('be.visible');
   });
 
   it('groups posts by month', () => {

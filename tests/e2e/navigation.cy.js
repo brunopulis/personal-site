@@ -3,7 +3,7 @@ describe('Navigation', () => {
     cy.visit('/');
   });
 
-  it('navigates to Posts', () => {
+  it('navigates to Artigos', () => {
     cy.get('.site-nav a[href="/blog/"]').click();
     cy.url().should('include', '/blog/');
     cy.get('main h1').should('contain.text', 'Arquivo').and('be.visible');

@@ -6,21 +6,11 @@ describe('Home page', () => {
 
   it('loads successfully', () => {
     cy.get('.site-title').should('contain.text', 'Bruno Pulis').and('be.visible');
-    cy.get('main h1.p-name').should('contain.text', 'Home').and('be.visible');
+    cy.get('main h1.p-name').should('contain.text', 'Artigos recentes').and('be.visible');
   });
 
   it('has working navigation', () => {
-    const menuLinks = [
-      'Home',
-      'Agora',
-      'Posts',
-      'Sobre',
-      'Notas',
-      'Livros',
-      'Mídia',
-      'Explorar',
-      'Pesquisar'
-    ];
+    const menuLinks = ['Home', 'Artigos', 'Sobre', 'Notas', 'Livros', 'Mídia', 'Explorar', 'Pesquisar'];
 
     cy.get('.site-nav');
     menuLinks.forEach(label => {
@@ -36,10 +26,8 @@ describe('Home page', () => {
     cy.get('footer a[href="/privacy"]').should('be.visible');
   });
 
-  it('shows the site tagline in the header', () => {
-    cy.get('.site-tagline')
-      .should('contain.text', 'Engenheiro de acessibilidade e teólogo')
-      .and('be.visible');
+  it('shows the site title in the header', () => {
+    cy.get('.site-header .site-title a').should('contain.text', 'Bruno Pulis').and('be.visible');
   });
 
   it('shows recent posts with a link to the full archive', () => {
