@@ -199,6 +199,7 @@
   font-size: 0.76rem;
   line-height: 1.35;
   color: var(--color-grey);
+  display: flex;
 }
 
 /* --- Content types --- */

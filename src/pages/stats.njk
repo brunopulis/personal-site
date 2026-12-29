@@ -46,38 +46,38 @@ permalink: /stats/
     <ul class="stats-highlights" role="list">
       <li class="stats-highlight">
         <p>Posts publicados</p>
-        <dd>
+        <span>
           <span class="stats-highlight__value">{{ stats.totalPosts }}</span>
           <span class="stats-highlight__note">artigos no blog</span>
-        </dd>
+        </span>
       </li>
       <li class="stats-highlight">
         <p>Palavras escritas</p>
-        <dd>
+        <span>
           <span class="stats-highlight__value">{{ stats.totalWords | formatNumber }}</span>
           <span class="stats-highlight__note">média de {{ stats.averageWordsPerPost }} por post</span>
-        </dd>
+        </span>
       </li>
       <li class="stats-highlight">
         <p>Tempo de leitura</p>
-        <dd>
+        <span>
           <span class="stats-highlight__value">{{ stats.readingTime.label }}</span>
           <span class="stats-highlight__note">a cerca de 200 palavras por minuto</span>
-        </dd>
+        </span>
       </li>
       <li class="stats-highlight">
         <p>Livros lidos</p>
-        <dd>
+        <span>
           <span class="stats-highlight__value">{{ stats.totalBooks }}</span>
           <span class="stats-highlight__note">nota média {{ stats.books.averageRatingLabel }} de 5</span>
-        </dd>
+        </span>
       </li>
       <li class="stats-highlight">
         <p>Registros no arquivo</p>
-        <dd>
+        <span>
           <span class="stats-highlight__value">{{ stats.totalRecords }}</span>
           <span class="stats-highlight__note">entre posts, notas, mídias e poemas</span>
-        </dd>
+        </span>
       </li>
     </ul>
 
@@ -103,55 +103,55 @@ permalink: /stats/
       {{ activity.period.endLabel }}. Cada quadrado do calendário é um dia.
     </p>
 
-    <dl class="stats-facts">
-      <div class="stats-fact">
-        <dt>Publicações nos últimos 12 meses</dt>
-        <dd>{{ activity.period.total }}</dd>
-      </div>
-      <div class="stats-fact">
-        <dt>Dias ativos nos últimos 12 meses</dt>
-        <dd>{{ activity.period.activeDays }}</dd>
-      </div>
-      <div class="stats-fact">
-        <dt>Maior sequência</dt>
-        <dd>
+    <ul class="stats-facts">
+      <li class="stats-fact">
+        <p>Publicações nos últimos 12 meses</p>
+        <p>{{ activity.period.total }}</p>
+      </li>
+      <li class="stats-fact">
+        <p>Dias ativos nos últimos 12 meses</p>
+        <p>{{ activity.period.activeDays }}</p>
+      </li>
+      <li class="stats-fact">
+        <p>Maior sequência</p>
+        <p>
           {{ activity.longestStreak.length }} dias
           <span class="stats-fact__note">{{ activity.longestStreak.label }}</span>
-        </dd>
-      </div>
-      <div class="stats-fact">
-        <dt>Maior intervalo</dt>
-        <dd>
+        </p>
+      </li>
+      <li class="stats-fact">
+        <p>Maior intervalo</p>
+        <p>
           {{ activity.longestGap.days }} dias
           <span class="stats-fact__note">{{ activity.longestGap.label }}</span>
-        </dd>
-      </div>
-      <div class="stats-fact">
-        <dt>Ritmo médio entre dias ativos</dt>
-        <dd>{{ activity.averageGapLabel }}</dd>
-      </div>
-      <div class="stats-fact">
-        <dt>Dia mais produtivo</dt>
-        <dd>
+        </p>
+      </li>
+      <li class="stats-fact">
+        <p>Ritmo médio entre dias ativos</p>
+        <p>{{ activity.averageGapLabel }}</p>
+      </li>
+      <li class="stats-fact">
+        <p>Dia mais produtivo</p>
+        <p>
           {{ activity.busiestDay.count }} publicações
           <span class="stats-fact__note">{{ activity.busiestDay.label }}</span>
-        </dd>
-      </div>
-      <div class="stats-fact">
-        <dt>Semana mais produtiva</dt>
-        <dd>
+        </p>
+      </li>
+      <li class="stats-fact">
+        <p>Semana mais produtiva</p>
+        <p>
           {{ activity.busiestWeek.count }} publicações
           <span class="stats-fact__note">{{ activity.busiestWeek.label }}</span>
-        </dd>
-      </div>
-      <div class="stats-fact">
-        <dt>Mês mais produtivo</dt>
-        <dd>
+        </p>
+      </li>
+      <li class="stats-fact">
+        <p>Mês mais produtivo</p>
+        <p>
           {{ activity.busiestMonth.count }} publicações
           <span class="stats-fact__note">{{ activity.busiestMonth.label }}</span>
-        </dd>
-      </div>
-    </dl>
+        </p>
+      </li>
+    </ul>
 
     <figure class="stats-figure">
       <figcaption class="stats-figure__caption">
@@ -582,33 +582,33 @@ permalink: /stats/
     <div class="stats-split">
       <div>
         <h3 class="stats-subtitle">O começo e o agora</h3>
-        <dl class="stats-records">
-          <div class="stats-record">
-            <dt>Primeiro post</dt>
-            <dd>
+        <ul class="stats-records">
+          <li class="stats-record">
+            <p>Primeiro post</p>
+            <span>
               <a href="{{ stats.records.firstPost.url }}">{{ stats.records.firstPost.title }}</a>
               <span class="stats-record__note">{{ stats.records.firstPost.dateLabel }}</span>
-            </dd>
-          </div>
-          <div class="stats-record">
-            <dt>Último post</dt>
-            <dd>
+            </span>
+          </li>
+          <li class="stats-record">
+            <p>Último post</p>
+            <span>
               <a href="{{ stats.records.latestPost.url }}">{{ stats.records.latestPost.title }}</a>
               <span class="stats-record__note">{{ stats.records.latestPost.dateLabel }}</span>
-            </dd>
-          </div>
-          <div class="stats-record">
-            <dt>Tempo no ar</dt>
-            <dd>{{ stats.records.blogAge.label }}</dd>
-          </div>
-          <div class="stats-record">
-            <dt>Palavras por post</dt>
-            <dd>
+            </span>
+          </li>
+          <li class="stats-record">
+            <p>Tempo no ar</p>
+            <span>{{ stats.records.blogAge.label }}</span>
+          </li>
+          <li class="stats-record">
+            <p>Palavras por post</p>
+            <span>
               {{ stats.records.medianWords }} na mediana
               <span class="stats-record__note">média de {{ stats.averageWordsPerPost }}</span>
-            </dd>
-          </div>
-        </dl>
+            </span>
+          </li>
+        </ul>
       </div>
 
       <div>
