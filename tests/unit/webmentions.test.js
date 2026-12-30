@@ -1,5 +1,10 @@
 import {describe, it, expect} from 'vitest';
-import {safeHttpUrl, sanitizeWebmention, sanitizeWebmentions} from '../../src/_config/webmentions.js';
+import {
+  buildFacepile,
+  safeHttpUrl,
+  sanitizeWebmention,
+  sanitizeWebmentions
+} from '../../src/_config/webmentions.js';
 
 describe('safeHttpUrl', () => {
   it('accept http and https urls', () => {
@@ -86,5 +91,76 @@ describe('sanitizeWebmentions', () => {
   it('return an empty array for non-array input', () => {
     expect(sanitizeWebmentions(null)).toEqual([]);
     expect(sanitizeWebmentions({})).toEqual([]);
+  });
+});
+
+describe('buildFacepile', () => {
+  it('deduplicates people by author url and keeps the first photo', () => {
+    const result = buildFacepile([
+      {
+        author: {name: 'Ana', url: 'https://ana.example', photo: 'https://ana.example/avatar.png'},
+        url: 'https://ana.example/post'
+      },
+      {
+        author: {name: 'Ana', url: 'https://ana.example/', photo: 'https://ana.example/avatar-2.png'},
+        url: 'https://ana.example/other'
+      }
+    ]);
+
+    expect(result).toEqual({
+      people: [{name: 'Ana', url: 'https://ana.example/', photo: 'https://ana.example/avatar.png'}],
+      total: 1,
+      remaining: 0
+    });
+  });
+
+  it('skips private mentions and people without a valid photo', () => {
+    const result = buildFacepile([
+      {
+        'wm-private': true,
+        'author': {name: 'Private', url: 'https://private.example', photo: 'https://private.example/a.png'}
+      },
+      {author: {name: 'No Photo', url: 'https://nophoto.example'}},
+      {
+        author: {name: 'Bad Photo', url: 'https://bad.example', photo: 'javascript:alert(1)'}
+      }
+    ]);
+
+    expect(result.people).toEqual([]);
+    expect(result.total).toBe(2);
+    expect(result.remaining).toBe(2);
+  });
+
+  it('limits rendered faces and reports the remainder', () => {
+    const mentions = ['a', 'b', 'c'].map(function (slug) {
+      return {
+        author: {name: slug, url: 'https://' + slug + '.example', photo: 'https://' + slug + '.example/p.png'}
+      };
+    });
+
+    const result = buildFacepile(mentions, 2);
+
+    expect(
+      result.people.map(function (person) {
+        return person.name;
+      })
+    ).toEqual(['a', 'b']);
+    expect(result.total).toBe(3);
+    expect(result.remaining).toBe(1);
+  });
+
+  it('handles missing input and fallback author data', () => {
+    expect(buildFacepile(null)).toEqual({people: [], total: 0, remaining: 0});
+
+    const result = buildFacepile([
+      {
+        author: {photo: 'https://example.com/p.png'},
+        url: 'https://example.com/post'
+      }
+    ]);
+
+    expect(result.people).toEqual([
+      {name: 'Anônimo', url: 'https://example.com/post', photo: 'https://example.com/p.png'}
+    ]);
   });
 });

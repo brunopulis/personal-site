@@ -14,6 +14,72 @@
   }
 }
 
+.webmentions-facepile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.facepile {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.facepile-person {
+  position: relative;
+  margin-inline-start: -0.5rem;
+
+  &:first-child {
+    margin-inline-start: 0;
+  }
+
+  &:hover,
+  &:focus-within {
+    z-index: 1;
+  }
+
+  a {
+    display: block;
+  }
+
+  img {
+    display: block;
+    inline-size: 32px;
+    block-size: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px var(--bg-color);
+  }
+}
+
+.facepile-more {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  margin-inline-start: -0.5rem;
+  border-radius: 50%;
+  background: var(--bg-secondary-color);
+  color: var(--font-color);
+  font-size: 0.75rem;
+  line-height: 1;
+  box-shadow: 0 0 0 2px var(--bg-color);
+}
+
+.facepile-summary {
+  margin: 0;
+  color: var(--color-darkGrey);
+  font-size: 0.875rem;
+}
+
 .webmentions-list {
   list-style: none;
   padding: 0;

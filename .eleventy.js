@@ -118,6 +118,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('striptags', filters.striptags);
   eleventyConfig.addFilter('slugify', filters.slugifyString);
   eleventyConfig.addFilter('excerpt', filters.excerpt);
+  eleventyConfig.addFilter('facepile', filters.facepile);
   eleventyConfig.addFilter('where', filters.where);
   eleventyConfig.addFilter('concat', filters.concat);
   eleventyConfig.addFilter('groupPostsByMonth', filters.groupPostsByMonth);

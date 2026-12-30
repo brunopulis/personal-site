@@ -15,6 +15,7 @@ import {striptags} from './filters/striptags.js';
 import {groupTagsByLetter} from './taxonomy/tags-core.js';
 import {concat, where} from './filters/where.js';
 import {xmlEscape} from './filters/xmlEscape.js';
+import {buildFacepile} from './webmentions.js';
 
 export {formatNumber} from './filters/formatNumber.js';
 
@@ -23,6 +24,7 @@ export default {
   bookCategories,
   booksByYear,
   excerpt,
+  facepile: buildFacepile,
   isoDate,
   readableDate,
   groupPostsByMonth,

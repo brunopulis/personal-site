@@ -6,8 +6,33 @@
  # live and re-renders into #webmentions-list with the same markup.
  #}
 {% set pageWebmentions = webmentions[page.url] %}
+{% set facepile = pageWebmentions | facepile %}
 <section class="webmentions" aria-labelledby="webmentions-title">
   <h2 id="webmentions-title">Webmentions</h2>
+  <div class="webmentions-facepile" id="webmentions-facepile"{% if not facepile.total %} hidden{% endif %}>
+    <ul class="facepile" aria-label="Pessoas que interagiram com este post">
+      {% for person in facepile.people %}
+        <li class="facepile-person">
+          {% if person.url %}
+            <a href="{{ person.url }}" rel="nofollow ugc noopener">
+              <img src="{{ person.photo }}" alt="{{ person.name }}" width="32" height="32" loading="lazy" decoding="async">
+            </a>
+          {% else %}
+            <img src="{{ person.photo }}" alt="{{ person.name }}" width="32" height="32" loading="lazy" decoding="async">
+          {% endif %}
+        </li>
+      {% endfor %}
+      {% if facepile.remaining > 0 %}
+        <li class="facepile-more">
+          <span aria-hidden="true">+{{ facepile.remaining }}</span>
+          <span class="visually-hidden">Mais {{ facepile.remaining }} {% if facepile.remaining == 1 %}pessoa{% else %}pessoas{% endif %}</span>
+        </li>
+      {% endif %}
+    </ul>
+    <p class="facepile-summary">
+      {% if facepile.total == 1 %}1 pessoa interagiu com este post{% else %}{{ facepile.total }} pessoas interagiram com este post{% endif %}
+    </p>
+  </div>
   <ul class="webmentions-list" id="webmentions-list">
     {% for mention in pageWebmentions %}
       <li class="webmention">

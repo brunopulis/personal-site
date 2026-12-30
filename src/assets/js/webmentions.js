@@ -6,14 +6,18 @@
     'mention-of': 'mencionou isso'
   };
 
-  function isSafeUrl(value) {
-    if (typeof value !== 'string' || !value) return false;
+  function safeUrl(value) {
+    if (typeof value !== 'string' || !value) return '';
     try {
       var url = new URL(value, window.location.origin);
-      return url.protocol === 'https:' || url.protocol === 'http:';
+      return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
     } catch {
-      return false;
+      return '';
     }
+  }
+
+  function isSafeUrl(value) {
+    return safeUrl(value) !== '';
   }
 
   function el(tag, className, text) {
@@ -100,12 +104,100 @@
     return item;
   }
 
-  function render(mentions, list, empty) {
+  function buildFacepile(mentions, limit) {
+    var seen = {};
+    var people = [];
+    var total = 0;
+
+    mentions.forEach(function (mention) {
+      var author = mention.author || {};
+      var name = (author.name && author.name.trim()) || hostnameOf(mention.url) || 'Anônimo';
+      var authorUrl = safeUrl(author.url) || safeUrl(mention.url);
+      var photo = safeUrl(author.photo);
+      var key = (authorUrl || name).toLowerCase();
+
+      if (!key || seen[key]) return;
+      seen[key] = true;
+      total++;
+
+      if (photo && people.length < limit) {
+        people.push({name: name, url: authorUrl, photo: photo});
+      }
+    });
+
+    return {people: people, total: total, remaining: Math.max(0, total - people.length)};
+  }
+
+  function renderFacepile(mentions, container) {
+    if (!container) return;
+
+    var facepile = buildFacepile(mentions, 10);
+    container.replaceChildren();
+
+    if (!facepile.total) {
+      container.hidden = true;
+      return;
+    }
+    container.hidden = false;
+
+    var list = el('ul', 'facepile');
+    list.setAttribute('aria-label', 'Pessoas que interagiram com este post');
+
+    facepile.people.forEach(function (person) {
+      var item = el('li', 'facepile-person');
+      var img = el('img');
+      img.src = person.photo;
+      img.alt = person.name;
+      img.width = 32;
+      img.height = 32;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+
+      if (person.url) {
+        var a = el('a');
+        a.href = person.url;
+        a.target = '_blank';
+        a.rel = 'nofollow ugc noopener';
+        a.appendChild(img);
+        item.appendChild(a);
+      } else {
+        item.appendChild(img);
+      }
+
+      list.appendChild(item);
+    });
+
+    if (facepile.remaining > 0) {
+      var more = el('li', 'facepile-more');
+      var count = el('span', null, '+' + facepile.remaining);
+      count.setAttribute('aria-hidden', 'true');
+      more.appendChild(count);
+      more.appendChild(
+        el(
+          'span',
+          'visually-hidden',
+          'Mais ' + facepile.remaining + (facepile.remaining === 1 ? ' pessoa' : ' pessoas')
+        )
+      );
+      list.appendChild(more);
+    }
+
+    container.appendChild(list);
+
+    var summary =
+      facepile.total === 1
+        ? '1 pessoa interagiu com este post'
+        : facepile.total + ' pessoas interagiram com este post';
+    container.appendChild(el('p', 'facepile-summary', summary));
+  }
+
+  function render(mentions, list, empty, facepile) {
     list.replaceChildren();
     mentions.forEach(function (mention) {
       list.appendChild(renderMention(mention));
     });
     if (empty) empty.hidden = mentions.length > 0;
+    renderFacepile(mentions, facepile);
   }
 
   async function loadWebmentions() {
@@ -113,6 +205,7 @@
     if (!list) return;
 
     var empty = document.getElementById('webmentions-empty');
+    var facepile = document.getElementById('webmentions-facepile');
     var canonical = document.querySelector('link[rel="canonical"]');
     var target =
       (canonical && canonical.href) || window.location.origin + window.location.pathname.replace(/\/?$/, '/');
@@ -132,7 +225,7 @@
           var tb = Date.parse(mentionDate(b)) || 0;
           return tb - ta;
         });
-      render(mentions, list, empty);
+      render(mentions, list, empty, facepile);
     } catch (error) {
       // Keep the build-time rendered list when the live request fails.
       console.warn('Failed to load webmentions:', error);
