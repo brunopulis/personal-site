@@ -1,0 +1,104 @@
+/* assets/css/webmentions.css
+ *
+ * Webmention styles.
+ */
+
+.webmentions {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-lightGrey);
+
+  h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+}
+
+.webmentions-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.webmention {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-lightGrey);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.webmention-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+
+  img {
+    inline-size: 32px;
+    block-size: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .p-name {
+    font-weight: 500;
+    color: var(--font-color);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  .dt-published {
+    color: var(--color-darkGrey);
+    font-size: 0.8rem;
+    margin-inline-start: auto;
+  }
+}
+
+.webmention-type {
+  color: var(--color-darkGrey);
+  font-size: 0.875rem;
+  margin-inline-start: 0.5rem;
+}
+
+.webmention-content {
+  margin-inline-start: 2.5rem;
+
+  .p-content {
+    margin: 0.5rem 0;
+    color: var(--font-color);
+    line-height: 1.5;
+  }
+
+  .u-url {
+    font-size: 0.875rem;
+    color: var(--color-primary);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.webmentions-empty {
+  color: var(--color-darkGrey);
+  margin: 1rem 0;
+
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.webmentions-empty[hidden] {
+  display: none;
+}

@@ -1,50 +1,56 @@
 {# partials/webmentions.njk
  #
  # Displays webmentions for a post. Fetched at build time via
- # src/_data/webmentions.js.
+ # src/_data/webmentions.js (grouped by page.url, URLs sanitized there).
+ # The client script in src/assets/js/webmentions.js refreshes the list
+ # live and re-renders into #webmentions-list with the same markup.
  #}
-{% set webmentions = webmentions[page.url] %}
-{% if webmentions and webmentions.length > 0 %}
-  <section class="webmentions">
-    <h2>Webmentions</h2>
-    <ul class="webmentions-list">
-      {% for mention in webmentions %}
-        <li class="webmention">
-          <div class="webmention-author">
-            {% if mention.author.photo %}
-              <img src="{{ mention.author.photo }}" alt="{{ mention.author.name }}" width="40" height="40" loading="lazy">
+{% set pageWebmentions = webmentions[page.url] %}
+<section class="webmentions" aria-labelledby="webmentions-title">
+  <h2 id="webmentions-title">Webmentions</h2>
+  <ul class="webmentions-list" id="webmentions-list">
+    {% for mention in pageWebmentions %}
+      <li class="webmention">
+        <div class="webmention-author">
+          {% if mention.author.photo %}
+            <img src="{{ mention.author.photo }}" alt="{{ mention.author.name }}" width="40" height="40" loading="lazy">
+          {% endif %}
+          {% if mention.author.url %}
+            <a class="p-name u-url" href="{{ mention.author.url }}" rel="nofollow ugc noopener">{{ mention.author.name }}</a>
+          {% else %}
+            <span class="p-name">{{ mention.author.name }}</span>
+          {% endif %}
+          <span class="webmention-type">
+            {% if mention['wm-property'] == 'like-of' %}
+              curtiu isso
+            {% elif mention['wm-property'] == 'repost-of' %}
+              republicou isso
+            {% elif mention['wm-property'] == 'bookmark-of' %}
+              salvou isso
+            {% elif mention['wm-property'] == 'mention-of' %}
+              mencionou isso
+            {% else %}
+              respondeu
             {% endif %}
-            <a class="p-name u-url" href="{{ mention.author.url }}">{{ mention.author.name }}</a>
-            <span class="webmention-type">
-              {% if mention['wm-property'] == 'like-of' %}
-                liked this
-              {% elif mention['wm-property'] == 'repost-of' %}
-                reposted this
-              {% elif mention['wm-property'] == 'bookmark-of' %}
-                bookmarked this
-              {% elif mention['wm-property'] == 'mention-of' %}
-                mentioned this
-              {% else %}
-                replied
-              {% endif %}
-            </span>
+          </span>
+          {% if mention.published %}
             <time class="dt-published" datetime="{{ mention.published }}">
               {{ mention.published | readableDate }}
             </time>
-          </div>
-          {% if mention.content and mention.content.text %}
-            <div class="webmention-content">
-              <p class="p-content">{{ mention.content.text }}</p>
-              <a class="u-url" href="{{ mention.url }}">View original</a>
-            </div>
           {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-  </section>
-{% else %}
-  <section class="webmentions">
-    <h2>Webmentions</h2>
-    <p class="webmentions-empty">No webmentions yet. <a href="https://indieweb.org/Webmention" target="_blank" rel="noopener">Learn about webmentions</a></p>
-  </section>
-{% endif %}
+        </div>
+        {% if mention.content and mention.content.text %}
+          <div class="webmention-content">
+            <p class="p-content">{{ mention.content.text }}</p>
+            {% if mention.url %}
+              <a class="u-url" href="{{ mention.url }}" rel="nofollow ugc noopener">Ver original</a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+  <p class="webmentions-empty" id="webmentions-empty"{% if pageWebmentions and pageWebmentions.length > 0 %} hidden{% endif %}>
+    Ainda não há webmentions. <a href="https://indieweb.org/Webmention" target="_blank" rel="noopener">Aprenda sobre webmentions</a>
+  </p>
+</section>

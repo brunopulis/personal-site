@@ -40,4 +40,5 @@ layout: base
 {% include "partials/tips.njk" %}
 {% if site.webmention.enabled %}
   {% include "partials/webmentions.njk" %}
+  <script src="{{ '/assets/js/webmentions.js' | assetHash }}" defer></script>
 {% endif %}

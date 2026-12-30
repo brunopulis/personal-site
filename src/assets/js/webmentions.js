@@ -1,8 +1,15 @@
 (function () {
+  var TYPE_LABELS = {
+    'like-of': 'curtiu isso',
+    'repost-of': 'republicou isso',
+    'bookmark-of': 'salvou isso',
+    'mention-of': 'mencionou isso'
+  };
+
   function isSafeUrl(value) {
     if (typeof value !== 'string' || !value) return false;
     try {
-      const url = new URL(value, window.location.origin);
+      var url = new URL(value, window.location.origin);
       return url.protocol === 'https:' || url.protocol === 'http:';
     } catch {
       return false;
@@ -10,148 +17,128 @@
   }
 
   function el(tag, className, text) {
-    const node = document.createElement(tag);
+    var node = document.createElement(tag);
     if (className) node.className = className;
     if (text !== undefined && text !== null) node.textContent = text;
     return node;
   }
 
   function link(href, className, text) {
-    const a = el('a', className, text);
+    var a = el('a', className, text);
     if (isSafeUrl(href)) {
       a.href = href;
       a.target = '_blank';
-      a.rel = 'noopener';
+      a.rel = 'nofollow ugc noopener';
     }
     return a;
   }
 
-  async function loadWebmentions() {
-    const webmentionsContainer = document.getElementById('webmentions-list');
-    if (!webmentionsContainer) return;
-
-    const currentUrl = window.location.href;
-
+  function hostnameOf(url) {
     try {
-      const response = await fetch(
-        `https://webmention.io/api/mentions.jf2?target=${encodeURIComponent(currentUrl)}&per-page=50`
-      );
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = await response.json();
-
-      if (data.children && data.children.length > 0) {
-        displayWebmentions(data.children, webmentionsContainer);
-      } else {
-        showEmptyState(webmentionsContainer);
-      }
-    } catch (error) {
-      console.warn('Failed to load webmentions:', error);
-      showEmptyState(webmentionsContainer);
+      return new URL(url).hostname.replace(/^www\./, '');
+    } catch {
+      return '';
     }
+  }
+
+  function formatDate(raw) {
+    if (!raw) return null;
+    var date = new Date(raw);
+    if (Number.isNaN(date.getTime())) return null;
+    return date;
+  }
+
+  function mentionDate(mention) {
+    return mention.published || mention['wm-received'] || '';
   }
 
   function renderMention(mention) {
-    const author = mention.author || {};
-    const content = mention.content || {};
-    const published = mention.published ? new Date(mention.published).toLocaleDateString() : '';
+    var author = mention.author || {};
+    var content = mention.content || {};
+    var name = (author.name && author.name.trim()) || hostnameOf(mention.url) || 'Anônimo';
+    var authorUrl = author.url || mention.url;
 
-    const card = el('article', 'callout flow');
-    const clusterStyle = '1 1 16rem';
+    var item = el('li', 'webmention');
+    var authorRow = el('div', 'webmention-author');
 
-    const cluster = el('div');
-    cluster.style.flex = clusterStyle;
-    cluster.style.minWidth = '0';
-
-    if (!isSafeUrl(author.photo)) {
-      const fallback = el('div', 'avatar center');
-      fallback.style.backgroundColor = 'var(--color-surface-raised)';
-
-      const initial = el('span', 'meta', (author.name || 'A').charAt(0).toUpperCase());
-      fallback.appendChild(initial);
-      card.appendChild(fallback);
-    } else {
-      const img = el('img', 'avatar');
-
+    if (isSafeUrl(author.photo)) {
+      var img = el('img');
       img.src = author.photo;
-      img.alt = author.name || 'Anonymous';
+      img.alt = name;
+      img.width = 40;
+      img.height = 40;
       img.loading = 'lazy';
-
-      card.appendChild(img);
+      authorRow.appendChild(img);
     }
 
-    const header = el('div', 'cluster');
-    header.appendChild(link(author.url, '', author.name || 'Anonymous'));
-
-    const badge = el('span', '', mention['wm-property'] === 'in-reply-to' ? 'respondi' : 'mencionei isso');
-    header.appendChild(badge);
-
-    if (published) {
-      const time = el('time', 'meta', published);
-      time.dateTime = mention.published || '';
-      header.appendChild(time);
+    if (isSafeUrl(authorUrl)) {
+      authorRow.appendChild(link(authorUrl, 'p-name u-url', name));
+    } else {
+      authorRow.appendChild(el('span', 'p-name', name));
     }
-    cluster.appendChild(header);
+
+    authorRow.appendChild(el('span', 'webmention-type', TYPE_LABELS[mention['wm-property']] || 'respondeu'));
+
+    var date = formatDate(mentionDate(mention));
+    if (date) {
+      var time = el('time', 'dt-published', date.toLocaleDateString('pt-BR'));
+      time.dateTime = date.toISOString();
+      authorRow.appendChild(time);
+    }
+
+    item.appendChild(authorRow);
 
     if (content.text) {
-      const text = content.text.length > 280 ? `${content.text.substring(0, 280)}...` : content.text;
-      cluster.appendChild(el('p', '', text));
+      var contentBox = el('div', 'webmention-content');
+      contentBox.appendChild(el('p', 'p-content', content.text));
+      if (isSafeUrl(mention.url)) {
+        contentBox.appendChild(link(mention.url, 'u-url', 'Ver original'));
+      }
+      item.appendChild(contentBox);
     }
 
-    cluster.appendChild(link(mention.url, '', 'Ver o original'));
-
-    card.appendChild(cluster);
-    return card;
+    return item;
   }
 
-  function displayWebmentions(mentions, container) {
-    container.replaceChildren();
+  function render(mentions, list, empty) {
+    list.replaceChildren();
+    mentions.forEach(function (mention) {
+      list.appendChild(renderMention(mention));
+    });
+    if (empty) empty.hidden = mentions.length > 0;
+  }
 
-    const likes = mentions.filter(m => m['wm-property'] === 'like-of');
-    const reposts = mentions.filter(m => m['wm-property'] === 'repost-of');
-    const bookmarks = mentions.filter(m => m['wm-property'] === 'bookmark-of');
-    const replies = mentions.filter(m => m['wm-property'] === 'in-reply-to');
-    const general = mentions.filter(m => m['wm-property'] === 'mention-of');
+  async function loadWebmentions() {
+    var list = document.getElementById('webmentions-list');
+    if (!list) return;
 
-    if (likes.length > 0 || reposts.length > 0 || bookmarks.length > 0) {
-      const summary = el('div', 'cluster meta');
-      summary.style.gap = 'var(--space-m)';
-      if (likes.length > 0)
-        summary.appendChild(el('span', '', `${likes.length} like${likes.length !== 1 ? 's' : ''}`));
-      if (reposts.length > 0)
-        summary.appendChild(el('span', '', `${reposts.length} repost${reposts.length !== 1 ? 's' : ''}`));
-      if (bookmarks.length > 0)
-        summary.appendChild(
-          el('span', '', `${bookmarks.length} bookmark${bookmarks.length !== 1 ? 's' : ''}`)
-        );
-      container.appendChild(summary);
+    var empty = document.getElementById('webmentions-empty');
+    var canonical = document.querySelector('link[rel="canonical"]');
+    var target =
+      (canonical && canonical.href) || window.location.origin + window.location.pathname.replace(/\/?$/, '/');
+
+    try {
+      var response = await fetch(
+        'https://webmention.io/api/mentions.jf2?target=' + encodeURIComponent(target) + '&per-page=50'
+      );
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      var data = await response.json();
+      var mentions = (data.children || [])
+        .filter(function (mention) {
+          return mention && !mention['wm-private'];
+        })
+        .sort(function (a, b) {
+          var ta = Date.parse(mentionDate(a)) || 0;
+          var tb = Date.parse(mentionDate(b)) || 0;
+          return tb - ta;
+        });
+      render(mentions, list, empty);
+    } catch (error) {
+      // Keep the build-time rendered list when the live request fails.
+      console.warn('Failed to load webmentions:', error);
     }
-
-    const conversation = [...replies, ...general].sort(
-      (a, b) => new Date(a.published) - new Date(b.published)
-    );
-
-    if (conversation.length > 0) {
-      const flow = el('div', 'flow');
-      flow.style.gap = 'var(--space-s)';
-      conversation.forEach(mention => flow.appendChild(renderMention(mention)));
-      container.appendChild(flow);
-    }
   }
 
-  function showEmptyState(container) {
-    container.replaceChildren();
-
-    const region = el('div', 'region flow');
-    region.style.gap = 'var(--space-l)';
-    region.appendChild(el('p', '', 'Ainda não há menções via webmention. Seja o primeiro a responder!'));
-
-    const hint = el('p');
-    hint.appendChild(link('https://indieweb.org/Webmention', '', 'Aprenda sobre webmentions'));
-    region.appendChild(hint);
-    container.appendChild(region);
-  }
-
-  // Initialize webmentions when DOM is ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', loadWebmentions);
   } else {
