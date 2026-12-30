@@ -7,9 +7,8 @@
  * @returns {Object} -
  */
 
-import dotenv from 'dotenv';
-
-dotenv.config();
+// Load env vars before any local module reads process.env at import time.
+import './src/_config/env.js';
 
 // add yaml support
 import {load as yamlLoad} from 'js-yaml';
@@ -33,7 +32,7 @@ import filters, {formatNumber} from './src/_config/filters.js';
 import plugins from './src/_config/plugins.js';
 import shortcodes from './src/_config/shortcodes.js';
 
-import {wordCount, totalWords, sortByOrder, filterTagList} from './src/_config/filters/starter.js';
+import {wordCount, sortByOrder, filterTagList} from './src/_config/filters/starter.js';
 import {syncPosters} from './scripts/sync-posters.js';
 
 export default async function (eleventyConfig) {
@@ -53,7 +52,7 @@ export default async function (eleventyConfig) {
     eleventyConfig.ignores.add('src/drafts/**');
   }
 
-  eleventyConfig.addWatchTarget('./src/assets/**/*.{css,js,svg,png,jpeg}');
+  eleventyConfig.addWatchTarget('./src/assets/**/*.{css,njk,js,svg,png,jpeg}');
 
   // Layout alias
   eleventyConfig.addLayoutAlias('base', 'base.njk');
@@ -79,10 +78,10 @@ export default async function (eleventyConfig) {
   eleventyConfig.addCollection('blogrollCategories', blogrollCategories);
 
   // Plugins
-  eleventyConfig.addPlugin(plugins.htmlConfig);
   eleventyConfig.addPlugin(plugins.drafts);
   eleventyConfig.addPlugin(plugins.fontAwesome);
   eleventyConfig.addPlugin(plugins.cssNakedDay);
+  eleventyConfig.addPlugin(plugins.cssBundle);
 
   eleventyConfig.addPlugin(plugins.EleventyRenderPlugin);
   eleventyConfig.addPlugin(plugins.rss);
@@ -112,12 +111,10 @@ export default async function (eleventyConfig) {
 
   // Filters
   eleventyConfig.addFilter('localPoster', filters.localPoster);
-  eleventyConfig.addFilter('formatDate', filters.formatDate);
   eleventyConfig.addFilter('isoDate', filters.isoDate);
   eleventyConfig.addFilter('readableDate', filters.readableDate);
   eleventyConfig.addFilter('toRfc822Date', filters.toRfc822Date);
   eleventyConfig.addFilter('htmlDateString', filters.htmlDateString);
-  eleventyConfig.addFilter('splitlines', filters.splitlines);
   eleventyConfig.addFilter('striptags', filters.striptags);
   eleventyConfig.addFilter('slugify', filters.slugifyString);
   eleventyConfig.addFilter('excerpt', filters.excerpt);
@@ -127,8 +124,6 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('groupTagsByLetter', filters.groupTagsByLetter);
   eleventyConfig.addFilter('booksByYear', filters.booksByYear);
   eleventyConfig.addFilter('bookCategories', filters.bookCategories);
-  eleventyConfig.addFilter('mediaCategories', filters.mediaCategories);
-  eleventyConfig.addFilter('categoriesSlugs', filters.categoriesSlugs);
   eleventyConfig.addFilter('filterFavorites', items => filters.filterFavorites(items));
   eleventyConfig.addFilter('groupByYear', items => filters.groupByYear(items));
   eleventyConfig.addFilter('filterByYear', (items, year) => filters.filterByYear(items, year));
@@ -140,7 +135,6 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('head', filters.head);
   eleventyConfig.addFilter('assetHash', filters.assetHash);
   eleventyConfig.addFilter('wordCount', wordCount);
-  eleventyConfig.addFilter('totalWords', totalWords);
   eleventyConfig.addFilter('sortByOrder', sortByOrder);
   eleventyConfig.addFilter('filterTagList', filterTagList);
   eleventyConfig.addFilter('markdown', content => plugins.markdownLib.render(content));
@@ -150,9 +144,7 @@ export default async function (eleventyConfig) {
 
   // addPassthroughCopy — selective, not the entire src/assets/
   eleventyConfig.addPassthroughCopy({'src/assets/js': 'assets/js'});
-  eleventyConfig.addPassthroughCopy({'src/assets/css': 'assets/css'});
   eleventyConfig.addPassthroughCopy({'src/assets/images': 'assets/images'});
-  eleventyConfig.addPassthroughCopy({'src/assets/apple-touch-icon.png': 'assets/apple-touch-icon.png'});
   eleventyConfig.addPassthroughCopy({'src/assets/favicon*': 'assets/'});
   eleventyConfig.addPassthroughCopy({'src/assets/favicon.ico': 'favicon.ico'});
   eleventyConfig.addPassthroughCopy({'src/assets/og-default.png': 'assets/og-default.png'});

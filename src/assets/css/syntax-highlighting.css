@@ -2,24 +2,22 @@
  *
  * Styles for the Prism.js token classes that
  * @11ty/eleventy-plugin-syntaxhighlight adds to fenced code blocks at
- * build time (see eleventy.config.js). No client-side highlighting
- * library ships to the browser, just these CSS rules. A plain,
- * low-saturation theme. Swap the hex values below for any Prism theme
- * you like (https://github.com/PrismJS/prism-themes has dozens,
- * including Nord and Dracula variants).
+ * build time. No client-side highlighting library ships to the browser,
+ * just these CSS rules. A plain, low-saturation theme.
+ *
+ * Token colors are theme tokens (--syntax-*) defined in tokens.css.njk,
+ * so light and dark mode share one set of rules.
  */
 
 pre[class*='language-'],
 code[class*='language-'] {
   color: var(--font-color);
   background: none;
-  font-family:
-    ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+  font-family: var(--font-family-mono);
   text-align: left;
   white-space: pre;
   word-spacing: normal;
   word-break: normal;
-  word-wrap: normal;
   line-height: 1.6;
   tab-size: 2;
   hyphens: none;
@@ -35,21 +33,8 @@ pre[class*='language-'] {
   font-size: 0.9rem;
 }
 
-:not(pre) > code {
-  background: var(--bg-secondary-color);
-  border: 1px solid var(--color-lightGrey);
-  padding: 0.15em 0.4em;
-  border-radius: 4px;
-  font-family:
-    ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
-  font-size: 0.9em;
-}
-
-.token.comment,
-.token.prolog,
-.token.doctype,
-.token.cdata {
-  color: var(--color-darkGrey);
+:is(.token.comment, .token.prolog, .token.doctype, .token.cdata) {
+  color: var(--syntax-comment);
   font-style: italic;
 }
 
@@ -58,42 +43,31 @@ pre[class*='language-'] {
   opacity: 0.75;
 }
 
-.token.property,
-.token.tag,
-.token.constant,
-.token.symbol,
-.token.deleted {
-  color: #b3556f;
+:is(.token.property, .token.tag, .token.constant, .token.symbol, .token.deleted) {
+  color: var(--syntax-property);
 }
 
-.token.boolean,
-.token.number {
-  color: #a56526;
+:is(.token.boolean, .token.number) {
+  color: var(--syntax-number);
 }
 
-.token.selector,
-.token.attr-name,
-.token.string,
-.token.char,
-.token.builtin,
-.token.inserted {
-  color: #4f8a3d;
+:is(.token.selector, .token.attr-name, .token.string, .token.char, .token.builtin, .token.inserted) {
+  color: var(--syntax-string);
 }
 
-.token.operator,
-.token.entity,
-.token.url,
-.language-css .token.string,
-.style .token.string,
-.token.variable {
-  color: #3b7c99;
+:is(
+  .token.operator,
+  .token.entity,
+  .token.url,
+  .language-css .token.string,
+  .style .token.string,
+  .token.variable
+) {
+  color: var(--syntax-operator);
 }
 
-.token.atrule,
-.token.attr-value,
-.token.function,
-.token.class-name {
-  color: #a2632e;
+:is(.token.atrule, .token.attr-value, .token.function, .token.class-name) {
+  color: var(--syntax-atrule);
 }
 
 .token.keyword {
@@ -101,74 +75,14 @@ pre[class*='language-'] {
   font-weight: 600;
 }
 
-.token.regex,
-.token.important {
-  color: #a2632e;
+:is(.token.regex, .token.important) {
+  color: var(--syntax-atrule);
 }
 
-.token.important,
-.token.bold {
+:is(.token.important, .token.bold) {
   font-weight: 600;
 }
 
 .token.italic {
   font-style: italic;
-}
-
-/* Dark mode: lighter token colors for better contrast */
-@media (prefers-color-scheme: dark) {
-  .token.comment,
-  .token.prolog,
-  .token.doctype,
-  .token.cdata {
-    color: #a1a1aa;
-  }
-
-  .token.punctuation {
-    color: var(--font-color);
-    opacity: 0.85;
-  }
-
-  .token.property,
-  .token.tag,
-  .token.constant,
-  .token.symbol,
-  .token.deleted {
-    color: #f4758a;
-  }
-
-  .token.boolean,
-  .token.number {
-    color: #e8a855;
-  }
-
-  .token.selector,
-  .token.attr-name,
-  .token.string,
-  .token.char,
-  .token.builtin,
-  .token.inserted {
-    color: #7bc96f;
-  }
-
-  .token.operator,
-  .token.entity,
-  .token.url,
-  .language-css .token.string,
-  .style .token.string,
-  .token.variable {
-    color: #7dd3fc;
-  }
-
-  .token.atrule,
-  .token.attr-value,
-  .token.function,
-  .token.class-name {
-    color: #fbbf24;
-  }
-
-  .token.regex,
-  .token.important {
-    color: #fbbf24;
-  }
 }

@@ -96,8 +96,6 @@ export const weekStartKey = key => {
   return addDays(key, offset);
 };
 
-export const weekEndKey = key => addDays(weekStartKey(key), 6);
-
 export const monthKeyOf = key => key.slice(0, 7);
 
 export const formatDateLong = key => {

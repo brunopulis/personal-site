@@ -30,7 +30,7 @@ export const getWatchingYears = collection => {
   const yearsSet = new Set();
 
   allItems.forEach(item => {
-    if (item.data?.watchedYear) {
+    if (item.data?.status === 'assistido' && item.data?.watchedYear) {
       yearsSet.add(String(item.data.watchedYear));
     }
   });

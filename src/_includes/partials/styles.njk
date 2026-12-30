@@ -1,0 +1,50 @@
+{# partials/styles.njk
+ #
+ # Single CSS manifest. Declares the cascade layer order once and groups the
+ # plain CSS sources into their layers; individual files carry no @layer
+ # wrapper. Order within a layer is the include order below.
+ #
+ # Layers:
+ #   base       — reset, tokens, base elements and typography
+ #   components — layout shell and all feature components
+ #   themes     — opt-in seasonal theme overrides
+ #   pagefind   — overrides for Pagefind's unlayered third-party styles
+ #
+ # `pagefind` sits after `themes`: for !important declarations layer priority
+ # is reversed, so the Christmas theme's highlight still wins over Pagefind's
+ # mark highlight when it is enabled.
+ #}
+@layer base, components, themes, pagefind;
+
+@layer base {
+  {% include "src/assets/css/reset.css" %}
+  {% include "src/assets/css/tokens.css.njk" %}
+  {% include "src/assets/css/base.css" %}
+  {% include "src/assets/css/typography.css" %}
+  {% include "src/assets/css/accessibility.css" %}
+}
+
+@layer components {
+  {% include "src/assets/css/layout.css" %}
+  {% include "src/assets/css/icons.css" %}
+  {% include "src/assets/css/header.css" %}
+  {% include "src/assets/css/sidebar.css" %}
+  {% include "src/assets/css/h-card.css" %}
+  {% include "src/assets/css/posts.css" %}
+  {% include "src/assets/css/archive.css" %}
+  {% include "src/assets/css/webmentions.css" %}
+  {% include "src/assets/css/footer.css" %}
+  {% include "src/assets/css/stats.css" %}
+  {% include "src/assets/css/syntax-highlighting.css" %}
+  {% include "src/assets/css/progressive-enhancement.css" %}
+}
+
+@layer themes {
+  {% if site.christmasTheme.enabled %}
+    {% include "src/assets/css/christmas.css" %}
+  {% endif %}
+}
+
+@layer pagefind {
+  {% include "src/assets/css/pagefind.css" %}
+}

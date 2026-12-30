@@ -3,10 +3,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {get} from 'node:https';
+import {resolveInside, safeFilename} from './lib/path-safety.js';
 
 const MAX_REDIRECTS = 5;
 const DOWNLOAD_TIMEOUT_MS = 30000;
 const MAX_BYTES = 25 * 1024 * 1024;
+const ALLOWED_HOST = 'image.tmdb.org';
 
 export function isSkipped() {
   return process.env.SKIP_FETCH_ASSETS === '1' || process.env.SKIP_FETCH_ASSETS === 'true';
@@ -32,7 +34,7 @@ export function extractPosterUrls(filePath) {
     const value = String(match[1]).trim().replace(/["']/g, '');
     try {
       const parsed = new URL(value);
-      if (parsed.hostname === 'image.tmdb.org') {
+      if (parsed.protocol === 'https:' && parsed.hostname === ALLOWED_HOST) {
         urls.push(value);
       }
     } catch {
@@ -52,6 +54,9 @@ function download(url, dest, redirects = 0) {
     }
     if (parsed.protocol !== 'https:') {
       return reject(new Error(`Download URL must use https: ${url}`));
+    }
+    if (parsed.hostname !== ALLOWED_HOST) {
+      return reject(new Error(`Download URL must use ${ALLOWED_HOST}: ${url}`));
     }
 
     const req = get(parsed, res => {
@@ -129,11 +134,11 @@ export async function syncPosters(root = process.cwd()) {
 
   for (const file of files) {
     for (const url of extractPosterUrls(file)) {
-      const filename = new URL(url).pathname.split('/').pop();
+      const filename = safeFilename(new URL(url).pathname.split('/').pop());
       if (seen.has(filename)) continue;
       seen.add(filename);
 
-      const dest = path.join(postersDir, filename);
+      const dest = resolveInside(postersDir, filename);
       if (fs.existsSync(dest)) {
         continue;
       }

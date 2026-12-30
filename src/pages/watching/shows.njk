@@ -1,72 +1,34 @@
 ---
-layout: base
+layout: page
 title: Séries
 permalink: /watching/shows/
 ---
 
-<header class="flow">
-  <p class="meta">
-    Todas as séries que assisti.
+{% from "partials/watching-card.njk" import watchingCard %}
+
+<div class="watching h-feed">
+  <p class="watching-lede">
+    Todas as séries que assisti. Use os anos para navegar.
   </p>
-</header>
 
-{% set showsGrouped = collections.shows | groupByYear %}
+  {% set showsGrouped = collections.shows | where('data.status', 'assistido') | groupByYear %}
 
-{% for year in showsGrouped.years %}
-  {% set yearShows = showsGrouped.byYear[year] %}
-  {% set showCount = yearShows | length %}
+  <section class="watching-year">
+  {% for year in showsGrouped.years %}
+    {% set yearShows = showsGrouped.byYear[year] %}
+    {% set showCount = yearShows | length %}
 
-  <section class="h-feed">
-    <div class="cluster mb-6" style="--gutter: var(--space-xs)">
-      <h2>{{ year }}</h2>
-      <span class="meta bg-surface px-3 py-1 border rounded-full">
-        {{ showCount }} {{ "série" if showCount == 1 else "séries" }}
-      </span>
-    </div>
+    <details{% if loop.first %} open{% endif %}>
+      <summary>
+        {{ year }} <span class="watching-year-count">({{ showCount }}) {{ "série" if showCount == 1 else "séries" }}</span>
+      </summary>
 
-    <div class="grid" style="--grid-min-item-size: 12rem; --gutter: var(--space-xs)">
-      {% for show in yearShows | sortByDate %}
-        <article>
-          <a href="{{ show.url }}" class="block">
-            {% if show.data.poster %}
-              <div class="frame" style="--n: 7; --d: 10;">
-                <img
-                  src="{{ show.data.poster | localPoster }}"
-                  alt=""
-                  eleventy:widths="180"
-                  width="180"
-                  height="260"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </div>
-            {% else %}
-              <div class="frame" style="--n: 7; --d: 10; background-color: var(--color-surface);">
-                <span class="font-bold text-brand text-2xl">{{ show.data.title | truncate(1, true, "") }}</span>
-              </div>
-            {% endif %}
-            <div class="mt-2">
-              <h3 class="text-sm line-clamp-2">{{ show.data.title }}</h3>
-              {% if show.data.category %}
-                <p class="meta">{{ show.data.category }}</p>
-              {% endif %}
-              {% if show.data.rating %}
-                <p class="cluster text-xs" style="--gutter: var(--space-3xs); color: var(--color-star);">
-                  {% for i in range(1, 6) %}
-                    {% if i <= show.data.rating %}
-                      <i class="fa-solid fa-star" aria-hidden="true"></i>
-                    {% endif %}
-                  {% endfor %}
-                </p>
-              {% endif %}
-            </div>
-          </a>
-        </article>
-      {% endfor %}
-    </div>
+      <ul class="grid" data-layout="bookshelf">
+        {% for show in yearShows | sortByDate %}
+          {{ watchingCard(show, show.data.category, 'p-category') }}
+        {% endfor %}
+      </ul>
+    </details>
+  {% endfor %}
   </section>
-{% else %}
-  <p class="py-12 meta text-center">
-    Nenhuma série registrada ainda.
-  </p>
-{% endfor %}
+</div>

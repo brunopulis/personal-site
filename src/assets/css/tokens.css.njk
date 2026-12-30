@@ -1,0 +1,154 @@
+/* assets/css/tokens.css.njk
+ *
+ * Design tokens (palette, fonts, type/space scales) pulled from
+ * src/_data/site.js. Edit site.js instead of this file: the CSS picks up new
+ * values on the next build.
+ *
+ * Colors are expressed with light-dark() behind an @supports check, with the
+ * light values as fallback. `color-scheme: light dark` on :root is required
+ * for light-dark() and also lets the browser theme native UI (scrollbars,
+ * form controls) consistently.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Raw palette from site.js: every semantic token below resolves from
+     these two sets. */
+  --light-bg: {{ site.theme.light.bg }};
+  --light-bgSecondary: {{ site.theme.light.bgSecondary }};
+  --light-font: {{ site.theme.light.font }};
+  --light-primary: {{ site.theme.light.primary }};
+  --light-lightGrey: {{ site.theme.light.lightGrey }};
+  --light-grey: {{ site.theme.light.grey }};
+  --light-darkGrey: {{ site.theme.light.darkGrey }};
+  --light-error: {{ site.theme.light.error }};
+  --light-success: {{ site.theme.light.success }};
+  --light-linkVisited: {{ site.theme.light.linkVisited }};
+  --light-linkHover: {{ site.theme.light.linkHover }};
+  --border: {{ site.theme.light.success }};
+
+  --dark-bg: {{ site.theme.dark.bg }};
+  --dark-bgSecondary: {{ site.theme.dark.bgSecondary }};
+  --dark-font: {{ site.theme.dark.font }};
+  --dark-primary: {{ site.theme.dark.primary }};
+  --dark-lightGrey: {{ site.theme.dark.lightGrey }};
+  --dark-grey: {{ site.theme.dark.grey }};
+  --dark-darkGrey: {{ site.theme.dark.darkGrey }};
+  --dark-error: {{ site.theme.dark.error }};
+  --dark-success: {{ site.theme.dark.success }};
+  --dark-linkVisited: {{ site.theme.dark.linkVisited }};
+  --dark-linkHover: {{ site.theme.dark.linkHover }};
+
+  --font-family-body: {{ site.fonts.body | safe }};
+  --font-family-sans: {{ site.fonts.heading | safe }};
+  --font-family-mono: {{ site.fonts.monospace | safe }};
+
+  /* Light fallbacks (used when light-dark() is unsupported). */
+  --bg-color: var(--light-bg);
+  --bg-secondary-color: var(--light-bgSecondary);
+  --font-color: var(--light-font);
+  --color-primary: var(--light-primary);
+  --color-lightGrey: var(--light-lightGrey);
+  --color-grey: var(--light-grey);
+  --color-darkGrey: var(--light-darkGrey);
+  --color-error: var(--light-error);
+  --color-success: var(--light-success);
+  --link-visited-color: var(--light-linkVisited);
+  --link-hover-color: var(--light-linkHover);
+
+  --color-on-primary: #ffffff;
+  --color-proof-soft: #e9d8d5;
+  --syntax-comment: #171e1e;
+  --syntax-property: #b3556f;
+  --syntax-number: #a56526;
+  --syntax-string: #4f8a3d;
+  --syntax-operator: #3b7c99;
+  --syntax-atrule: #a2632e;
+
+  /* Type scale generated with Utopia Fluid Type:
+     https://utopia.fyi/type/calculator?c=320,16,1.2,1240,20,1.25,4,1 */
+  --step--1: clamp(0.83rem, 0.78rem + 0.29vw, 1rem);
+  --step-0: clamp(1rem, 0.91rem + 0.43vw, 1.25rem);
+  --step-1: clamp(1.2rem, 1.07rem + 0.63vw, 1.56rem);
+  --step-2: clamp(1.44rem, 1.26rem + 0.89vw, 1.95rem);
+  --step-3: clamp(1.73rem, 1.48rem + 1.24vw, 2.44rem);
+  --step-4: clamp(2.07rem, 1.73rem + 1.7vw, 3.05rem);
+
+  /* Spacing scale */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: clamp(2.5rem, 2rem + 2.5vw, 3.5rem);
+  --space-s-l: clamp(1rem, 0.5rem + 2vw, 2rem);
+  --space-xl-2xl: clamp(3rem, 2.5rem + 2vw, 4rem);
+  --space-2xl: clamp(4rem, 3rem + 3vw, 6rem);
+
+  /* Semantic aliases used by templates and older rules. */
+  --link-color: var(--color-primary);
+  --color-bg: var(--bg-color);
+  --color-border: var(--color-lightGrey);
+  --color-accent: var(--color-primary);
+  --color-ink: var(--font-color);
+  --color-link: var(--link-color);
+  --color-surface: var(--bg-secondary-color);
+  --color-surface-raised: var(--bg-color);
+  --color-star: var(--color-primary);
+  --syntax-keyword: var(--color-primary);
+
+  /* Component custom properties that change per element. Typed with
+     @property so invalid values fall back safely instead of breaking the
+     declaration, and so they can be transitioned later. */
+  @property --bar {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+  }
+
+  @property --h {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+  }
+
+  @property --col {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 1;
+  }
+
+  @property --span {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 1;
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-color: light-dark(var(--light-bg), var(--dark-bg));
+    --bg-secondary-color: light-dark(var(--light-bgSecondary), var(--dark-bgSecondary));
+    --font-color: light-dark(var(--light-font), var(--dark-font));
+    --color-primary: light-dark(var(--light-primary), var(--dark-primary));
+    --color-lightGrey: light-dark(var(--light-lightGrey), var(--dark-lightGrey));
+    --color-grey: light-dark(var(--light-grey), var(--dark-grey));
+    --color-darkGrey: light-dark(var(--light-darkGrey), var(--dark-darkGrey));
+    --color-error: light-dark(var(--light-error), var(--dark-error));
+    --color-success: light-dark(var(--light-success), var(--dark-success));
+    --link-visited-color: light-dark(var(--light-linkVisited), var(--dark-linkVisited));
+    --link-hover-color: light-dark(var(--light-linkHover), var(--dark-linkHover));
+
+    --color-on-primary: light-dark(#ffffff, #171e1e);
+    --color-proof-soft: light-dark(#e9d8d5, #2c0000);
+
+    --syntax-comment: light-dark(#171e1e, #a1a1aa);
+    --syntax-property: light-dark(#b3556f, #f4758a);
+    --syntax-number: light-dark(#a56526, #e8a855);
+    --syntax-string: light-dark(#4f8a3d, #7bc96f);
+    --syntax-operator: light-dark(#3b7c99, #7dd3fc);
+    --syntax-atrule: light-dark(#a2632e, #fbbf24);
+  }
+}

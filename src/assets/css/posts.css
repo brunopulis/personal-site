@@ -1,19 +1,17 @@
-/* assets/css/09-posts.css
+/* assets/css/posts.css
  *
  * Post content, tags, and meta styles.
  */
 
 /* --- Post header-anchor links (added by markdown-it-anchor) --- */
 .header-anchor {
-  margin-left: 0.5rem;
+  margin-inline-start: 0.5rem;
   text-decoration: none;
   opacity: 0;
 }
 
-h2:hover .header-anchor,
-h3:hover .header-anchor,
-h4:hover .header-anchor,
-.header-anchor:focus {
+:is(h2, h3, h4):hover .header-anchor,
+.header-anchor:focus-visible {
   opacity: 1;
 }
 
@@ -28,14 +26,12 @@ h4:hover .header-anchor,
   font-size: 0.9rem;
 }
 
-/* Post content body should use serif font */
 .e-content {
   font-family: var(--font-family-sans);
-}
 
-/* Add underlines to links on hover in main content. */
-.e-content a:hover {
-  text-decoration: underline;
+  a:hover {
+    text-decoration: underline;
+  }
 }
 
 /* postType is stored lowercase ("article", "note") since it also doubles
@@ -59,10 +55,7 @@ h4:hover .header-anchor,
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-article p {
-  margin: 0.375rem 0;
+  margin: 0 0 0.5rem;
 }
 
 .tag {
@@ -70,16 +63,16 @@ article p {
   font-size: 0.75rem;
   line-height: 1.75rem;
   padding: 0 0.625rem;
-  border: 1px solid #a8999a;
+  border: 1px solid var(--color-lightGrey);
   border-radius: 14px;
   text-decoration: none;
   text-transform: inherit;
-}
 
-.tag:hover {
-  color: var(--color-primary);
-  text-decoration-thickness: 2px;
-  text-decoration: underline;
+  &:is(:hover, :focus-visible) {
+    color: var(--color-primary);
+    text-decoration-thickness: 2px;
+    text-decoration: underline;
+  }
 }
 
 /* --- Homepage post list (h-feed of h-entry previews) --- */
@@ -87,38 +80,29 @@ article p {
   border-top: 1px solid var(--color-lightGrey);
   padding-top: 1.25rem;
   margin-top: 1.25rem;
-}
 
-.h-feed .h-entry:first-of-type {
-  border-top: none;
-  padding-top: 0;
-  margin-top: 0;
+  &:first-of-type {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
+  }
 }
 
 .post-title {
   margin-bottom: 0;
-}
 
-.post-title a {
-  color: var(--color-primary);
-}
+  a {
+    color: var(--color-primary);
 
-.post-title a:hover {
-  text-decoration: underline;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
 }
 
 .post-preview .post-meta {
   margin: 0.1rem 0 0.25rem;
   font-size: 0.9rem;
-}
-
-.post-meta-archive {
-  margin: 0.1rem 0 0.25rem;
-  font-size: 0.9rem;
-}
-
-.post-tags-small {
-  margin: 0 0 0.5rem;
 }
 
 .pagination {
@@ -128,7 +112,7 @@ article p {
 /* --- Figures and captions --- */
 figure {
   margin: 1.5rem 0;
-  max-width: 100%;
+  max-inline-size: 100%;
   overflow: hidden;
 }
 
@@ -142,50 +126,54 @@ figcaption {
 /* --- Featured image --- */
 .featured-image {
   margin: 0 0 1.5rem;
-  max-width: 100%;
+  max-inline-size: 100%;
   overflow: hidden;
-}
 
-.featured-image img {
-  max-width: 100%;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(
-    var(--grid-placement, auto-fill),
-    minmax(var(--grid-min-item-size, 16rem), 1fr)
-  );
-  gap: var(--gutter, var(--space-s-l));
-}
-
-/* Two column when space permits */
-.grid[data-layout='50-50'] {
-  --grid-placement: auto-fit;
-  --grid-min-item-size: clamp(16rem, 50vw, 26rem);
-}
-
-/* Three column when space permits */
-.grid[data-layout='33x3'] {
-  --grid-placement: auto-fit;
-  --grid-min-item-size: clamp(16rem, 33vw, 18rem);
+  img {
+    max-inline-size: 100%;
+  }
 }
 
 .bookshelf-info * {
   margin: 0 0 0.725rem;
 }
 
-.bookshelf__name {
-  margin: 0.75rem 0 0.75rem;
+:is(.bookshelf__cover, .watching-card__cover) {
+  aspect-ratio: 2 / 3;
+  background: var(--bg-secondary-color);
+  border-radius: 8px;
+  display: block;
+  inline-size: 100%;
+  object-fit: cover;
+}
+
+:is(.bookshelf-cover-placeholder, .watching-card__placeholder) {
+  aspect-ratio: 2 / 3;
+  background: var(--bg-secondary-color);
+  border-radius: 8px;
+  color: var(--color-darkGrey);
+  display: grid;
+  font-size: 1.5rem;
+  font-weight: 700;
+  outline: 1px dashed var(--color-lightGrey);
+  outline-offset: -5px;
+  place-items: center;
+}
+
+:is(.bookshelf__name, .watching-card__name) {
+  margin: 8px 0 2px;
+  line-height: 1.35;
   font-size: var(--step--1);
+}
+
+:is(.bookshelf__author, .watching-card__meta) {
+  margin: 0;
+}
+
+.watching-card__rating {
+  margin: 0;
 }
 
 .bookshelf-summary {
   max-width: 25ch;
-}
-
-.bookshelf-filter-label {
-  padding-right: 0.825rem;
-  text-decoration: underline;
-  font-weight: 600;
 }

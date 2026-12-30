@@ -19,7 +19,7 @@ O conteúdo e a interface são em português. A direção visual está documenta
 
 ## Começando
 
-Requer Node.js e pnpm (o projeto fixa `pnpm@12.21.0` no `package.json`).
+Requer Node.js e pnpm (o projeto fixa `pnpm@12.31.0` no `package.json`).
 
 ```bash
 pnpm install
@@ -35,6 +35,7 @@ O servidor sobe em `http://localhost:8080`. Para trabalhar sem rede, defina
 | Comando | Finalidade |
 | --- | --- |
 | `npm run dev` | Eleventy em modo serve na porta 8080 |
+| `npm run build` | Build completo: `clean → eleventy → pagefind` |
 | `npm run build:11ty` | Build de produção do site |
 | `npm run build:search` | Gera o índice Pagefind em `_site/` |
 | `npm run build:setup` | Busca/configura assets remotos opcionais |
@@ -51,10 +52,6 @@ O servidor sobe em `http://localhost:8080`. Para trabalhar sem rede, defina
 
 Os testes e2e esperam o site rodando na porta 8080. Os hooks do Husky rodam
 `lint-staged` e `npm run test:changed` no commit; no push, incluem Cypress.
-
-> **Atenção:** `npm run build` ainda referencia `build:admin`, mas esse script
-> (e o TinaCMS) não existe mais neste checkout. Até o `package.json` ser
-> ajustado, gere o site com `npm run build:11ty && npm run build:search`.
 
 ## Estrutura
 
@@ -109,10 +106,16 @@ coleções.
 
 ## Estilização
 
-O CSS servido vem dos arquivos em `src/assets/css/`, referenciados em
-`src/_includes/partials/head.njk` e versionados por `assetHash`; os tokens são
-gerados por `src/assets/css/01-variables.css.njk`. A paleta e as regras de marca estão em `docs/design.md`; o
-projeto não usa Tailwind nem classes utilitárias.
+O CSS é escrito em arquivos-fonte em `src/assets/css/` e empacotado em um único
+arquivo com hash via `{% css %}` do plugin de bundle do Eleventy, chamado por
+`src/_includes/partials/head.njk`. A ordem das camadas (`@layer`) e o agrupamento
+dos arquivos em `base`, `components`, `themes` e `pagefind` ficam no manifesto
+`src/_includes/partials/styles.njk`; os arquivos CSS não repetem `@layer`. Os
+tokens (tema claro/escuro com `light-dark()`) são gerados por
+`src/assets/css/tokens.css.njk`. Em produção o bundle é minificado com
+`lightningcss`; os arquivos-fonte não são copiados para `_site/`.
+A paleta e as regras de marca estão em `docs/design.md`; o projeto não usa
+Tailwind nem classes utilitárias.
 
 ## Testes
 

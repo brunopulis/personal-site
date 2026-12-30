@@ -5,162 +5,45 @@ description: Filmes e séries que assisti, apresentados de forma organizada.
 permalink: /watching/
 ---
 
-<div class="h-feed flow">
-  {% set allMovies = collections.movies %}
-  {% set allShows = collections.shows %}
-  {% set watchedMidia = collections.books | where('data.status', 'lido') %}
-  {% set allItems = allMovies | concat(allShows) %}
-  {% set yearsGrouped = allItems | groupByYear %}
-  {% set years = yearsGrouped.years %}
-  {% set currentYear = years[0] %}
-  {% set categories = allItems | mediaCategories %}
+{% from "partials/watching-card.njk" import watchingCard %}
 
-  <fieldset class="filtering" data-bookshelf-filter>
-    <legend class="bookshelf-filter-legend">Filtros:</legend>
-    <div class="overflow">
-      <input
-        class="visually-hidden bookshelf-filter-input"
-        type="radio"
-        name="categoria"
-        id="filter-todos"
-        value="todos"
-        checked>
-      <label class="bookshelf-filter-label" for="filter-todos">Todos</label>
-      {% for cat in categories %}
-        <input
-          class="visually-hidden bookshelf-filter-input"
-          type="radio"
-          name="categoria"
-          id="filter-{{ cat.name | slugify }}"
-          value="{{ cat.name | slugify }}"
-        >
-        <label class="bookshelf-filter-label" for="filter-{{ cat.name | slugify }}">{{ cat.name }}</label>
-      {% endfor %}
-    </div>
-  </fieldset>
+<div class="watching h-feed">
+  <p class="watching-lede">
+    Filmes e séries que assisti. Veja os registros completos por tipo.
+  </p>
 
-  {% set recentMovies = collections.movies | sortByDate | limit(12) %}
-  {% set recentShows = collections.shows | sortByDate | limit(12) %}
-  {% set favoriteMovies = collections.movies | filterFavorites | sortByDate | limit(12) %}
-  {% set favoriteShows = collections.shows | filterFavorites | sortByDate | limit(12) %}
+  {% set watchedMovies = collections.movies | where('data.status', 'assistido') %}
+  {% set watchedShows = collections.shows | where('data.status', 'assistido') %}
+  {% set recentMovies = watchedMovies | sortByDate | limit(12) %}
+  {% set recentShows = watchedShows | sortByDate | limit(12) %}
 
   {% if recentMovies.length > 0 %}
-  <section class="region" style="--region-space: var(--space-2xl)" aria-labelledby="recent-movies">
+  <section class="watching-year" aria-labelledby="recent-movies">
     <div class="cluster mb-6" style="--gutter: var(--space-xs)">
       <h2 id="recent-movies">Filmes Recentes</h2>
       <a href="/watching/movies/" class="text-sm" style="color: var(--color-link)">Ver todos →</a>
     </div>
 
-    {% if recentMovies.length > 0 %}
-    <div class="grid h-feed" style="--grid-min-item-size: 12rem; --gutter: var(--space-xs)">
+    <ul class="grid" data-layout="bookshelf">
       {% for movie in recentMovies %}
-        {% set moviesCount = yearBooks | length %}
-        <article class="mb-5 h-entry watching-filter-item" data-categories="{{ movie.data.category | categoriesSlugs }}">
-          <a href="{{ movie.url }}" class="block">
-            {% if movie.data.poster %}
-              <div class="frame" style="--n: 7; --d: 10;">
-                <img
-                  src="{{ movie.data.poster | localPoster }}"
-                  alt=""
-                  eleventy:widths="180"
-                  width="180"
-                  height="260"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </div>
-            {% else %}
-              <div class="frame" style="--n: 7; --d: 10; background-color: var(--color-surface);">
-                <span class="font-bold text-brand text-2xl">
-                  {{ movie.data.title | truncate(1, true, "") }}
-                </span>
-              </div>
-            {% endif %}
-            <p class="meta">{{ movie.data.director }}</p>
-            <div class="mt-2">
-              <h3 class="text-sm line-clamp-2">
-                {{ movie.data.title }}
-              </h3>
-              {% if movie.data.rating %}
-                <p class="cluster text-xs" role="img" aria-label="Nota {{ movie.data.rating }} de 5" style="--gutter: var(--space-3xs); color: var(--color-star);">
-                  {% for i in range(1, 6) %}
-                    {% if i <= movie.data.rating %}
-                      <i class="fa-solid fa-star" aria-hidden="true"></i>
-                    {% endif %}
-                  {% endfor %}
-                </p>
-              {% endif %}
-            </div>
-          </a>
-        </article>
+        {{ watchingCard(movie, movie.data.director, 'p-author') }}
       {% endfor %}
-    </div>
-    {% else %}
-      <p>Nenhum filme registrado ainda.</p>
-    {% endif %}
+    </ul>
   </section>
   {% endif %}
 
   {% if recentShows.length > 0 %}
-  <section class="region" style="--region-space: var(--space-2xl)" aria-labelledby="shows-title">
+  <section class="watching-year" aria-labelledby="shows-title">
     <div class="cluster mb-6" style="--gutter: var(--space-xs)">
       <h2 id="shows-title">Séries Recentes</h2>
       <a href="/watching/shows/" class="text-sm" style="color: var(--color-link)">Ver todos →</a>
     </div>
 
-    {% if recentShows.length > 0 %}
-    <div class="grid h-feed" style="--grid-min-item-size: 12rem; --gutter: var(--space-xs)">
+    <ul class="grid" data-layout="bookshelf">
       {% for show in recentShows %}
-        <article class="mb-5 h-entry watching-filter-item" data-categories="{{ show.data.category | categoriesSlugs }}">
-          <a href="{{ show.url }}" class="block">
-            {% if show.data.poster %}
-              <div class="frame" style="--n: 7; --d: 10;">
-                <img
-                  src="{{ show.data.poster | localPoster }}"
-                  alt=""
-                  eleventy:widths="180"
-                  width="180"
-                  height="260"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </div>
-            {% else %}
-              <div class="frame" style="--n: 7; --d: 10; background-color: var(--color-surface);">
-                <span class="font-bold text-brand text-2xl">{{ show.data.title | truncate(1, true, "") }}</span>
-              </div>
-            {% endif %}
-            <div class="py-2">
-              <h3 class="text-sm line-clamp-2">
-                {{ show.data.title }}
-              </h3>
-              {% if show.data.rating %}
-                <p class="cluster text-xs" role="img" aria-label="Nota {{ show.data.rating }} de 5" style="--gutter: var(--space-3xs); color: var(--color-star);">
-                  {% for i in range(1, 6) %}
-                    {% if i <= show.data.rating %}
-                    <i class="fa-solid fa-star" aria-hidden="true"></i>
-                    {% endif %}
-                  {% endfor %}
-                </p>
-              {% endif %}
-            </div>
-          </a>
-        </article>
+        {{ watchingCard(show, '', '') }}
       {% endfor %}
-    </div>
-    {% else %}
-      <p>Nenhum seriado registrado ainda.</p>
-    {% endif %}
+    </ul>
   </section>
-  {% endif %}
-
-  {% if categories.length > 0 %}
-    <script src="/assets/js/bookshelf-filter.js" defer></script>
-  {% endif %}
-
-  {% if yearMovies.length == 0 and yearShows.length == 0 %}
-  <p class="py-12 text-center">
-    Nenhum filme ou série registrado para {{ year }}.
-  </p>
   {% endif %}
 </div>

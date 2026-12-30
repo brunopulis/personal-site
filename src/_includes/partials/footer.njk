@@ -8,36 +8,26 @@
     <section class="site-footer-col">
       <h2 class="site-footer-heading">Webrings</h2>
       <ul class="site-footer-list">
-        <li class="webrings__item">
-          <a href="https://xn--sr8hvo.ws/">a11y-webring.club</a>
-          <a href="https://a11y-webring.club/prev" aria-label="site anterior do A11y Webring">
-            <span class="fa-solid fa-arrow-left" aria-hidden="true"></span>
-          </a>
-          <a href="https://a11y-webring.club/random" aria-label="site aleatório do A11y Webring">
-            <span class="fa-solid fa-shuffle" aria-hidden="true"></span>
-          </a>
-          <a href="https://a11y-webring.club/next" aria-label="próximo site do A11y Webring">
-            <span class="fa-solid fa-arrow-right" aria-hidden="true"></span>
-          </a>
-        </li>
-        <li class="webrings__item">
-          <a href="https://xn--sr8hvo.ws/previous" aria-label="site anterior do indieweb webring">
-            <span class="fa-solid fa-arrow-left" aria-hidden="true"></span>
-          </a>
-          <a href="https://xn--sr8hvo.ws/">IndieWeb Webring <span class="emoji" aria-hidden="true">🕸💍</span></a>
-          <a href="https://xn--sr8hvo.ws/next" aria-label="próximo site do A11y Webring">
-            <span class="fa-solid fa-arrow-right" aria-hidden="true"></span>
-          </a>
-        </li>
-        <li class="webrings__item">
-          <a href="https://fediring.net/previous?host=brunopulis.com" aria-label="site anterior do fediring">
-            <span class="fa-solid fa-arrow-left" aria-hidden="true"></span>
-          </a>
-          <a href="https://fediring.net/">Fediring</a>
-          <a href="https://fediring.net/next?host=brunopulis.com" aria-label="próximo site do fediring">
-            <span class="fa-solid fa-arrow-right" aria-hidden="true"></span>
-          </a>
-        </li>
+        {% for ring in webrings %}
+          <li class="webrings__item">
+            {% if ring.prev %}
+              <a href="{{ ring.prev }}" aria-label="site anterior do {{ ring.name }}">
+                <span class="fa-solid fa-arrow-left" aria-hidden="true"></span>
+              </a>
+            {% endif %}
+            <a href="{{ ring.url }}">{{ ring.name }}</a>
+            {% if ring.randomSite %}
+              <a href="{{ ring.randomSite }}" aria-label="site aleatório do {{ ring.name }}">
+                <span class="fa-solid fa-shuffle" aria-hidden="true"></span>
+              </a>
+            {% endif %}
+            {% if ring.next %}
+              <a href="{{ ring.next }}" aria-label="próximo site do {{ ring.name }}">
+                <span class="fa-solid fa-arrow-right" aria-hidden="true"></span>
+              </a>
+            {% endif %}
+          </li>
+        {% endfor %}
       </ul>
     </section>
     <nav class="site-footer-col">
@@ -70,24 +60,16 @@
             Código fonte
           </a>
         </li>
-        <li>
-          <a href="/disclaimer">
-            <span class="fa-solid fa-triangle-exclamation" aria-hidden="true"></span>
-            Aviso legal
-          </a>
-        </li>
-        <li>
-          <a href="/accessibility">
-            <span class="fa-solid fa-universal-access" aria-hidden="true"></span>
-            Declaração de Acessibilidade
-          </a>
-        </li>
-        <li>
-          <a href="/privacy">
-            <span class="fa-solid fa-fingerprint" aria-hidden="true"></span>
-            Privacidade
-          </a>
-        </li>
+        {% for item in site.footer_menu %}
+          <li>
+            <a href="{{ item.url }}">
+              {% if item.icon %}
+                <span class="{{ item.icon }}" aria-hidden="true"></span>
+              {% endif %}
+              {{ item.name }}
+            </a>
+          </li>
+        {% endfor %}
         <li>
           <a href="{{ site.license.url }}" target="_blank" rel="me noopener noreferrer">
             <span class="fa-regular fa-copyright" aria-hidden="true"></span>

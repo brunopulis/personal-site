@@ -7,7 +7,7 @@ eleventyExcludeFromCollections: true
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for page in collections.all %}
   {%- if page.inputPath != './src/pages/tag.njk' and page.inputPath != './src/pages/watching/year.njk' %}
-  {%- set pageUrl = meta.url ~ page.url %}
+  {%- set pageUrl = site.url ~ page.url %}
   <url>
     <loc>{{ pageUrl | xmlEscape }}</loc>
     <lastmod>{{ page.date | htmlDateString }}</lastmod>
@@ -18,7 +18,7 @@ eleventyExcludeFromCollections: true
 {%- endfor %}
 {%- for tagPage in collections.tagsPages %}
   <url>
-    <loc>{{ meta.url }}{{ tagPage.subPagination.pageHref }}</loc>
+    <loc>{{ site.url }}{{ tagPage.subPagination.pageHref }}</loc>
     <lastmod>{{ page.date | htmlDateString }}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -26,7 +26,7 @@ eleventyExcludeFromCollections: true
 {%- endfor %}
 {%- for year in collections.watchingYears %}
   <url>
-    <loc>{{ meta.url }}/watching/{{ year }}/</loc>
+    <loc>{{ site.url }}/watching/{{ year }}/</loc>
     <lastmod>{{ page.date | htmlDateString }}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -42,7 +42,7 @@ eleventyExcludeFromCollections: true
   {%- set totalPages = (section.items.length / pageSize) | round(0, 'ceil') %}
   {%- for pageNumber in range(2, totalPages + 1) %}
   <url>
-    <loc>{{ meta.url }}/{{ section.name }}/page/{{ pageNumber }}/</loc>
+    <loc>{{ site.url }}/{{ section.name }}/page/{{ pageNumber }}/</loc>
     <lastmod>{{ page.date | htmlDateString }}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>

@@ -106,6 +106,18 @@ describe('extractPosterUrls', () => {
     expect(extractPosterUrls(file)).toEqual([TMDB_URL]);
   });
 
+  it('ignores non-https tmdb urls', () => {
+    const {root} = makeFixture();
+    const file = path.join(root, 'src/content/watching/movies/2026/exemplo.md');
+    writeContent(
+      root,
+      'src/content/watching/movies/2026/exemplo.md',
+      'poster: http://image.tmdb.org/t/p/w600_and_h900_face/abc.jpg\n'
+    );
+
+    expect(extractPosterUrls(file)).toEqual([]);
+  });
+
   it('returns an empty list for files without a tmdb poster', () => {
     const {root} = makeFixture();
     const file = path.join(root, 'src/content/watching/movies/2026/exemplo.md');
@@ -184,6 +196,47 @@ describe('syncPosters', () => {
 
     expect(http.state.calls).toEqual([TMDB_URL, `${TMDB_URL}?redirect=1`]);
     expect(fs.readFileSync(path.join(poster, 'abc.jpg'))).toEqual(Buffer.from('redirecionado'));
+  });
+
+  it('rejects redirects to hosts other than image.tmdb.org', async () => {
+    const {root, poster} = makeFixture();
+    writeContent(root, 'src/content/watching/movies/2026/exemplo.md', `poster: ${TMDB_URL}`);
+    http.state.queue.push(
+      makeResponse({
+        statusCode: 302,
+        contentType: null,
+        location: 'https://evil.example/poster.jpg'
+      })
+    );
+
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    await syncPosters(root);
+
+    expect(http.state.calls).toEqual([TMDB_URL]);
+    expect(fs.existsSync(path.join(poster, 'abc.jpg'))).toBe(false);
+    expect(fs.existsSync(path.join(poster, 'abc.jpg.tmp'))).toBe(false);
+    expect(warn).toHaveBeenCalled();
+  });
+
+  it('rejects redirects that downgrade to http', async () => {
+    const {root, poster} = makeFixture();
+    writeContent(root, 'src/content/watching/movies/2026/exemplo.md', `poster: ${TMDB_URL}`);
+    http.state.queue.push(
+      makeResponse({
+        statusCode: 302,
+        contentType: null,
+        location: 'http://image.tmdb.org/t/p/w600_and_h900_face/abc.jpg'
+      })
+    );
+
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    await syncPosters(root);
+
+    expect(http.state.calls).toEqual([TMDB_URL]);
+    expect(fs.existsSync(path.join(poster, 'abc.jpg'))).toBe(false);
+    expect(warn).toHaveBeenCalled();
   });
 
   it('does not write files when the download is rejected (non-image content-type)', async () => {

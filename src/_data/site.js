@@ -103,21 +103,37 @@ export default {
       success: '#3b4a4a',
       linkVisited: '#551A8B',
       linkHover: '#3f070a'
+    },
+    dark: {
+      bg: '#171e1e',
+      bgSecondary: '#222626',
+      font: '#d9d9d9',
+      primary: '#ff8f7e',
+      lightGrey: '#353a3a',
+      grey: '#a9aead',
+      darkGrey: '#d9d9d9',
+      error: '#ff8f7e',
+      success: '#9cc5b8',
+      linkVisited: '#d6c2f0',
+      linkHover: '#ffc2b5'
     }
   },
 
   footer_menu: [
     {
-      name: 'Declaração de acessibilidade',
-      url: '/accessibility'
+      name: 'Aviso legal',
+      url: '/disclaimer',
+      icon: 'fa-solid fa-triangle-exclamation'
     },
     {
-      name: 'Aviso Legal',
-      url: '/disclaimer'
+      name: 'Declaração de Acessibilidade',
+      url: '/accessibility',
+      icon: 'fa-solid fa-universal-access'
     },
     {
       name: 'Privacidade',
-      url: '/privacy'
+      url: '/privacy',
+      icon: 'fa-solid fa-fingerprint'
     }
   ],
   license: {
@@ -133,13 +149,6 @@ export default {
     message:
       'Se você valoriza meus textos, considere apoiar meu trabalho. Cada contribuição me ajuda a continuar criando conteúdo relevante.'
   },
-  analytics: {
-    enabled: true,
-    provider: 'umami',
-    domain: 'https://brunopulis.com',
-    siteId: '88ff3bbf-61c5-4303-bea2-f0da4f5dbb53'
-  },
-
   credits: {
     madeBy: 'Brennan Kenneth Brown',
     madeByUrl: 'https://brennan.day',

@@ -10,14 +10,16 @@ eleventyComputed:
   title: 'Filmes e séries de {{ pagination.items[0] }}'
 ---
 
+{% from "partials/watching-card.njk" import watchingCard %}
+
 <section class="region" style="--region-space: var(--space-l)">
   <nav class="mb-4 text-sm" aria-label="Breadcrumb">
     <a href="/watching/">Filmes e séries em:</a>
     <strong>{{ year }}</strong>
   </nav>
 
-  {% set allMovies = collections.movies %}
-  {% set allShows = collections.shows %}
+  {% set allMovies = collections.movies | where('data.status', 'assistido') %}
+  {% set allShows = collections.shows | where('data.status', 'assistido') %}
   {% set allItems = allMovies | concat(allShows) %}
   {% set yearsGrouped = allItems | groupByYear %}
   {% set years = yearsGrouped.years %}
@@ -37,8 +39,8 @@ eleventyComputed:
   </p>
 </section>
 
-{% set yearMovies = collections.movies | filterByYear(year) %}
-{% set yearShows = collections.shows | filterByYear(year) %}
+{% set yearMovies = collections.movies | where('data.status', 'assistido') | filterByYear(year) %}
+{% set yearShows = collections.shows | where('data.status', 'assistido') | filterByYear(year) %}
 {% set recentMovies = yearMovies | sortByDate | limit(6) %}
 {% set recentShows = yearShows | sortByDate | limit(6) %}
 {% set favoriteMovies = yearMovies | filterFavorites | sortByDate | limit(6) %}
@@ -56,42 +58,11 @@ eleventyComputed:
     </a>
   </div>
 
-  <div class="grid" style="--grid-min-item-size: 12rem; --gutter: var(--space-xs)">
+  <ul class="grid" data-layout="bookshelf">
     {% for movie in recentMovies %}
-      <article>
-        <a href="{{ movie.url }}" class="block">
-          {% if movie.data.poster %}
-            <div class="frame" style="--n: 7; --d: 10;">
-              <img
-                src="{{ movie.data.poster | localPoster }}"
-                alt=""
-                loading="lazy"
-              >
-            </div>
-          {% else %}
-            <div class="frame" style="--n: 7; --d: 10; background-color: var(--color-surface);">
-              <span class="font-bold text-brand text-2xl">{{ movie.data.title | truncate(1, true, "") }}</span>
-            </div>
-          {% endif %}
-          <div class="mt-2">
-            <h3 class="text-sm line-clamp-2">
-              {{ movie.data.title }}
-            </h3>
-            <p class="py-2 meta">{{ movie.data.director }}</p>
-            {% if movie.data.rating %}
-              <p class="cluster text-xs" style="--gutter: var(--space-3xs); color: var(--color-star);">
-                {% for i in range(1, 6) %}
-                  {% if i <= movie.data.rating %}
-                    <i class="fa-solid fa-star" aria-hidden="true"></i>
-                  {% endif %}
-                {% endfor %}
-              </p>
-            {% endif %}
-          </div>
-        </a>
-      </article>
+      {{ watchingCard(movie, movie.data.director, 'p-author') }}
     {% endfor %}
-  </div>
+  </ul>
 </section>
 {% endif %}
 
@@ -107,42 +78,11 @@ eleventyComputed:
     </a>
   </div>
 
-  <div class="grid" style="--grid-min-item-size: 12rem; --gutter: var(--space-xs)">
+  <ul class="grid" data-layout="bookshelf">
     {% for show in recentShows %}
-      <article>
-        <a href="{{ show.url }}" class="block">
-          {% if show.data.poster %}
-            <div class="frame" style="--n: 7; --d: 10;">
-              <img
-                src="{{ show.data.poster | localPoster }}"
-                alt=""
-                loading="lazy"
-              >
-            </div>
-          {% else %}
-            <div class="frame" style="--n: 7; --d: 10; background-color: var(--color-surface);">
-              <span class="font-bold text-brand text-2xl">{{ show.data.title | truncate(1, true, "") }}</span>
-            </div>
-          {% endif %}
-          <div class="mt-2">
-            <h3 class="text-sm line-clamp-2">
-              {{ show.data.title }}
-            </h3>
-            <p class="py-2 meta">{{ show.data.director }}</p>
-            {% if show.data.rating %}
-              <p class="cluster text-xs" style="--gutter: var(--space-3xs); color: var(--color-star);">
-                {% for i in range(1, 6) %}
-                  {% if i <= show.data.rating %}
-                    <i class="fa-solid fa-star" aria-hidden="true"></i>
-                  {% endif %}
-                {% endfor %}
-              </p>
-            {% endif %}
-          </div>
-        </a>
-      </article>
+      {{ watchingCard(show, show.data.director, 'p-author') }}
     {% endfor %}
-  </div>
+  </ul>
 </section>
 {% endif %}
 
@@ -157,42 +97,11 @@ eleventyComputed:
     </a>
   </div>
 
-  <div class="grid" style="--grid-min-item-size: 12rem; --gutter: var(--space-xs)">
+  <ul class="grid" data-layout="bookshelf">
     {% for movie in favoriteMovies %}
-      <article>
-        <a href="{{ movie.url }}" class="block">
-          {% if movie.data.poster %}
-            <div class="frame" style="--n: 7; --d: 10;">
-              <img
-                src="{{ movie.data.poster | localPoster }}"
-                alt=""
-                loading="lazy"
-              >
-            </div>
-          {% else %}
-            <div class="frame" style="--n: 7; --d: 10; background-color: var(--color-surface);">
-              <span class="font-bold text-brand text-2xl">{{ movie.data.title | truncate(1, true, "") }}</span>
-            </div>
-          {% endif %}
-          <div class="mt-2">
-            <h3 class="text-sm line-clamp-2">
-              {{ movie.data.title }}
-            </h3>
-            <p class="py-2 meta">{{ movie.data.director }}</p>
-            {% if movie.data.rating %}
-              <p class="cluster text-xs" style="--gutter: var(--space-3xs); color: var(--color-star);">
-                {% for i in range(1, 6) %}
-                  {% if i <= movie.data.rating %}
-                    <i class="fa-solid fa-star" aria-hidden="true"></i>
-                  {% endif %}
-                {% endfor %}
-              </p>
-            {% endif %}
-          </div>
-        </a>
-      </article>
+      {{ watchingCard(movie, movie.data.director, 'p-author') }}
     {% endfor %}
-  </div>
+  </ul>
 </section>
 {% endif %}
 
@@ -207,42 +116,11 @@ eleventyComputed:
     </a>
   </div>
 
-  <div class="grid" style="--grid-min-item-size: 12rem; --gutter: var(--space-xs)">
+  <ul class="grid" data-layout="bookshelf">
     {% for show in favoriteShows %}
-      <article>
-        <a href="{{ show.url }}" class="block">
-          {% if show.data.poster %}
-            <div class="frame" style="--n: 7; --d: 10;">
-              <img
-                src="{{ show.data.poster | localPoster }}"
-                alt=""
-                loading="lazy"
-              >
-            </div>
-          {% else %}
-            <div class="frame" style="--n: 7; --d: 10; background-color: var(--color-surface);">
-              <span class="font-bold text-brand text-2xl">{{ show.data.title | truncate(1, true, "") }}</span>
-            </div>
-          {% endif %}
-          <div class="mt-2">
-            <h3 class="text-sm line-clamp-2">
-              {{ show.data.title }}
-            </h3>
-            <p class="py-2 meta">{{ show.data.director }}</p>
-            {% if show.data.rating %}
-              <p class="cluster text-xs" style="--gutter: var(--space-3xs); color: var(--color-star);">
-                {% for i in range(1, 6) %}
-                  {% if i <= show.data.rating %}
-                    <i class="fa-solid fa-star" aria-hidden="true"></i>
-                  {% endif %}
-                {% endfor %}
-              </p>
-            {% endif %}
-          </div>
-        </a>
-      </article>
+      {{ watchingCard(show, show.data.director, 'p-author') }}
     {% endfor %}
-  </div>
+  </ul>
 </section>
 {% endif %}
 

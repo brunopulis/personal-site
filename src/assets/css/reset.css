@@ -1,0 +1,28 @@
+/* assets/css/reset.css
+ *
+ * Reset: box-sizing, page background/ink and responsive media defaults.
+ */
+
+html {
+  box-sizing: border-box;
+  font-size: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--font-color);
+  max-inline-size: 100vw;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}

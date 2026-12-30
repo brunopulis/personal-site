@@ -6,9 +6,6 @@ export const wordCount = content =>
     .split(/\s+/)
     .filter(Boolean).length;
 
-export const totalWords = items =>
-  (items ?? []).reduce((total, item) => total + wordCount(item.content ?? item.templateContent ?? ''), 0);
-
 export const sortByOrder = items => [...(items ?? [])].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
 export const filterTagList = tags => (tags ?? []).filter(tag => !SYSTEM_TAGS.has(tag));

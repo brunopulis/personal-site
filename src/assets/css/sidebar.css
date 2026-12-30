@@ -1,4 +1,4 @@
-/* assets/css/07-sidebar.css
+/* assets/css/sidebar.css
  *
  * Sidebar module styles.
  */
@@ -6,31 +6,39 @@
 .sidebar {
   font-size: 0.95rem;
   font-family: var(--font-family-sans);
-  max-width: 100%;
+  max-inline-size: 100%;
   overflow-wrap: break-word;
-  word-wrap: break-word;
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    line-height: 1.7;
+
+    li {
+      margin-bottom: 0.25rem;
+    }
+  }
 }
 
 .sidebar .module {
   padding: 1rem 0;
   margin-bottom: 1.25rem;
-}
 
-.sidebar .module h2 {
-  color: var(--color-primary);
-  font-size: 1.1rem;
-  margin: 0 0 0.75rem;
-}
+  h2 {
+    color: var(--color-primary);
+    font-size: 1.1rem;
+    margin: 0 0 0.75rem;
+  }
 
-.sidebar ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  line-height: 1.7;
-}
+  p {
+    line-height: 1.6;
+    margin: 0 0 0.75rem;
 
-.sidebar ul li {
-  margin-bottom: 0.25rem;
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
 }
 
 .categories__item {
@@ -60,19 +68,9 @@
   gap: 1rem;
 }
 
-.webrings__item svg[aria-hidden='true'],
-.social-media__item svg[aria-hidden='true'] {
+:is(.webrings__item, .social-media__item) svg[aria-hidden='true'] {
   color: var(--color-primary);
   flex-shrink: 0;
-}
-
-.sidebar .module p {
-  line-height: 1.6;
-  margin: 0 0 0.75rem;
-}
-
-.sidebar .module p:last-child {
-  margin-bottom: 0;
 }
 
 .module-about .h-card {

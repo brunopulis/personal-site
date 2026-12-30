@@ -1,4 +1,3 @@
-import dayjs from 'dayjs';
 import {DateTime} from 'luxon';
 
 const MONTHS_SHORT_PT = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
@@ -33,8 +32,6 @@ const parseDate = dateObj => {
     year: String(date.getUTCFullYear())
   };
 };
-
-export const formatDate = (date, format) => dayjs(date).format(format);
 
 export const readableDate = (dateObj, format = 'DD de MMM, YYYY') => {
   try {

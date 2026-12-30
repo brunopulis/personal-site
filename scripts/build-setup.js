@@ -2,7 +2,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import https from 'node:https';
+import dotenv from 'dotenv';
 import sharp from 'sharp';
+
+dotenv.config({path: ['.env.local', '.env']});
 
 function ensureDirSync(dir) {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, {recursive: true});
@@ -122,16 +125,6 @@ async function fetchAssets(root) {
   const assetsDir = path.join(root, 'src', 'assets');
   ensureDirSync(assetsDir);
 
-  let siteConfigAssets = {};
-  try {
-    const siteJsonPath = path.join(root, 'src', '_data', 'site.json');
-    const raw = await fs.promises.readFile(siteJsonPath, 'utf8');
-    const parsed = JSON.parse(raw);
-    if (parsed && parsed.assets) {
-      siteConfigAssets = parsed.assets;
-    }
-  } catch {}
-
   const defaults = {
     profileUrl: 'https://placehold.co/300x300.jpg?text=Profile',
     ogDefaultUrl: 'https://placehold.co/1200x630/png?text=OG%20Image',
@@ -139,9 +132,9 @@ async function fetchAssets(root) {
   };
 
   const cfg = {
-    profileUrl: process.env.PROFILE_IMAGE_URL || siteConfigAssets.profileUrl || defaults.profileUrl,
-    ogDefaultUrl: process.env.OG_DEFAULT_URL || siteConfigAssets.ogDefaultUrl || defaults.ogDefaultUrl,
-    retroStarsUrl: process.env.RETRO_STARS_URL || siteConfigAssets.retroStarsUrl || defaults.retroStarsUrl
+    profileUrl: process.env.PROFILE_IMAGE_URL || defaults.profileUrl,
+    ogDefaultUrl: process.env.OG_DEFAULT_URL || defaults.ogDefaultUrl,
+    retroStarsUrl: process.env.RETRO_STARS_URL || defaults.retroStarsUrl
   };
 
   const targets = [

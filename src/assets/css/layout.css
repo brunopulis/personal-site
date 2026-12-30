@@ -1,0 +1,124 @@
+/* assets/css/layout.css
+ *
+ * Layout grid for main content and sidebar.
+ */
+
+.site-layout,
+.site-layout--single {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.site-layout {
+  @media (width >= 48rem) {
+    /* A wider fixed column for the sidebar. 16rem (256px) read as cramped
+       once font-size math was fixed elsewhere. */
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.space {
+  justify-content: space-between;
+}
+
+/* Keep content from overflowing the viewport on narrow screens. */
+:is(main, article, .content) {
+  max-inline-size: 100%;
+  overflow-x: clip;
+  inline-size: 100%;
+}
+
+article p {
+  margin: 0.375rem 0;
+}
+
+.e-content {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  inline-size: 100%;
+
+  table {
+    display: block;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  pre {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  code {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    overflow-wrap: anywhere;
+  }
+}
+
+.wrapper {
+  max-width: 70rem;
+  padding: 0 1.5rem;
+  margin: 0 auto;
+}
+
+.frame {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+
+  :is(img, video) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(
+    var(--grid-placement, auto-fill),
+    minmax(min(var(--grid-min-item-size, 16rem), 100%), 1fr)
+  );
+  gap: var(--gutter, var(--space-s-l));
+}
+
+.grid[data-layout='bookshelf'] {
+  --grid-placement: auto-fill;
+  --grid-min-item-size: 140px, 1fr;
+
+  grid-template-columns: repeat(var(--grid-placement), minmax(var(--grid-min-item-size)));
+  gap: 1.5rem 1rem;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Two column when space permits */
+.grid[data-layout='50-50'] {
+  --grid-placement: auto-fit;
+  --grid-min-item-size: clamp(16rem, 50vw, 26rem);
+}
+
+/* Three column when space permits */
+.grid[data-layout='33x3'] {
+  --grid-placement: auto-fit;
+  --grid-min-item-size: clamp(16rem, 33vw, 18rem);
+}
+
+details {
+  border-bottom: 1px solid #ddd6d3;
+  padding: 8px 0;
+}

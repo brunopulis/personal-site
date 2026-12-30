@@ -7,20 +7,20 @@ title: Apoie meu trabalho
 <h1>Apoie meu trabalho</h1>
 
 <div class="flow">
-  {% if meta.author.donate.message %}
-    <p>{{ meta.author.donate.message }}</p>
+  {% if site.donate.message %}
+    <p>{{ site.donate.message }}</p>
   {% else %}
     <p>If you find value in my writing and want to support my work, there are several ways you can help:</p>
   {% endif %}
 
-  {% if meta.author.donate.enabled %}
+  {% if site.donate.enabled %}
     <h2>Suporte único</h2>
     <p>Compre-me um café ou faça uma doação única para me ajudar a continuar escrevendo:</p>
 
     <div class="cluster" style="--gutter: var(--space-s)">
-      {% if meta.author.donate.kofi %}
+      {% if site.donate.kofi %}
         <a
-          href="https://ko-fi.com/{{ meta.author.donate.kofi }}"
+          href="https://ko-fi.com/{{ site.donate.kofi }}"
           target="_blank"
           rel="noopener noreferrer"
           class="font-bold"
@@ -28,9 +28,9 @@ title: Apoie meu trabalho
           Ko-fi
         </a>
       {% endif %}
-      {% if meta.author.donate.paypal %}
+      {% if site.donate.paypal %}
         <a
-          href="https://www.paypal.com/donate/?hosted_button_id={{ meta.author.donate.paypal }}"
+          href="https://www.paypal.com/donate/?hosted_button_id={{ site.donate.paypal }}"
           target="_blank"
           rel="noopener noreferrer"
           class="font-bold"

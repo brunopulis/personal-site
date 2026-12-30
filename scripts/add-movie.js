@@ -8,7 +8,11 @@ import {searchTitles, getDetails} from './lib/tmdb.js';
 import {createPrompter} from './lib/prompter.js';
 import {resolveInside, safeFilename} from './lib/path-safety.js';
 
-dotenv.config();
+const MAX_REDIRECTS = 5;
+const MAX_BYTES = 25 * 1024 * 1024;
+const ALLOWED_POSTER_HOST = 'image.tmdb.org';
+
+dotenv.config({path: ['.env.local', '.env']});
 
 function writeMovieFile(input) {
   const {contentDir, fileName, year} = buildFilePath(input);
@@ -28,7 +32,7 @@ async function downloadPoster(poster) {
     return;
   }
 
-  if (posterUrl.hostname !== 'image.tmdb.org') return;
+  if (posterUrl.protocol !== 'https:' || posterUrl.hostname !== ALLOWED_POSTER_HOST) return;
 
   const postersDir = 'src/assets/images/posters';
   fs.mkdirSync(postersDir, {recursive: true});
@@ -41,9 +45,45 @@ async function downloadPoster(poster) {
   }
 
   try {
-    const res = await fetch(posterUrl);
-    if (!res.ok) return;
+    let current = posterUrl;
+    let res;
+
+    for (let redirects = 0; ; redirects++) {
+      res = await fetch(current, {redirect: 'manual'});
+
+      if (res.status >= 300 && res.status < 400) {
+        const location = res.headers.get('location');
+        res.body?.cancel();
+        if (!location || redirects >= MAX_REDIRECTS) return;
+
+        let next;
+        try {
+          next = new URL(location, current);
+        } catch {
+          return;
+        }
+        if (next.protocol !== 'https:' || next.hostname !== ALLOWED_POSTER_HOST) return;
+        current = next;
+        continue;
+      }
+
+      break;
+    }
+
+    if (!res.ok) {
+      res.body?.cancel();
+      return;
+    }
+
+    const declaredLength = Number(res.headers.get('content-length') || 0);
+    if (declaredLength > MAX_BYTES) {
+      res.body?.cancel();
+      return;
+    }
+
     const buffer = Buffer.from(await res.arrayBuffer());
+    if (buffer.length > MAX_BYTES) return;
+
     fs.writeFileSync(localPath, buffer);
     console.log(`  🖼️ Poster baixado: ${posterName}`);
   } catch (err) {

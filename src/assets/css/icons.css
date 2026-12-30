@@ -1,0 +1,33 @@
+/* assets/css/icons.css
+ *
+ * Font Awesome / inline SVG icon and callout banner styles.
+ */
+
+.icon-svg {
+  inline-size: 1em;
+  block-size: 1em;
+  vertical-align: -0.125em;
+  display: inline-block;
+  fill: currentColor;
+}
+
+:is(.site-nav, .site-footer) .icon-svg {
+  inline-size: 1.1em;
+  block-size: 1.1em;
+}
+
+.banner {
+  background: var(--christmas-rule, transparent);
+  border: 1px solid var(--link-color);
+  border-radius: 4px;
+  margin-block: 24px;
+  padding: 8px;
+
+  * {
+    margin: 0;
+  }
+
+  a {
+    font-weight: 600;
+  }
+}
