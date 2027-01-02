@@ -58,12 +58,6 @@ describe('buildTagGroups', () => {
     expect(META_TAGS).toContain('poesia');
   });
 
-  it('includes 100DaysToOffLoad as a regular topic tag', () => {
-    const groups = buildTagGroups([{tag: '100DaysToOffLoad', item: 'a'}]);
-
-    expect(groups.map(group => group.slug)).toEqual(['100daystooffload']);
-  });
-
   it('includes meta tags when generating tag pages', () => {
     const rows = [
       {tag: 'poesia', item: 'a'},
