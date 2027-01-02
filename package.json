@@ -13,8 +13,6 @@
   "scripts": {
     "clean": "rimraf _site",
     "clean:og": "rimraf src/assets/og-images",
-    "og:regenerate": "npm run clean:og && npm run dev",
-    "og": "pnpm run clean:og && npm run dev",
     "dev": "run-p dev:*",
     "dev:11ty": "cross-env ELEVENTY_ENV=development eleventy --serve",
     "start": "npm run dev:11ty",

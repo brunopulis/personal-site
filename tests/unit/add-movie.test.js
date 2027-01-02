@@ -224,7 +224,7 @@ describe('computeDefaults', () => {
 
   it('handle missing release date for movies', () => {
     const result = computeDefaults({id: 1, title: 'Test', genres: []}, {resultType: 'movie'});
-    expect(result.defaultYear).toBe('2026');
+    expect(result.defaultYear).toBe('2027');
   });
 
   it('handle missing created_by for shows', () => {
