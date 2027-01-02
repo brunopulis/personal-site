@@ -11,6 +11,7 @@ import {filterByYear, filterFavorites, groupByYear} from './filters/media.js';
 import {readingTime} from './filters/readingTime.js';
 import {slugifyString} from './filters/slugify.js';
 import {sortByDate} from './filters/sort-by-date.js';
+import {splitlines} from './filters/splitlines.js';
 import {striptags} from './filters/striptags.js';
 import {groupTagsByLetter} from './taxonomy/tags-core.js';
 import {concat, where} from './filters/where.js';
@@ -39,6 +40,7 @@ export default {
   readingTime,
   slugifyString,
   sortByDate,
+  splitlines,
   striptags,
   toRfc822Date,
   concat,

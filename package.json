@@ -12,6 +12,7 @@
   "packageManager": "pnpm@12.31.0",
   "scripts": {
     "clean": "rimraf _site",
+    "clean:og": "rimraf src/assets/og-images",
     "dev": "run-p dev:*",
     "dev:11ty": "cross-env ELEVENTY_ENV=development eleventy --serve",
     "start": "npm run dev:11ty",

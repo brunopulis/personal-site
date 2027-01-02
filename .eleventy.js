@@ -29,6 +29,7 @@ import {
 } from './src/_config/collections.js';
 
 import filters, {formatNumber} from './src/_config/filters.js';
+import {svgToJpeg} from './src/_config/events/svg-to-jpeg.js';
 import plugins from './src/_config/plugins.js';
 import shortcodes from './src/_config/shortcodes.js';
 
@@ -39,6 +40,14 @@ export default async function (eleventyConfig) {
   eleventyConfig.on('eleventy.before', async () => {
     await syncPosters();
   });
+
+  // Convert post OG SVG previews to JPEG during dev serve only; the generated
+  // JPEGs are committed to src/assets/og-images and copied in production.
+  if (process.env.ELEVENTY_RUN_MODE === 'serve') {
+    eleventyConfig.on('eleventy.after', async () => {
+      await svgToJpeg();
+    });
+  }
 
   // Drafts in `src/drafts/` must never publish: ignore them outside serve/watch
   // (unless explicitly enabled via BUILD_DRAFTS). Eleventy v3 ignores the
@@ -117,6 +126,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('htmlDateString', filters.htmlDateString);
   eleventyConfig.addFilter('striptags', filters.striptags);
   eleventyConfig.addFilter('slugify', filters.slugifyString);
+  eleventyConfig.addFilter('splitlines', filters.splitlines);
   eleventyConfig.addFilter('excerpt', filters.excerpt);
   eleventyConfig.addFilter('facepile', filters.facepile);
   eleventyConfig.addFilter('where', filters.where);
@@ -149,6 +159,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({'src/assets/favicon*': 'assets/'});
   eleventyConfig.addPassthroughCopy({'src/assets/favicon.ico': 'favicon.ico'});
   eleventyConfig.addPassthroughCopy({'src/assets/og-default.png': 'assets/og-default.png'});
+  eleventyConfig.addPassthroughCopy({'src/assets/og-images': 'assets/og-images'});
   eleventyConfig.addPassthroughCopy({'src/assets/files': 'assets/files'});
   eleventyConfig.addPassthroughCopy({'src/feeds/pretty-feed-v3.xsl': 'feeds/pretty-feed-v3.xsl'});
 

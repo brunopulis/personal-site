@@ -11,18 +11,25 @@
 <link rel="icon" type="image/png" href="{{ '/assets/favicon-32x32.png' | assetHash }}" sizes="32x32">
 <link rel="icon" type="image/png" href="{{ '/assets/favicon-16x16.png' | assetHash }}" sizes="16x16">
 
+{% set isPost = page.inputPath.startsWith('./src/content/posts/') %}
+{% set ogImagePath = '/assets/og-images/' ~ (title | slugify) ~ '-preview.jpeg' if isPost else site.seo.ogImageDefault %}
+{% set ogImageAlt = title if title else site.title %}
+
 <!-- Open Graph -->
 <meta property="og:title" content="{% if title %}{{ title }}{% else %}{{ site.title }}{% endif %}">
 <meta property="og:description" content="{{ site.description }}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-<meta property="og:image" content="{{ site.url }}{{ site.seo.ogImageDefault }}">
+<meta property="og:image" content="{{ site.url }}{{ ogImagePath }}">
+<meta property="og:image:alt" content="{{ ogImageAlt }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 
 {% if site.seo.twitterCardFallback %}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{% if title %}{{ title }}{% else %}{{ site.title }}{% endif %}">
   <meta name="twitter:description" content="{{ site.description }}">
-  <meta name="twitter:image" content="{{ site.url }}{{ site.seo.ogImageDefault }}">
+  <meta name="twitter:image" content="{{ site.url }}{{ ogImagePath }}">
 {% endif %}
 
 <!-- IndieWeb discovery -->
