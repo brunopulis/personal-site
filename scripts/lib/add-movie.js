@@ -18,7 +18,7 @@ export function buildFrontmatter(fields) {
     type = 'movie',
     watchedYear = currentYear(),
     url = '',
-    watchedDate = new Date().toISOString()
+    watchedDate = `${currentYear()}${new Date().toISOString().slice(4)}`
   } = fields;
 
   let yaml = `---
